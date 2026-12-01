@@ -1,0 +1,49 @@
+{
+  "experimento": "CNN-B-128",
+  "familia": "CNN",
+  "variante": "B",
+  "resolucao": 128,
+  "parametros": 424042,
+  "parametros_treinaveis": 423082,
+  "funcao_perda": "sparse_categorical_crossentropy",
+  "otimizador": "Adam",
+  "taxa_aprendizagem": 0.001,
+  "lote": 8,
+  "paciencia": 4,
+  "preprocessamento": "RGB, redimensionamento bilinear com antialias a partir do original 256x256, pixels/255",
+  "aumento": "espelhamento horizontal/vertical e rotação de 90° aleatórios (só treino)",
+  "semente": 42,
+  "imagens_treino": 4901,
+  "imagens_validacao": 1049,
+  "hardware": {
+    "dispositivo": "GPU",
+    "gpus": [
+      "NVIDIA GeForce RTX 2050"
+    ],
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+    "nucleos_cpu": 12,
+    "sistema": "Linux-7.2.11-arch1-1-x86_64-with-glibc2.44"
+  },
+  "versoes": {
+    "python": "3.12.16",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "pillow": "12.3.0"
+  },
+  "status": "interrompido_pelo_usuario",
+  "limite_epocas_solicitado": 448,
+  "epocas_concluidas": 387,
+  "parada_antecipada_ativa": false,
+  "criterio_checkpoint": "maior F1 macro de validação",
+  "checkpoint_epoca": 372,
+  "f1_macro_validacao_checkpoint": 0.973247855962539,
+  "acuracia_validacao_checkpoint": 0.9733079122974261,
+  "precisao_macro_validacao_checkpoint": 0.9734812865730188,
+  "recall_macro_validacao_checkpoint": 0.9732600732600734,
+  "perda_validacao_checkpoint": 0.1988784670829773,
+  "f1_macro_validacao_ultima_epoca": 0.9474711395393453,
+  "tempo_acumulado_epocas_s": 4886.270956882985,
+  "nota_tempo": "Soma das épocas concluídas; não inclui a época 388 interrompida nem toda a sobrecarga externa ao loop."
+}

@@ -97,7 +97,7 @@ As camadas ocultas das MLPs usam BatchNorm e Dropout de 0,3; as CNNs têm Dropou
 | Inicialização | pesos novos em todas as execuções, sem pré-treinamento |
 | Perda / otimizador | entropia cruzada categórica esparsa / Adam, taxa 0,001 |
 | Lote executado | 8 nas duas resoluções (`BATCH_SIZE_128`, `BATCH_SIZE_256`), para caber na RTX 2050 de 4 GB |
-| Épocas executadas | limite de 12 (`MAX_EPOCHS`) |
+| Épocas executadas | protocolo original: até 12; estudo de 60: 60 completas; tentativa com limite 448: interrompida após 387 completas |
 | Seleção e parada | F1 macro de validação calculado a cada época; checkpoint da época de maior F1; parada após 4 épocas sem melhora (`PATIENCE`) |
 | Semente | 42 (`keras.utils.set_random_seed`, embaralhamento e sorteio das partições) |
 | Aumento | espelhamento horizontal/vertical e rotação de 90° aleatórios, só no treino (`AUGMENTATION=1`) |
@@ -119,6 +119,56 @@ Cada `modelos/<exp>.json` registra a arquitetura, os hiperparâmetros, o critér
 | CNN-B-256 | 0,8170 | 0,8204 | 434,6 |
 
 `CNN-B-128` foi selecionada pelo maior F1 macro de validação. O teste foi previsto uma vez após essa escolha; o lote de **inferência** foi 4 por causa da memória da GPU e não altera o protocolo de treino. O artigo em `docs/artigo.pdf` discute custo, curvas, confusões e erros. Os números completos estão em `resultados/experimentos.csv` e `resultados/metricas/`.
+
+### Verificação do limite de 24 épocas
+
+Depois dos seis treinos originais, elevamos **somente** `MAX_EPOCHS` de 12 para 24 e repetimos a `CNN-B-128` em um diretório isolado. Lote 8, paciência 4, semente 42, arquitetura, taxa de aprendizagem, dados e aumento permaneceram iguais. O treino executou 12 épocas e parou antecipadamente: o melhor F1 macro de validação foi **0,8255 na época 8**; as épocas 9–12 não superaram esse valor. O checkpoint de 8 foi restaurado. O limite maior não forçou épocas adicionais nem demonstrou ganho causado por mais épocas; a diferença frente ao treino original (F1 0,8195 na época 10) ocorreu antes da época 12 e pode resultar de variação entre execuções na GPU.
+
+O histórico, log, gráfico e metadados dessa repetição estão em `resultados/historicos/CNN-B-128-24ep.*`, `resultados/figuras/curvas_CNN-B-128-24ep.png` e `modelos/CNN-B-128-24ep.json`. O checkpoint local está em `modelos/CNN-B-128-24ep.keras` (fora do Git, como os demais checkpoints). Para reproduzir a repetição, use uma cópia isolada do projeto com os mesmos dados e configure `MAX_EPOCHS=24`, `BATCH_SIZE_128=8`, `PATIENCE=4` e `AUGMENTATION=1` no `.env`; o `.env.example` contém valores genéricos de lote e paciência. Os resultados e documentos originais continuam referentes ao protocolo de 12 épocas. Aumentar apenas o limite mantém a parada por quatro épocas sem melhora; por isso uma execução pode terminar antes da época 24.
+
+### Comparação com 60 épocas completas
+
+Para verificar o efeito de continuar treinando, repetimos a `CNN-B-128` do zero por **60 épocas completas**, em um diretório isolado. Mantivemos dados, arquitetura, lote 8, Adam 0,001, aumento e semente 42. Nesta execução desativamos apenas a parada antecipada com `--todas-epocas`; o checkpoint de maior F1 macro de validação continuou sendo salvo e restaurado. O treino levou **779,0 s (13,0 min)** na RTX 2050 e terminou sem erro. O sistema usou swap durante o treino, mas os tempos por época permaneceram próximos de 12 s depois da primeira época.
+
+Para separar o efeito da duração da variação entre execuções, a tabela abaixo compara os melhores checkpoints que **a mesma execução de 60 épocas** teria fornecido se o limite fosse 12, 24 ou 60. O tempo é a soma dos tempos das épocas no histórico; o tempo total de `model.fit` inclui pequena sobrecarga adicional.
+
+| Limite observado | Melhor época até o limite | F1 macro validação | Acurácia validação | Tempo acumulado |
+|---:|---:|---:|---:|---:|
+| 12 | 10 | 82,59% | 82,55% | 3,2 min |
+| 24 | 17 | 87,13% | 87,04% | 5,6 min |
+| 60 | **56** | **92,66%** | **92,76%** | **12,9 min** |
+
+O F1 da **última época (60)** foi 88,12%; por isso usamos o checkpoint da época 56, e não os pesos finais. O ganho de 10,07 pontos percentuais entre os melhores checkpoints até 12 e até 60 ocorreu na **mesma execução**. A validação ainda apresentou novos recordes após a época 40, sem evidência de piora sustentada até a época 60, embora oscile bastante. Esses números são exploratórios: uma única semente e a escolha repetida de checkpoints pela mesma validação não comprovam o desempenho em dados novos. O conjunto de teste não foi usado nesta comparação.
+
+Os artefatos estão em `resultados/historicos/CNN-B-128-60ep.*`, `modelos/CNN-B-128-60ep.json`, `resultados/comparacao_epocas.csv` e `resultados/figuras/comparacao_epocas_CNN-B-128.png`. O checkpoint local `modelos/CNN-B-128-60ep.keras` fica fora do Git. `scripts/comparar_epocas.py` regenera tabela e gráfico. Para reproduzir sem substituir os modelos originais, use uma cópia isolada do projeto com os mesmos dados, configure no `.env` `MAX_EPOCHS=60`, `BATCH_SIZE_128=8`, `PATIENCE=4` e `AUGMENTATION=1`, e execute:
+
+```bash
+./scripts/python_gpu.sh scripts/treinar.py CNN-B-128 --todas-epocas
+./scripts/python_gpu.sh scripts/comparar_epocas.py
+```
+
+Sem `--todas-epocas`, a parada por paciência continua ativa e o treino pode terminar antes de 60 épocas. O artigo e os resultados finais originais permanecem associados ao protocolo inicial de 12 épocas; esta comparação é uma análise posterior.
+
+### Tentativa com limite de 448 épocas: interrompida após 387
+
+Uma nova execução da `CNN-B-128` foi iniciada do zero com limite de **448 épocas**, mantendo os mesmos dados, arquitetura, lote 8, Adam 0,001, aumento, semente 42 e checkpoint por F1 macro de validação. A parada antecipada ficou desativada com `--todas-epocas`. O usuário pediu a interrupção durante a época 388; portanto **387 épocas foram concluídas**. O arquivo salvo foi verificado por nova inferência nas 1.049 imagens de validação. O melhor checkpoint ocorreu na **época 372**: F1 macro **97,32%**, acurácia **97,33%** (1.021/1.049 imagens) e precisão macro **97,35%**. A época 387 teve F1 de 94,75%; seus pesos não substituíram o checkpoint. Não existe resultado de 448 épocas completas.
+
+Comparação dos melhores checkpoints observados **dentro dessa mesma execução**:
+
+| Épocas consideradas | Melhor época | F1 macro validação | Acurácia validação | Tempo acumulado |
+|---:|---:|---:|---:|---:|
+| 12 | 8 | 80,73% | 81,60% | 3,2 min |
+| 60 | 56 | 92,42% | 92,47% | 13,0 min |
+| 150 | 149 | 95,99% | 96,00% | 31,5 min |
+| 250 | 229 | 96,75% | 96,76% | 52,0 min |
+| 350 | 335 | 97,14% | 97,14% | 72,4 min |
+| 387 | **372** | **97,32%** | **97,33%** | **81,4 min** |
+
+O ganho de 150 a 387 épocas foi de 1,33 ponto percentual de F1 por cerca de 50 minutos adicionais. A perda de treino se aproximou de zero, enquanto a de validação oscilou perto de 0,2 no trecho final; há sinal de sobreajuste/instabilidade em algumas épocas, embora o melhor F1 ainda tenha melhorado. O swap de 4 GB ficou cheio e houve episódios de lentidão; a GPU permaneceu em torno de 50–54 °C. A interrupção impediu o script de gerar automaticamente o JSON final, então `modelos/CNN-B-128-448ep-parcial.json` foi reconstruído do histórico e do checkpoint verificado e marca explicitamente `interrompido_pelo_usuario`.
+
+Histórico, metadados, relatório por classe e gráfico: `resultados/historicos/CNN-B-128-448ep-parcial.csv`, `modelos/CNN-B-128-448ep-parcial.json`, `resultados/metricas/CNN-B-128-448ep-parcial_validacao_por_classe.csv` e `resultados/figuras/comparacao_epocas_448_parcial.png`. A tabela reproduzível está em `resultados/comparacao_epocas_448_parcial.csv`; `scripts/comparar_epocas.py` regenera os gráficos e as tabelas. O checkpoint local `.keras` fica fora do Git, como os demais modelos. O `.env` local e o `.env.example` têm `MAX_EPOCHS=448` como **limite configurado**, não como quantidade concluída.
+
+Este é um estudo exploratório de **validação**. O teste do artigo pertence ao protocolo original de 12 épocas e não foi reavaliado para o novo checkpoint; por isso 97,32% não deve ser apresentado como acurácia ou F1 de teste. A seleção do melhor ponto entre centenas de épocas pode favorecer a própria validação, e uma repetição com outras sementes ou um teste independente seria necessária para estimar generalização.
 
 ## Evidências geradas (`scripts/avaliar.py`)
 
@@ -193,7 +243,7 @@ dados/raw/            ZIP e imagens (fora do Git)
 dados/splits/         particoes.csv, inventario.json, quase_duplicatas.csv
 notebooks/            00_colab_treino.ipynb, 01_exploracao.ipynb, 02_resultados.ipynb
 src/projeto3/         classes, preparação, dataset, modelos, avaliação
-scripts/              preparar_dados, resumo_arquiteturas, treinar, prever, avaliar, yolo_bonus, dados_docs, graficos_apresentacao, empacotar_slides_canva
+scripts/              preparar_dados, resumo_arquiteturas, treinar, comparar_epocas, prever, avaliar, yolo_bonus, dados_docs, graficos_apresentacao, empacotar_slides_canva
 modelos/              checkpoints (fora do Git) e metadados .json
 resultados/           experimentos.csv, previsoes_teste.csv, historicos/, previsoes/, metricas/, figuras/
 docs/                 acompanhamento.pdf, artigo.pdf, pitch.pdf, apresentacao_canva.{html,zip,pdf}; fontes LaTeX em docs/src/

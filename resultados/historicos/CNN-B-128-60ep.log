@@ -1,0 +1,272 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796129798.514121   66638 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796129798.623149   66638 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796129800.928691   66638 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796129804.470029   66638 gpu_device.cc:2043] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 737 MB memory:  -> device: 0, name: NVIDIA GeForce RTX 2050, pci bus id: 0000:01:00.0, compute capability: 8.6
+/home/joey/Documentos/GitHub/redes-reurais-fotos-satelite/.venv/lib/python3.12/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Modelo: CNN_B_128
+camada          tipo                      saída                   parâmetros
+----------------------------------------------------------------------------
+imagem_rgb      InputLayer                128 x 128 x 3                    0
+conv1           Conv2D                    128 x 128 x 32                 864
+bn1             BatchNormalization        128 x 128 x 32                 128
+relu1           ReLU                      128 x 128 x 32                   0
+pool1           MaxPooling2D              64 x 64 x 32                     0
+conv2           Conv2D                    64 x 64 x 64                18.432
+bn2             BatchNormalization        64 x 64 x 64                   256
+relu2           ReLU                      64 x 64 x 64                     0
+pool2           MaxPooling2D              32 x 32 x 64                     0
+conv3           Conv2D                    32 x 32 x 128               73.728
+bn3             BatchNormalization        32 x 32 x 128                  512
+relu3           ReLU                      32 x 32 x 128                    0
+pool3           MaxPooling2D              16 x 16 x 128                    0
+conv4           Conv2D                    16 x 16 x 256              294.912
+bn4             BatchNormalization        16 x 16 x 256                1.024
+relu4           ReLU                      16 x 16 x 256                    0
+pool4           MaxPooling2D              8 x 8 x 256                      0
+gap             GlobalAveragePooling2D    256                              0
+densa1          Dense                     128                         32.896
+dropout         Dropout                   128                              0
+classe          Dense                     10                           1.290
+----------------------------------------------------------------------------
+Total de parâmetros: 424.042
+Treináveis: 423.082 | não treináveis (médias/variâncias do BatchNorm): 960
+
+Epoch 1/60
+I0000 00:00:1796129813.017588   66787 service.cc:153] XLA service 0x7f3f4fff5950 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
+I0000 00:00:1796129813.017635   66787 service.cc:161]   StreamExecutor [0]: NVIDIA GeForce RTX 2050, Compute Capability 8.6 (Driver: 13.4.0; Runtime: 12.9.0; Toolkit: 12.5.0; DNN: 9.28.1)
+I0000 00:00:1796129813.166662   66787 dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
+I0000 00:00:1796129813.925079   66787 cuda_dnn.cc:461] Loaded cuDNN version 92801
+I0000 00:00:1796129814.065111   66787 dot_merger.cc:481] Merging Dots in computation: a_inference_one_step_on_data_3912__.71
+I0000 00:00:1796129832.451415   66787 device_compiler.h:208] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+I0000 00:00:1796129843.629874   66790 dot_merger.cc:481] Merging Dots in computation: a_inference_one_step_on_data_3912__.71
+ — val_f1_macro=0.4713 (melhor 0.4713 na época 1)
+613/613 - 61s - 99ms/step - accuracy: 0.4860 - loss: 1.4502 - val_accuracy: 0.5272 - val_loss: 1.3272 - val_f1_macro: 0.4713 - tempo_epoca_s: 60.3753
+Epoch 2/60
+ — val_f1_macro=0.6246 (melhor 0.6246 na época 2)
+613/613 - 12s - 20ms/step - accuracy: 0.6286 - loss: 1.0857 - val_accuracy: 0.6387 - val_loss: 1.0668 - val_f1_macro: 0.6246 - tempo_epoca_s: 12.1643
+Epoch 3/60
+ — val_f1_macro=0.5663 (melhor 0.6246 na época 2)
+613/613 - 12s - 20ms/step - accuracy: 0.6770 - loss: 0.9468 - val_accuracy: 0.6158 - val_loss: 1.1719 - val_f1_macro: 0.5663 - tempo_epoca_s: 12.2832
+Epoch 4/60
+ — val_f1_macro=0.5881 (melhor 0.6246 na época 2)
+613/613 - 12s - 20ms/step - accuracy: 0.7011 - loss: 0.8707 - val_accuracy: 0.6044 - val_loss: 1.2346 - val_f1_macro: 0.5881 - tempo_epoca_s: 12.1335
+Epoch 5/60
+ — val_f1_macro=0.7539 (melhor 0.7539 na época 5)
+613/613 - 12s - 20ms/step - accuracy: 0.7284 - loss: 0.8166 - val_accuracy: 0.7560 - val_loss: 0.7056 - val_f1_macro: 0.7539 - tempo_epoca_s: 12.1883
+Epoch 6/60
+ — val_f1_macro=0.7942 (melhor 0.7942 na época 6)
+613/613 - 13s - 20ms/step - accuracy: 0.7411 - loss: 0.7782 - val_accuracy: 0.7960 - val_loss: 0.5507 - val_f1_macro: 0.7942 - tempo_epoca_s: 12.4195
+Epoch 7/60
+ — val_f1_macro=0.8016 (melhor 0.8016 na época 7)
+613/613 - 13s - 21ms/step - accuracy: 0.7578 - loss: 0.7186 - val_accuracy: 0.8055 - val_loss: 0.5684 - val_f1_macro: 0.8016 - tempo_epoca_s: 12.5475
+Epoch 8/60
+ — val_f1_macro=0.8046 (melhor 0.8046 na época 8)
+613/613 - 13s - 21ms/step - accuracy: 0.7566 - loss: 0.7189 - val_accuracy: 0.8074 - val_loss: 0.5395 - val_f1_macro: 0.8046 - tempo_epoca_s: 12.9735
+Epoch 9/60
+ — val_f1_macro=0.7971 (melhor 0.8046 na época 8)
+613/613 - 13s - 20ms/step - accuracy: 0.7731 - loss: 0.6711 - val_accuracy: 0.8017 - val_loss: 0.6758 - val_f1_macro: 0.7971 - tempo_epoca_s: 12.5252
+Epoch 10/60
+ — val_f1_macro=0.8259 (melhor 0.8259 na época 10)
+613/613 - 12s - 19ms/step - accuracy: 0.7774 - loss: 0.6589 - val_accuracy: 0.8255 - val_loss: 0.5203 - val_f1_macro: 0.8259 - tempo_epoca_s: 11.5957
+Epoch 11/60
+ — val_f1_macro=0.7942 (melhor 0.8259 na época 10)
+613/613 - 12s - 19ms/step - accuracy: 0.7931 - loss: 0.6261 - val_accuracy: 0.8027 - val_loss: 0.6199 - val_f1_macro: 0.7942 - tempo_epoca_s: 11.6188
+Epoch 12/60
+ — val_f1_macro=0.7777 (melhor 0.8259 na época 10)
+613/613 - 12s - 19ms/step - accuracy: 0.7841 - loss: 0.6148 - val_accuracy: 0.7684 - val_loss: 0.6453 - val_f1_macro: 0.7777 - tempo_epoca_s: 11.6195
+Epoch 13/60
+ — val_f1_macro=0.7249 (melhor 0.8259 na época 10)
+613/613 - 12s - 19ms/step - accuracy: 0.8107 - loss: 0.5524 - val_accuracy: 0.7302 - val_loss: 0.7806 - val_f1_macro: 0.7249 - tempo_epoca_s: 11.5881
+Epoch 14/60
+ — val_f1_macro=0.7347 (melhor 0.8259 na época 10)
+613/613 - 12s - 19ms/step - accuracy: 0.8047 - loss: 0.5886 - val_accuracy: 0.7359 - val_loss: 0.8130 - val_f1_macro: 0.7347 - tempo_epoca_s: 11.6441
+Epoch 15/60
+ — val_f1_macro=0.8619 (melhor 0.8619 na época 15)
+613/613 - 12s - 19ms/step - accuracy: 0.7976 - loss: 0.5783 - val_accuracy: 0.8608 - val_loss: 0.4301 - val_f1_macro: 0.8619 - tempo_epoca_s: 11.5448
+Epoch 16/60
+ — val_f1_macro=0.8206 (melhor 0.8619 na época 15)
+613/613 - 12s - 19ms/step - accuracy: 0.8119 - loss: 0.5448 - val_accuracy: 0.8179 - val_loss: 0.4958 - val_f1_macro: 0.8206 - tempo_epoca_s: 11.6770
+Epoch 17/60
+ — val_f1_macro=0.8713 (melhor 0.8713 na época 17)
+613/613 - 12s - 19ms/step - accuracy: 0.8211 - loss: 0.5330 - val_accuracy: 0.8704 - val_loss: 0.4023 - val_f1_macro: 0.8713 - tempo_epoca_s: 11.6603
+Epoch 18/60
+ — val_f1_macro=0.8617 (melhor 0.8713 na época 17)
+613/613 - 12s - 19ms/step - accuracy: 0.8309 - loss: 0.4961 - val_accuracy: 0.8618 - val_loss: 0.4342 - val_f1_macro: 0.8617 - tempo_epoca_s: 11.7864
+Epoch 19/60
+ — val_f1_macro=0.8017 (melhor 0.8713 na época 17)
+613/613 - 12s - 19ms/step - accuracy: 0.8280 - loss: 0.4927 - val_accuracy: 0.8008 - val_loss: 0.5694 - val_f1_macro: 0.8017 - tempo_epoca_s: 11.7005
+Epoch 20/60
+ — val_f1_macro=0.8454 (melhor 0.8713 na época 17)
+613/613 - 12s - 20ms/step - accuracy: 0.8417 - loss: 0.4773 - val_accuracy: 0.8484 - val_loss: 0.4287 - val_f1_macro: 0.8454 - tempo_epoca_s: 12.1438
+Epoch 21/60
+ — val_f1_macro=0.8221 (melhor 0.8713 na época 17)
+613/613 - 12s - 20ms/step - accuracy: 0.8406 - loss: 0.4749 - val_accuracy: 0.8255 - val_loss: 0.5209 - val_f1_macro: 0.8221 - tempo_epoca_s: 12.1113
+Epoch 22/60
+ — val_f1_macro=0.7746 (melhor 0.8713 na época 17)
+613/613 - 12s - 19ms/step - accuracy: 0.8496 - loss: 0.4489 - val_accuracy: 0.7741 - val_loss: 0.6416 - val_f1_macro: 0.7746 - tempo_epoca_s: 11.8888
+Epoch 23/60
+ — val_f1_macro=0.8326 (melhor 0.8713 na época 17)
+613/613 - 12s - 20ms/step - accuracy: 0.8449 - loss: 0.4526 - val_accuracy: 0.8379 - val_loss: 0.4951 - val_f1_macro: 0.8326 - tempo_epoca_s: 12.0934
+Epoch 24/60
+ — val_f1_macro=0.8473 (melhor 0.8713 na época 17)
+613/613 - 12s - 20ms/step - accuracy: 0.8429 - loss: 0.4568 - val_accuracy: 0.8484 - val_loss: 0.4508 - val_f1_macro: 0.8473 - tempo_epoca_s: 12.0220
+Epoch 25/60
+ — val_f1_macro=0.8787 (melhor 0.8787 na época 25)
+613/613 - 12s - 20ms/step - accuracy: 0.8515 - loss: 0.4300 - val_accuracy: 0.8818 - val_loss: 0.3935 - val_f1_macro: 0.8787 - tempo_epoca_s: 11.8766
+Epoch 26/60
+ — val_f1_macro=0.8571 (melhor 0.8787 na época 25)
+613/613 - 12s - 19ms/step - accuracy: 0.8641 - loss: 0.4264 - val_accuracy: 0.8580 - val_loss: 0.4658 - val_f1_macro: 0.8571 - tempo_epoca_s: 11.8644
+Epoch 27/60
+ — val_f1_macro=0.8300 (melhor 0.8787 na época 25)
+613/613 - 12s - 19ms/step - accuracy: 0.8566 - loss: 0.4240 - val_accuracy: 0.8313 - val_loss: 0.4991 - val_f1_macro: 0.8300 - tempo_epoca_s: 11.9368
+Epoch 28/60
+ — val_f1_macro=0.8455 (melhor 0.8787 na época 25)
+613/613 - 12s - 19ms/step - accuracy: 0.8637 - loss: 0.3997 - val_accuracy: 0.8494 - val_loss: 0.4300 - val_f1_macro: 0.8455 - tempo_epoca_s: 11.9003
+Epoch 29/60
+ — val_f1_macro=0.8625 (melhor 0.8787 na época 25)
+613/613 - 12s - 20ms/step - accuracy: 0.8566 - loss: 0.4293 - val_accuracy: 0.8675 - val_loss: 0.3791 - val_f1_macro: 0.8625 - tempo_epoca_s: 12.0552
+Epoch 30/60
+ — val_f1_macro=0.8858 (melhor 0.8858 na época 30)
+613/613 - 13s - 21ms/step - accuracy: 0.8631 - loss: 0.3904 - val_accuracy: 0.8866 - val_loss: 0.3589 - val_f1_macro: 0.8858 - tempo_epoca_s: 12.9021
+Epoch 31/60
+ — val_f1_macro=0.8986 (melhor 0.8986 na época 31)
+613/613 - 12s - 20ms/step - accuracy: 0.8670 - loss: 0.3934 - val_accuracy: 0.8980 - val_loss: 0.3099 - val_f1_macro: 0.8986 - tempo_epoca_s: 11.9833
+Epoch 32/60
+ — val_f1_macro=0.8813 (melhor 0.8986 na época 31)
+613/613 - 12s - 20ms/step - accuracy: 0.8739 - loss: 0.3818 - val_accuracy: 0.8818 - val_loss: 0.3539 - val_f1_macro: 0.8813 - tempo_epoca_s: 12.1917
+Epoch 33/60
+ — val_f1_macro=0.9056 (melhor 0.9056 na época 33)
+613/613 - 12s - 20ms/step - accuracy: 0.8819 - loss: 0.3617 - val_accuracy: 0.9066 - val_loss: 0.2909 - val_f1_macro: 0.9056 - tempo_epoca_s: 12.3210
+Epoch 34/60
+ — val_f1_macro=0.8945 (melhor 0.9056 na época 33)
+613/613 - 12s - 20ms/step - accuracy: 0.8772 - loss: 0.3574 - val_accuracy: 0.8951 - val_loss: 0.3363 - val_f1_macro: 0.8945 - tempo_epoca_s: 12.1073
+Epoch 35/60
+ — val_f1_macro=0.8933 (melhor 0.9056 na época 33)
+613/613 - 12s - 20ms/step - accuracy: 0.8757 - loss: 0.3688 - val_accuracy: 0.8951 - val_loss: 0.3166 - val_f1_macro: 0.8933 - tempo_epoca_s: 12.0709
+Epoch 36/60
+ — val_f1_macro=0.8894 (melhor 0.9056 na época 33)
+613/613 - 12s - 20ms/step - accuracy: 0.8825 - loss: 0.3617 - val_accuracy: 0.8885 - val_loss: 0.3436 - val_f1_macro: 0.8894 - tempo_epoca_s: 12.0458
+Epoch 37/60
+ — val_f1_macro=0.8948 (melhor 0.9056 na época 33)
+613/613 - 12s - 20ms/step - accuracy: 0.8853 - loss: 0.3411 - val_accuracy: 0.8942 - val_loss: 0.3236 - val_f1_macro: 0.8948 - tempo_epoca_s: 12.2134
+Epoch 38/60
+ — val_f1_macro=0.8983 (melhor 0.9056 na época 33)
+613/613 - 12s - 20ms/step - accuracy: 0.8917 - loss: 0.3293 - val_accuracy: 0.8990 - val_loss: 0.2884 - val_f1_macro: 0.8983 - tempo_epoca_s: 12.2961
+Epoch 39/60
+ — val_f1_macro=0.8606 (melhor 0.9056 na época 33)
+613/613 - 12s - 20ms/step - accuracy: 0.8859 - loss: 0.3328 - val_accuracy: 0.8580 - val_loss: 0.4696 - val_f1_macro: 0.8606 - tempo_epoca_s: 11.9896
+Epoch 40/60
+ — val_f1_macro=0.9002 (melhor 0.9056 na época 33)
+613/613 - 12s - 20ms/step - accuracy: 0.8849 - loss: 0.3414 - val_accuracy: 0.8999 - val_loss: 0.3256 - val_f1_macro: 0.9002 - tempo_epoca_s: 12.2444
+Epoch 41/60
+ — val_f1_macro=0.8948 (melhor 0.9056 na época 33)
+613/613 - 12s - 20ms/step - accuracy: 0.8874 - loss: 0.3290 - val_accuracy: 0.8961 - val_loss: 0.3136 - val_f1_macro: 0.8948 - tempo_epoca_s: 12.1015
+Epoch 42/60
+ — val_f1_macro=0.9156 (melhor 0.9156 na época 42)
+613/613 - 12s - 20ms/step - accuracy: 0.8910 - loss: 0.3129 - val_accuracy: 0.9161 - val_loss: 0.2707 - val_f1_macro: 0.9156 - tempo_epoca_s: 12.1597
+Epoch 43/60
+ — val_f1_macro=0.8916 (melhor 0.9156 na época 42)
+613/613 - 12s - 20ms/step - accuracy: 0.8955 - loss: 0.3076 - val_accuracy: 0.8904 - val_loss: 0.3274 - val_f1_macro: 0.8916 - tempo_epoca_s: 12.2801
+Epoch 44/60
+ — val_f1_macro=0.8787 (melhor 0.9156 na época 42)
+613/613 - 12s - 20ms/step - accuracy: 0.8961 - loss: 0.2973 - val_accuracy: 0.8799 - val_loss: 0.3448 - val_f1_macro: 0.8787 - tempo_epoca_s: 12.0876
+Epoch 45/60
+ — val_f1_macro=0.9129 (melhor 0.9156 na época 42)
+613/613 - 12s - 20ms/step - accuracy: 0.8900 - loss: 0.3084 - val_accuracy: 0.9142 - val_loss: 0.2862 - val_f1_macro: 0.9129 - tempo_epoca_s: 12.2434
+Epoch 46/60
+ — val_f1_macro=0.9075 (melhor 0.9156 na época 42)
+613/613 - 12s - 20ms/step - accuracy: 0.8947 - loss: 0.2962 - val_accuracy: 0.9075 - val_loss: 0.2874 - val_f1_macro: 0.9075 - tempo_epoca_s: 12.0403
+Epoch 47/60
+ — val_f1_macro=0.8157 (melhor 0.9156 na época 42)
+613/613 - 12s - 20ms/step - accuracy: 0.9006 - loss: 0.2876 - val_accuracy: 0.8160 - val_loss: 0.6784 - val_f1_macro: 0.8157 - tempo_epoca_s: 12.0650
+Epoch 48/60
+ — val_f1_macro=0.9219 (melhor 0.9219 na época 48)
+613/613 - 12s - 20ms/step - accuracy: 0.9080 - loss: 0.2768 - val_accuracy: 0.9218 - val_loss: 0.2415 - val_f1_macro: 0.9219 - tempo_epoca_s: 12.1321
+Epoch 49/60
+ — val_f1_macro=0.9064 (melhor 0.9219 na época 48)
+613/613 - 12s - 20ms/step - accuracy: 0.9072 - loss: 0.2750 - val_accuracy: 0.9066 - val_loss: 0.3155 - val_f1_macro: 0.9064 - tempo_epoca_s: 12.1704
+Epoch 50/60
+ — val_f1_macro=0.9163 (melhor 0.9219 na época 48)
+613/613 - 12s - 20ms/step - accuracy: 0.9090 - loss: 0.2679 - val_accuracy: 0.9161 - val_loss: 0.2953 - val_f1_macro: 0.9163 - tempo_epoca_s: 12.2787
+Epoch 51/60
+ — val_f1_macro=0.9250 (melhor 0.9250 na época 51)
+613/613 - 13s - 22ms/step - accuracy: 0.9045 - loss: 0.2790 - val_accuracy: 0.9256 - val_loss: 0.2611 - val_f1_macro: 0.9250 - tempo_epoca_s: 13.0290
+Epoch 52/60
+ — val_f1_macro=0.9228 (melhor 0.9250 na época 51)
+613/613 - 13s - 21ms/step - accuracy: 0.9031 - loss: 0.2801 - val_accuracy: 0.9237 - val_loss: 0.2457 - val_f1_macro: 0.9228 - tempo_epoca_s: 13.1464
+Epoch 53/60
+ — val_f1_macro=0.8972 (melhor 0.9250 na época 51)
+613/613 - 12s - 20ms/step - accuracy: 0.9106 - loss: 0.2616 - val_accuracy: 0.8970 - val_loss: 0.3119 - val_f1_macro: 0.8972 - tempo_epoca_s: 12.3367
+Epoch 54/60
+ — val_f1_macro=0.9152 (melhor 0.9250 na época 51)
+613/613 - 12s - 20ms/step - accuracy: 0.9100 - loss: 0.2615 - val_accuracy: 0.9152 - val_loss: 0.2607 - val_f1_macro: 0.9152 - tempo_epoca_s: 12.3274
+Epoch 55/60
+ — val_f1_macro=0.9247 (melhor 0.9250 na época 51)
+613/613 - 13s - 21ms/step - accuracy: 0.9114 - loss: 0.2617 - val_accuracy: 0.9266 - val_loss: 0.2690 - val_f1_macro: 0.9247 - tempo_epoca_s: 12.7694
+Epoch 56/60
+ — val_f1_macro=0.9266 (melhor 0.9266 na época 56)
+613/613 - 12s - 20ms/step - accuracy: 0.9137 - loss: 0.2473 - val_accuracy: 0.9276 - val_loss: 0.2390 - val_f1_macro: 0.9266 - tempo_epoca_s: 12.3077
+Epoch 57/60
+ — val_f1_macro=0.9154 (melhor 0.9266 na época 56)
+613/613 - 13s - 20ms/step - accuracy: 0.9127 - loss: 0.2526 - val_accuracy: 0.9161 - val_loss: 0.2798 - val_f1_macro: 0.9154 - tempo_epoca_s: 12.5470
+Epoch 58/60
+ — val_f1_macro=0.9070 (melhor 0.9266 na época 56)
+613/613 - 12s - 20ms/step - accuracy: 0.9137 - loss: 0.2471 - val_accuracy: 0.9066 - val_loss: 0.2936 - val_f1_macro: 0.9070 - tempo_epoca_s: 12.1801
+Epoch 59/60
+ — val_f1_macro=0.8895 (melhor 0.9266 na época 56)
+613/613 - 12s - 20ms/step - accuracy: 0.9139 - loss: 0.2352 - val_accuracy: 0.8923 - val_loss: 0.3420 - val_f1_macro: 0.8895 - tempo_epoca_s: 12.0387
+Epoch 60/60
+ — val_f1_macro=0.8812 (melhor 0.9266 na época 56)
+613/613 - 12s - 20ms/step - accuracy: 0.9100 - loss: 0.2499 - val_accuracy: 0.8856 - val_loss: 0.3869 - val_f1_macro: 0.8812 - tempo_epoca_s: 12.0577
+{
+  "experimento": "CNN-B-128",
+  "familia": "CNN",
+  "variante": "B",
+  "resolucao": 128,
+  "parametros": 424042,
+  "parametros_treinaveis": 423082,
+  "funcao_perda": "sparse_categorical_crossentropy",
+  "otimizador": "Adam",
+  "taxa_aprendizagem": 0.001,
+  "lote": 8,
+  "limite_epocas": 60,
+  "criterio_parada": "executa todas as épocas; checkpoint pelo maior F1 macro de validação",
+  "parada_antecipada_ativa": false,
+  "paciencia": 4,
+  "epocas_executadas": 60,
+  "checkpoint_epoca": 56,
+  "f1_macro_validacao_checkpoint": 0.9265844605002889,
+  "acuracia_validacao_checkpoint": 0.9275500476644424,
+  "perda_validacao_checkpoint": 0.23897120356559753,
+  "imagens_treino": 4901,
+  "imagens_validacao": 1049,
+  "preprocessamento": "RGB, redimensionamento bilinear com antialias a partir do original 256x256, pixels/255",
+  "aumento": "espelhamento horizontal/vertical e rotação de 90° aleatórios (só treino)",
+  "semente": 42,
+  "tempo_total_segundos": 779.0436471720002,
+  "tempo_medio_epoca_segundos": 12.94337118779996,
+  "metodo_tempo": "time.perf_counter em volta de model.fit; inclui leitura/cache das imagens na 1ª época e a predição de validação usada no F1; exclui download e preparação das partições",
+  "tamanho_modelo_bytes": 1770915,
+  "hardware": {
+    "dispositivo": "GPU",
+    "gpus": [
+      "NVIDIA GeForce RTX 2050"
+    ],
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+    "nucleos_cpu": 12,
+    "sistema": "Linux-7.2.11-arch1-1-x86_64-with-glibc2.44"
+  },
+  "versoes": {
+    "python": "3.12.16",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "pillow": "12.3.0"
+  },
+  "data": "2026-12-01T13:09:51+00:00"
+}

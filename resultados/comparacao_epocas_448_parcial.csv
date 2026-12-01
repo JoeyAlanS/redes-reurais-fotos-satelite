@@ -1,0 +1,11 @@
+cenario,origem,limite_epocas,epocas_consideradas,checkpoint_epoca,f1_macro_validacao,acuracia_validacao,perda_validacao,tempo_acumulado_s
+mesma_execucao_ate_12,tentativa_limite_448_interrompida,12,12,8,0.807271,0.816015,0.501037,193.2
+mesma_execucao_ate_24,tentativa_limite_448_interrompida,24,24,19,0.870528,0.872259,0.392983,340.9
+mesma_execucao_ate_60,tentativa_limite_448_interrompida,60,60,56,0.924245,0.92469,0.232448,782.5
+mesma_execucao_ate_100,tentativa_limite_448_interrompida,100,100,87,0.943032,0.943756,0.205092,1276.5
+mesma_execucao_ate_150,tentativa_limite_448_interrompida,150,150,149,0.959945,0.959962,0.189713,1889.8
+mesma_execucao_ate_200,tentativa_limite_448_interrompida,200,200,165,0.963645,0.963775,0.159412,2509.7
+mesma_execucao_ate_250,tentativa_limite_448_interrompida,250,250,229,0.967512,0.967588,0.196657,3120.1
+mesma_execucao_ate_300,tentativa_limite_448_interrompida,300,300,289,0.968322,0.968541,0.168434,3730.8
+mesma_execucao_ate_350,tentativa_limite_448_interrompida,350,350,335,0.971363,0.971401,0.205722,4341.2
+mesma_execucao_ate_387,tentativa_limite_448_interrompida,387,387,372,0.973248,0.973308,0.198878,4886.3

@@ -1,6 +1,7 @@
 """Treina uma execução final por vez, sempre com pesos inicializados do zero.
 
-O checkpoint e a parada antecipada usam o F1 macro de validação (métrica principal de seleção).
+O checkpoint usa o F1 macro de validação (métrica principal de seleção).
+A parada antecipada pode ser desligada para comparar um número fixo de épocas.
 Nada do conjunto de teste é lido aqui.
 """
 
@@ -30,12 +31,14 @@ SEED = 42
 
 
 class SelecaoF1Macro(tf.keras.callbacks.Callback):
-    """Calcula o F1 macro de validação a cada época, guarda o melhor checkpoint e para por paciência."""
+    """Calcula F1 macro, guarda o melhor checkpoint e opcionalmente para por paciência."""
 
-    def __init__(self, validation, labels, checkpoint: Path, export_model: tf.keras.Model, patience: int):
+    def __init__(self, validation, labels, checkpoint: Path, export_model: tf.keras.Model,
+                 patience: int, stop_early: bool = True):
         super().__init__()
         self.validation, self.labels = validation, np.asarray(labels)
         self.checkpoint, self.export_model, self.patience = checkpoint, export_model, patience
+        self.stop_early = stop_early
         self.best_f1, self.best_epoch, self.best_weights, self.wait = -1.0, 0, None, 0
         self.best_logs, self.epoch_times = {}, []
 
@@ -57,7 +60,7 @@ class SelecaoF1Macro(tf.keras.callbacks.Callback):
             self.export_model.save(self.checkpoint)
         else:
             self.wait += 1
-            if self.wait >= self.patience:
+            if self.stop_early and self.wait >= self.patience:
                 self.model.stop_training = True
         print(f" — val_f1_macro={f1:.4f} (melhor {self.best_f1:.4f} na época {self.best_epoch})")
 
@@ -76,6 +79,8 @@ def hardware() -> dict:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("experimento", choices=RUNS)
+    parser.add_argument("--todas-epocas", action="store_true",
+                        help="executa todas as épocas; ainda salva o checkpoint de maior F1 de validação")
     args = parser.parse_args()
     load_dotenv(ROOT / ".env")
     family, variant, resolution = RUNS[args.experimento]
@@ -105,7 +110,8 @@ def main():
     checkpoint.parent.mkdir(parents=True, exist_ok=True)
     history_path.parent.mkdir(parents=True, exist_ok=True)
     selection = SelecaoF1Macro(validation, validation_labels, checkpoint,
-                               build_model(family, variant, resolution), patience)
+                               build_model(family, variant, resolution), patience,
+                               stop_early=not args.todas_epocas)
     started = time.perf_counter()
     model.fit(train, validation_data=validation, epochs=epochs, verbose=2,
                         callbacks=[selection, tf.keras.callbacks.CSVLogger(history_path)])
@@ -122,7 +128,10 @@ def main():
         "parametros_treinaveis": int(sum(np.prod(w.shape) for w in saved.trainable_weights)),
         "funcao_perda": "sparse_categorical_crossentropy", "otimizador": "Adam",
         "taxa_aprendizagem": LEARNING_RATE, "lote": batch, "limite_epocas": epochs,
-        "criterio_parada": f"F1 macro de validação sem melhora por {patience} épocas; restaura a melhor época",
+        "criterio_parada": ("executa todas as épocas; checkpoint pelo maior F1 macro de validação"
+                            if args.todas_epocas else
+                            f"F1 macro de validação sem melhora por {patience} épocas; restaura a melhor época"),
+        "parada_antecipada_ativa": not args.todas_epocas,
         "paciencia": patience, "epocas_executadas": len(epoch_times), "checkpoint_epoca": selection.best_epoch,
         "f1_macro_validacao_checkpoint": f1_saved,
         "acuracia_validacao_checkpoint": float(accuracy_score(validation_labels, predicted)),

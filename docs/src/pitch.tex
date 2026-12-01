@@ -152,6 +152,14 @@ CNN-B-256 & \res{CNN-B-256/f1_macro_validacao} & \res{CNN-B-256/acuracia_teste} 
 \raggedright\small As MLPs ficaram perto de F1 0,53 no teste. A CNN-B-128 atingiu o checkpoint na época 10; depois, a perda de validação subiu de 0,515 para 0,872, enquanto a de treino caiu.
 \end{frame}
 
+\begin{frame}{Estudo posterior: mais épocas na CNN-B-128}
+\centering\figuraarq{0.86\linewidth}{3.9cm}{comparacao_epocas_448_parcial.png}{scripts/comparar_epocas.py}
+\vskip1mm
+\raggedright\footnotesize
+Limite \textbf{448}; interrompido após \textbf{387 épocas}. Melhor checkpoint: época \textbf{372}, F1 de validação \textbf{97,32\%} e acurácia \textbf{97,33\%}. De 150 a 387 épocas, o ganho foi de 1,33 ponto percentual por cerca de 50 minutos.\par\vskip2mm
+\destaque{\textbf{Somente validação:} o teste do artigo pertence ao treino original de 12 épocas.}
+\end{frame}
+
 \begin{frame}{MLP × CNN em 128\,×\,128}
 \begin{columns}[T]
 \begin{column}{0.38\textwidth}
@@ -217,6 +225,7 @@ Três desertos foram previstos como floresta ou montanha; um tanque e um aeropor
 \item \textbf{Quase-duplicatas:} o \textit{hash} não pega cenas vizinhas parcialmente sobrepostas, então o teste pode ser otimista
 \item \textbf{Resolução simulada:} reduzimos a mesma imagem; um sensor mais grosseiro real tem outro ruído e outro borramento
 \item \textbf{Sem pré-treino} nos 6 modelos; o bônus YOLO pré-treinado ainda não foi executado
+\item \textbf{Estudo longo exploratório:} 387 épocas concluídas de 448 solicitadas; sem nova avaliação de teste
 \end{itemize}
 \end{frame}
 

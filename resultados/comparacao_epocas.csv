@@ -1,0 +1,6 @@
+cenario,origem,limite_epocas,epocas_consideradas,checkpoint_epoca,f1_macro_validacao,acuracia_validacao,perda_validacao,tempo_acumulado_s
+treino_original_12,execucao_independente,12,12,10,0.819507,0.819828,0.514675,181.4
+treino_24_com_parada,execucao_independente,24,12,8,0.825504,0.823642,0.502369,187.9
+mesma_execucao_60_ate_12,mesma_execucao_60,12,12,10,0.825917,0.825548,0.5203,194.4
+mesma_execucao_60_ate_24,mesma_execucao_60,24,24,17,0.871286,0.870353,0.402349,336.3
+mesma_execucao_60_ate_60,mesma_execucao_60,60,60,56,0.926584,0.92755,0.238971,776.6
