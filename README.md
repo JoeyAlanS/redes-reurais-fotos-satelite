@@ -97,7 +97,7 @@ As camadas ocultas das MLPs usam BatchNorm e Dropout de 0,3; as CNNs têm Dropou
 | Inicialização | pesos novos em todas as execuções, sem pré-treinamento |
 | Perda / otimizador | entropia cruzada categórica esparsa / Adam, taxa 0,001 |
 | Lote executado | 8 nas duas resoluções (`BATCH_SIZE_128`, `BATCH_SIZE_256`), para caber na RTX 2050 de 4 GB |
-| Épocas executadas | protocolo original: até 12; estudo de 60: 60 completas; tentativa com limite 448: interrompida após 387 completas |
+| Épocas executadas | protocolo original: até 12; estudo de 60: 60 completas; tentativa com limite 448: 387 completas; retomada ramificada do checkpoint 372 até a época 448 |
 | Seleção e parada | F1 macro de validação calculado a cada época; checkpoint da época de maior F1; parada após 4 épocas sem melhora (`PATIENCE`) |
 | Semente | 42 (`keras.utils.set_random_seed`, embaralhamento e sorteio das partições) |
 | Aumento | espelhamento horizontal/vertical e rotação de 90° aleatórios, só no treino (`AUGMENTATION=1`) |
@@ -151,7 +151,7 @@ Sem `--todas-epocas`, a parada por paciência continua ativa e o treino pode ter
 
 ### Tentativa com limite de 448 épocas: interrompida após 387
 
-Uma nova execução da `CNN-B-128` foi iniciada do zero com limite de **448 épocas**, mantendo os mesmos dados, arquitetura, lote 8, Adam 0,001, aumento, semente 42 e checkpoint por F1 macro de validação. A parada antecipada ficou desativada com `--todas-epocas`. O usuário pediu a interrupção durante a época 388; portanto **387 épocas foram concluídas**. O arquivo salvo foi verificado por nova inferência nas 1.049 imagens de validação. O melhor checkpoint ocorreu na **época 372**: F1 macro **97,32%**, acurácia **97,33%** (1.021/1.049 imagens) e precisão macro **97,35%**. A época 387 teve F1 de 94,75%; seus pesos não substituíram o checkpoint. Não existe resultado de 448 épocas completas.
+Uma nova execução da `CNN-B-128` foi iniciada do zero com limite de **448 épocas**, mantendo os mesmos dados, arquitetura, lote 8, Adam 0,001, aumento, semente 42 e checkpoint por F1 macro de validação. A parada antecipada ficou desativada com `--todas-epocas`. O usuário pediu a interrupção durante a época 388; portanto **387 épocas foram concluídas nessa execução original**. O arquivo salvo foi verificado por nova inferência nas 1.049 imagens de validação. O melhor checkpoint ocorreu na **época 372**: F1 macro **97,32%**, acurácia **97,33%** (1.021/1.049 imagens) e precisão macro **97,35%**. A época 387 teve F1 de 94,75%; seus pesos não substituíram o checkpoint.
 
 Comparação dos melhores checkpoints observados **dentro dessa mesma execução**:
 
@@ -169,6 +169,21 @@ O ganho de 150 a 387 épocas foi de 1,33 ponto percentual de F1 por cerca de 50 
 Histórico, metadados, relatório por classe e gráfico: `resultados/historicos/CNN-B-128-448ep-parcial.csv`, `modelos/CNN-B-128-448ep-parcial.json`, `resultados/metricas/CNN-B-128-448ep-parcial_validacao_por_classe.csv` e `resultados/figuras/comparacao_epocas_448_parcial.png`. A tabela reproduzível está em `resultados/comparacao_epocas_448_parcial.csv`; `scripts/comparar_epocas.py` regenera os gráficos e as tabelas. O checkpoint local `.keras` fica fora do Git, como os demais modelos. O `.env` local e o `.env.example` têm `MAX_EPOCHS=448` como **limite configurado**, não como quantidade concluída.
 
 Este é um estudo exploratório de **validação**. O teste do artigo pertence ao protocolo original de 12 épocas e não foi reavaliado para o novo checkpoint; por isso 97,32% não deve ser apresentado como acurácia ou F1 de teste. A seleção do melhor ponto entre centenas de épocas pode favorecer a própria validação, e uma repetição com outras sementes ou um teste independente seria necessária para estimar generalização.
+
+### Retomada a partir do checkpoint da época 372 até a época 448
+
+Depois da interrupção, treinamos mais **76 épocas**, da 373 à 448, começando com os pesos do melhor checkpoint salvo na época 372. Assim, as épocas 373–387 foram **refeitas**. Os pesos e o estado do otimizador na época 387 não existiam; o Adam foi reiniciado. Esta é uma **ramificação** da execução original, não uma continuação exata a partir da época 388. Dados, arquitetura, lote 8, taxa 0,001, aumento e semente permaneceram iguais. A parada antecipada ficou desativada. Cada época nova salvou também o modelo completo mais recente, com estado do otimizador.
+
+O segmento concluiu as 76 épocas em **818,7 s (13,6 min)** na RTX 2050. Seu melhor F1 macro de validação foi **97,322% na época 390**, ligeiramente abaixo dos **97,325%** do checkpoint de origem (372). A época 448 terminou com F1 **96,652%** e acurácia **96,663%**. O melhor checkpoint considerando os dois segmentos continua sendo o da **época 372**, com F1 **97,325%** e acurácia **97,331%**. O arquivo salvo foi recarregado e essa métrica foi reproduzida nas 1.049 imagens de validação. Portanto, neste experimento, continuar até a época 448 **não melhorou o melhor resultado de validação**. O conjunto de teste não foi usado nessa retomada.
+
+O histórico novo está em `resultados/historicos/CNN-B-128-448ep-retomada.csv`, os metadados em `modelos/CNN-B-128-448ep-retomada.json` e o gráfico com as duas trajetórias em `resultados/figuras/comparacao_retomada_448.png`. O modelo completo da última época fica localmente em `modelos/CNN-B-128-448ep-retomada-ultimo.keras` (fora do Git); o melhor checkpoint segue sendo `modelos/CNN-B-128-448ep-parcial.keras`. Para reproduzir a ramificação em uma cópia isolada que contenha o checkpoint de origem:
+
+```bash
+./scripts/python_gpu.sh scripts/retomar_448.py --limite 448
+.venv/bin/python scripts/grafico_retomada_448.py
+```
+
+O script recusa sobrescrever os arquivos de uma retomada já executada. Os documentos e slides anteriores retratam a tentativa interrompida em 387 épocas; ao usar o gráfico novo, identifique explicitamente a ramificação e o reinício do otimizador.
 
 ## Evidências geradas (`scripts/avaliar.py`)
 
