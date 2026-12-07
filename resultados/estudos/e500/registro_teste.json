@@ -1,0 +1,17 @@
+{
+  "estudo": "e500",
+  "leituras": [
+    {
+      "data": "2026-12-04T10:00:07+00:00",
+      "reavaliacao": false,
+      "checkpoints_sha256": {
+        "MLP-A-128": "4ae3b2ad8a644d2c35267f70d162b6f0c18c23f30098741c5c1278398240881a",
+        "MLP-B-128": "681a90ca1bc7fff263c0922436560aefe95c28d3000263e609de5d8db21f68ad",
+        "CNN-A-128": "69e897b548d8ffe60784b155f3ee8f9cae9f3c4f8d57e3514ce00e90c0f0baf9",
+        "CNN-B-128": "d7718e10c9d9987fd3f9e8af687a913d49c97260bfc7aec6cef6af186ffa2d1c",
+        "CNN-A-256": "187d2ddc69c2bf6ed295aedcc1e036ac3c5bb743cb4500c808a01683cb868094",
+        "CNN-B-256": "48fb8b1b2b8dddc2dd0fc4dd45a6270f7ecfda9933247525a3f41491896db781"
+      }
+    }
+  ]
+}

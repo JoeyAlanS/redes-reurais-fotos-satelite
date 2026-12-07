@@ -43,12 +43,12 @@ Joey Alan (matrícula 2320416)\textsuperscript{1}\\[4pt]
 \end{center}
 
 \vspace{4pt}
-\noindent\textbf{Resumo:} Investigamos como arquitetura e resolução afetam a classificação de cenas aéreas e o custo de treino. No recorte de dez classes do NWPU-RESISC45 (7.000 imagens RGB), treinamos do zero duas MLPs e duas CNNs, repetindo as CNNs em 128 e 256 pixels: seis execuções. A divisão estratificada 70/15/15 mantém duplicatas no mesmo conjunto; os checkpoints são escolhidos por F1 macro de validação e o teste é avaliado uma vez. No teste, as MLPs alcançaram F1 macro 0,529 e 0,526, enquanto as CNNs em 128 pixels obtiveram 0,804 e 0,841. A CNN B em 128 pixels foi selecionada pela validação e atingiu 0,841 no teste. Em 256 pixels, a CNN A chegou a 0,809 e a B a 0,820, com cerca de 2,4 vezes o tempo por época. Rio e montanha figuraram entre as confusões mais frequentes. Em estudo posterior, uma execução com limite de 448 épocas foi interrompida após 387; seu melhor F1 de validação foi 0,973 na época 372, sem nova avaliação de teste. Os resultados descrevem uma única semente e este recorte de dados.
+\noindent\textbf{Resumo:} Investigamos arquitetura, resolução e duração do treino na classificação de dez classes do NWPU-RESISC45 (7.000 imagens RGB). Duas MLPs e duas CNNs, estas em 128 e 256 pixels, formam seis configurações treinadas do zero. A divisão estratificada 70/15/15 mantém duplicatas no mesmo conjunto e cada checkpoint é escolhido pelo F1 macro de validação. No protocolo inicial de até 12 épocas, a melhor CNN alcançou F1 macro de teste 0,841. Um estudo posterior isolado, interrompido após 387 épocas completas, chegou a 0,971 no teste. Para comparar as seis configurações com duração suficiente, treinamos cada uma por 500 épocas completas, com lote 8 na RTX 2050 e checkpoint de maior F1 de validação. A CNN-B-256 foi selecionada na validação (F1 0,9800, checkpoint 313) e acertou 1.025 de 1.050 imagens de teste: acurácia 0,9762 e F1 macro 0,9763. O conjunto de teste foi lido em três etapas do projeto; a comparação posterior é descritiva, com uma semente e sem avaliação em regiões novas.
 
 \noindent\textbf{Palavras-chave:} Sensoriamento remoto. Classificação de cenas. Redes neurais convolucionais. Perceptron multicamadas. Resolução espacial.
 
 \vspace{3pt}
-\noindent\textbf{Abstract:} We compare two multilayer perceptrons and two convolutional networks on a ten-class subset of NWPU-RESISC45. The CNNs are trained from scratch at 128 and 256 pixels, yielding six runs. Duplicate images remain in one split, checkpoints are selected by validation macro-F1, and the held-out test set is evaluated once. Test macro-F1 was 0.529 and 0.526 for the MLPs and 0.804 and 0.841 for the 128-pixel CNNs. The validation-selected CNN B at 128 pixels achieved the highest test macro-F1 (0.841). At 256 pixels, CNN A and B reached 0.809 and 0.820, while their time per epoch increased approximately 2.4-fold. A later duration study was stopped after 387 of 448 planned epochs; its best validation macro-F1 was 0.973 at epoch 372, without a new test evaluation. These are results from one seed and dataset split.
+\noindent\textbf{Abstract:} We study architecture, input resolution, and training duration on a ten-class, 7,000-image subset of NWPU-RESISC45. Two MLPs and two CNNs, the latter at 128 and 256 pixels, form six configurations trained from scratch. Duplicates remain within one split and checkpoints are selected by validation macro-F1. In the original 12-epoch protocol, the best CNN reached test macro-F1 0.841. A later single-model run stopped after 387 complete epochs and reached 0.971 on the test set. We then trained all six configurations for 500 complete epochs using batch size 8 on an RTX 2050. Validation selected CNN-B-256 (macro-F1 0.9800, checkpoint 313); on 1,050 test images it achieved accuracy 0.9762 and macro-F1 0.9763, with 1,025 correct predictions. The test set was read in three stages of this project, so later comparisons are descriptive. All configurations use one seed and one dataset split; performance in new regions was not tested.
 
 \noindent\textbf{Keywords:} Remote sensing. Scene classification. Convolutional neural networks. Multilayer perceptron.
 
@@ -64,12 +64,13 @@ O objetivo é responder, nas condições executadas: (i) como duas MLPs e duas C
 
 \subsection{Dados}
 
-Usamos as dez classes definidas no enunciado, com 700 imagens RGB de 256~×~256 pixels cada (Tabela~\ref{tab:dados}). O arquivo foi obtido de uma cópia pública no Hugging Face, porque o link oficial do OneDrive respondeu HTTP 403; a integridade foi conferida por SHA-256. Os originais nunca são alterados, e a ordem das classes da Tabela~\ref{tab:dados} é a mesma em todo o código, nas métricas e nas matrizes.
+Usamos as dez classes definidas no enunciado, com 700 imagens RGB de 256~×~256 pixels cada (Tabela~\ref{tab:dados}). O arquivo foi obtido de uma cópia pública no Hugging Face\footnote{\url{https://huggingface.co/datasets/isaaccorley/resisc45}.}, porque o link oficial do OneDrive respondeu HTTP 403; o arquivo baixado foi registrado por SHA-256 no README para que outra cópia possa ser conferida. Os originais nunca são alterados, e a ordem das classes da Tabela~\ref{tab:dados} é a mesma em todo o código, nas métricas e nas matrizes.
 
-\begin{table}[H]
+\begin{table}[!htb]
 \centering
 \caption{Classes, característica visual investigada e tamanho das partições}\label{tab:dados}
-\small
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
 \begin{tabularx}{\linewidth}{@{}llXrrr@{}}
 \toprule
 Pasta & Classe & Característica visual & Treino & Valid. & Teste\\
@@ -101,11 +102,11 @@ A divisão é 70/15/15, estratificada por classe, com semente 42 e caminhos orde
 
 A Figura~\ref{fig:exemplos} mostra exemplos do treino. Para localizar ambiguidades de forma objetiva, descrevemos cada imagem de treino por histogramas de cor, contraste e gradiente médio e a atribuímos ao centróide de classe mais próximo. Floresta (89\% atribuídas à própria classe) e deserto (76\%) são bem separadas por esses atributos globais, enquanto montanha (14\%) se mistura com rio (27\%), agrícola circular (19\%) e aeroporto (14\%), e aeroporto se confunde com rio (22\%). A distinção dessas classes depende, portanto, de forma e organização espacial, e não só de cor ou textura média, o que motiva a comparação entre MLP e CNN.
 
-\begin{figure}[H]
+\begin{figure}[!htb]
 \centering
 \caption{Exemplos do conjunto de treino e a mesma imagem em 256~×~256 e 128~×~128}\label{fig:exemplos}
-\figuraarq{0.55\linewidth}{7.2cm}{eda_exemplos.png}{notebooks/01\_exploracao.ipynb}\hfill
-\figuraarq{0.41\linewidth}{7.2cm}{eda_resolucao.png}{notebooks/01\_exploracao.ipynb}
+\figuraarq{0.55\linewidth}{6.0cm}{eda_exemplos.png}{notebooks/01\_exploracao.ipynb}\hfill
+\figuraarq{0.41\linewidth}{6.0cm}{eda_resolucao.png}{notebooks/01\_exploracao.ipynb}
 \fonteautores
 \end{figure}
 
@@ -119,7 +120,7 @@ A Tabela~\ref{tab:arq} resume as quatro arquiteturas. As MLPs usam normalizaçã
 
 A normalização em lote usa \textit{momentum} 0,9 em vez do padrão do Keras (0,99). Num teste de duas épocas com o padrão, a variância móvel da primeira camada ainda refletia o valor inicial (0,048, contra 0,003 medido nos lotes), e a validação colapsava numa única classe (11\% de acurácia, contra 66\% no treino). Com 0,9, as estatísticas de inferência acompanham as de treino desde a primeira época.
 
-\begin{table}[H]
+\begin{table}[!htb]
 \centering
 \caption{Arquiteturas, parâmetros e hipótese de cada comparação}\label{tab:arq}
 \small
@@ -146,7 +147,7 @@ O tempo é medido com \texttt{time.perf\_counter} em volta do treinamento, inclu
 
 A Tabela~\ref{tab:resultados} reúne desempenho e custo. As métricas detalhadas por classe estão em \nolinkurl{resultados/metricas/} e no notebook \nolinkurl{notebooks/02_resultados.ipynb}.
 
-\begin{table}[H]
+\begin{table}[!htb]
 \centering
 \caption{Desempenho (validação e teste) e custo dos seis treinamentos}\label{tab:resultados}
 \footnotesize
@@ -168,37 +169,37 @@ CNN-B-256 & \res{CNN-B-256/f1_macro_validacao} & \res{CNN-B-256/acuracia_teste} 
 \fonte{elaborado pelos autores. Lote de 8 imagens; NVIDIA GeForce RTX 2050 (4~GB). Tempo inclui validação por época.}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[!htb]
 \centering
 \caption{Perda de treino e validação por época (linha pontilhada: checkpoint escolhido pelo F1 macro de validação)}\label{fig:curvas}
-\figuraarq{0.9\linewidth}{6.6cm}{painel_curvas_perda.png}{scripts/avaliar.py}
+\figuraarq{0.9\linewidth}{5.6cm}{painel_curvas_perda.png}{scripts/avaliar.py}
 \fonteautores
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htb]
 \centering
 \caption{Acurácia de treino e validação e F1 macro de validação por época; linha pontilhada: checkpoint}\label{fig:curvas-acc}
-\figuraarq{0.9\linewidth}{6.0cm}{painel_curvas_acuracia.png}{scripts/avaliar.py}
+\figuraarq{0.9\linewidth}{5.2cm}{painel_curvas_acuracia.png}{scripts/avaliar.py}
 \fonteautores
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htb]
 \centering
 \caption{Matrizes de confusão no teste, normalizadas por classe real (reais nas linhas, previstas nas colunas)}\label{fig:confusao}
-\figuraarq{0.95\linewidth}{10cm}{painel_confusao_teste.png}{scripts/avaliar.py}
+\figuraarq{0.95\linewidth}{9cm}{painel_confusao_teste.png}{scripts/avaliar.py}
 \fonteautores
 \end{figure}
 
 Na resolução de 128 pixels, a CNN~A superou a MLP~A por 0,275 ponto de F1 macro no teste; a CNN~B superou a MLP~B por 0,315. A CNN~B em 128 pixels foi escolhida pelo maior F1 macro de validação (0,820) e alcançou 0,841 no teste. Ao dobrar a entrada, a CNN~A ganhou apenas 0,005 ponto de F1 de teste, enquanto a CNN~B perdeu 0,021. O tempo médio por época aumentou 2,44 vezes na CNN~A e 2,39 vezes na B, sem mudar os parâmetros. As matrizes completas estão em \nolinkurl{resultados/metricas/} e as figuras individuais em \nolinkurl{resultados/figuras/}.
 
-\begin{figure}[H]
+\begin{figure}[!htb]
 \centering
 \caption{F1 macro de teste versus tempo total e número de parâmetros}\label{fig:custo}
 \figuraarq{0.84\linewidth}{5.3cm}{desempenho_custo_teste.png}{scripts/avaliar.py}
 \fonteautores
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htb]
 \centering
 \caption{Erros de teste de maior confiança do modelo de maior F1 macro de validação (\res{sel/modelo_erros})}\label{fig:erros}
 \figuraarq{\linewidth}{4.2cm}{erros_teste.png}{scripts/avaliar.py, após prever.py -{}-teste}
@@ -207,9 +208,9 @@ Na resolução de 128 pixels, a CNN~A superou a MLP~A por 0,275 ponto de F1 macr
 
 \subsection{Estudo exploratório posterior: duração do treino}
 
-Após o protocolo original, repetimos a CNN~B de 128 pixels do zero, mantendo dados, arquitetura, lote 8, Adam com taxa 0,001, aumento e semente 42. Para observar épocas tardias, desligamos a parada antecipada, mas mantivemos o checkpoint de maior F1 macro de validação. O limite solicitado era 448 épocas; a execução foi interrompida manualmente durante a época 388, depois de \textbf{387 épocas completas}. Portanto, esta seção não apresenta resultado de 448 épocas completas. O modelo salvo foi recarregado e previu novamente as 1.049 imagens de validação, reproduzindo o F1 do histórico.
+Após o protocolo original, repetimos a CNN~B de 128 pixels do zero, mantendo dados, arquitetura, lote 8, Adam com taxa 0,001, aumento e semente 42. Para observar épocas tardias, desligamos a parada antecipada, mas mantivemos o checkpoint de maior F1 macro de validação. O limite solicitado era 448 épocas; a execução foi interrompida manualmente durante a época 388, depois de \textbf{387 épocas completas}. Portanto, esta seção não apresenta resultado de 448 épocas completas. O modelo salvo foi recarregado e previu novamente as 1.049 imagens de validação, reproduzindo o F1 do histórico. Como o arquivo salvo não guardava o estado do otimizador, a continuação até 448 foi uma ramificação a partir do checkpoint 372, com Adam reiniciado; nenhuma das 76 épocas dessa ramificação superou o F1 de validação do checkpoint 372.
 
-\begin{table}[H]
+\begin{table}[!htb]
 \centering
 \caption{Melhor checkpoint até cada limite na mesma execução interrompida}\label{tab:epocas-extra}
 \footnotesize
@@ -231,14 +232,49 @@ Após o protocolo original, repetimos a CNN~B de 128 pixels do zero, mantendo da
 
 O checkpoint da época 372 acertou 1.021 das 1.049 imagens de validação; sua precisão macro foi 0,9735. A época 387 terminou com F1 macro 0,9475, por isso seus pesos não foram usados. Entre os limites de 150 e 387 épocas, o melhor F1 cresceu apenas 0,0133 em cerca de 50 minutos adicionais. A perda de treino se aproximou de zero, enquanto a de validação permaneceu variável, em torno de 0,2 no trecho final (Figura~\ref{fig:epocas-extra}). Isso indica ganhos decrescentes e risco de sobreajuste ao insistir em centenas de épocas; não estabelece que a época 372 seja ótima em outras execuções.
 
-\begin{figure}[H]
+\begin{figure}[!htb]
 \centering
 \caption{F1 macro e perda no estudo de duração, interrompido após 387 de 448 épocas solicitadas}\label{fig:epocas-extra}
-\figuraarq{0.98\linewidth}{7.0cm}{comparacao_epocas_448_parcial.png}{scripts/comparar_epocas.py}
+\figuraarq{0.98\linewidth}{6.0cm}{comparacao_epocas_448_parcial.png}{scripts/comparar_epocas.py}
 \fonte{elaborado pelos autores a partir do histórico de validação; o teste não foi usado.}
 \end{figure}
 
-Esta comparação é exploratória e usa repetidamente a mesma validação para escolher o checkpoint. As métricas de teste da Tabela~\ref{tab:resultados} pertencem somente aos seis treinamentos originais de até 12 épocas; elas \textbf{não} são métricas do checkpoint da época 372. O novo checkpoint não foi avaliado no teste, e sua generalização exigiria confirmação independente. Também houve pressão de memória: o swap de 4~GB ficou cheio e algumas épocas foram mais lentas, embora o treino tenha prosseguido até a interrupção solicitada.
+Esta comparação é exploratória e usa repetidamente a mesma validação para escolher o checkpoint. As métricas de teste da Tabela~\ref{tab:resultados} pertencem somente aos seis treinamentos originais de até 12 épocas. Depois de encerrado o estudo, o checkpoint 372 foi avaliado uma vez no teste: 1.020 acertos em 1.050 imagens, F1 macro 0,971 e acurácia 0,971; as confusões mais frequentes foram tanques previstos como aeroporto (5) e montanha como deserto (4). Essa foi a segunda leitura do mesmo teste no projeto, feita sem reajustar nada com base nela, mas o teste deixa de ser uma avaliação totalmente independente. Também houve pressão de memória: o swap de 4~GB ficou cheio e algumas épocas foram mais lentas, embora o treino tenha prosseguido até a interrupção solicitada.
+
+\subsection{Estudo comparativo posterior: seis arquiteturas por 500 épocas}
+
+Para superar o limite curto do protocolo inicial, treinamos as seis configurações novamente, cada uma do zero por \textbf{500 épocas completas}, sem parada antecipada. Mantivemos partições, semente 42, aumento apenas no treino, lote 8, entropia cruzada categórica esparsa e Adam com taxa inicial 0,001. A GPU foi uma NVIDIA GeForce RTX 2050. Em cada execução, o checkpoint salvo foi o de maior F1 macro de validação, não o peso da época 500. As épocas selecionadas variaram de 214 a 495 (Tabela~\ref{tab:e500}). Os históricos, pesos e metadados estão isolados em \nolinkurl{resultados/estudos/e500/} e \nolinkurl{modelos/estudos/e500/}; o conjunto de teste não foi usado durante o treino ou a seleção.
+
+\begin{table}[!htb]
+\centering
+\caption{Estudo e500: F1 macro de validação e desempenho no teste (1.050 imagens)}\label{tab:e500}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Modelo & Checkpoint & F1 valid. & Acurácia teste & Precisão teste & F1 teste\\
+\midrule
+MLP-A-128 & 214 & 0,6387 & 0,6286 & 0,6208 & 0,6155\\
+MLP-B-128 & 253 & 0,6674 & 0,6752 & 0,6667 & 0,6652\\
+CNN-A-128 & 495 & 0,9598 & 0,9619 & 0,9631 & 0,9620\\
+CNN-B-128 & 428 & 0,9705 & 0,9648 & 0,9662 & 0,9649\\
+CNN-A-256 & 408 & 0,9444 & 0,9429 & 0,9440 & 0,9426\\
+CNN-B-256 & \textbf{313} & \textbf{0,9800} & \textbf{0,9762} & \textbf{0,9765} & \textbf{0,9763}\\
+\bottomrule
+\end{tabular}
+\fonte{\nolinkurl{resultados/estudos/e500/experimentos.csv}; precisão e F1 são médias macro. Todos os modelos completaram 500 épocas.}
+\end{table}
+
+Selecionada pelo F1 de validação, a CNN-B-256 acertou 1.025 das 1.050 imagens de teste. Seus 25 erros se concentraram em deserto (7), aeroporto (5) e rio (4); a confusão dirigida mais frequente foi deserto previsto como montanha (5). A matriz da Figura~\ref{fig:e500-confusao} mostra contagens e proporções por classe real. O custo médio por época passou de 10,2 para 29,9 segundos entre CNN-B-128 e CNN-B-256, enquanto o F1 de teste subiu de 0,9649 para 0,9763; para a CNN A, 256 pixels reduziu o F1 de teste de 0,9620 para 0,9426. Portanto, o efeito da resolução dependeu da arquitetura nesta execução. Na resolução de 128 pixels, a CNN-B obteve F1 macro de teste de 0,9649 contra 0,9620 da CNN-A, uma diferença de +0,0029 (+0,29 ponto percentual); na validação, a diferença foi +1,07 pontos percentuais. Na resolução de 256 pixels, a diferença de F1 de teste entre CNN-B (0,9763) e CNN-A (0,9426) foi +0,0337 (+3,37 pontos percentuais), e a diferença na validação foi +3,56 pontos percentuais. A soma das durações registradas nos seis JSONs foi 43.752,474 segundos (729 minutos e 12,474 segundos; 12 horas, 9 minutos e 12,474 segundos). Arredondando esse total ao segundo mais próximo, são 729 minutos e 12 segundos. Somar os seis tempos individuais já arredondados ao segundo resulta em 729 minutos e 13 segundos; essa diferença de um segundo decorre do arredondamento de cada parcela.
+
+\begin{figure}[!htb]
+\centering
+\caption{Matriz de confusão da CNN-B-256 no teste do estudo e500}\label{fig:e500-confusao}
+\includegraphics[width=0.98\linewidth,height=6.2cm,keepaspectratio]{../../resultados/estudos/e500/figuras/confusao_CNN-B-256_teste.png}
+\fonte{\nolinkurl{resultados/estudos/e500/metricas/CNN-B-256_teste_confusao.csv}.}
+\end{figure}
+
+O estudo e500 constituiu a \textbf{terceira leitura} do mesmo teste no projeto, depois dos seis treinos originais e do estudo isolado da CNN-B-128. O arquivo \nolinkurl{resultados/estudos/e500/registro_teste.json} registra data e SHA-256 dos seis checkpoints. Não usamos as métricas de teste para escolher o checkpoint, mas as leituras anteriores reduzem a independência da avaliação posterior. As diferenças observadas são descritivas de uma semente e de uma única divisão; novas sementes e regiões são necessárias para estimar robustez.
 
 \section{Discussão}
 
@@ -250,13 +286,15 @@ Esta comparação é exploratória e usa repetidamente a mesma validação para 
 
 \textbf{Confusões e aspectos visuais.} Na CNN~B de 128 pixels, 21 rios foram classificados como montanha, 17 áreas agrícolas circulares como montanha e 11 desertos como montanha. Rio (F1 0,648) e montanha (0,672) foram as classes mais difíceis. A semelhança de textura e as sombras podem contribuir, mas as matrizes não identificam uma causa única. Entre os seis erros de maior confiança da Figura~\ref{fig:erros}, três desertos foram previstos como floresta ou montanha; houve ainda um tanque e um aeroporto previstos como residencial densa, e um rio como floresta. O alto grau de confiança mostra que esses casos merecem inspeção visual e análise de calibração.
 
-\textbf{Subajuste e sobreajuste.} As MLPs mantiveram perda de treino acima de 1,5 e F1 de teste próximo de 0,53, indícios de capacidade efetiva ou aprendizagem insuficiente sob o protocolo adotado. Na execução original de até 12 épocas, a CNN~B-128 teve perda de validação 0,515 no checkpoint da época 10 e 0,872 na época 12, enquanto a perda de treino caiu de 0,674 para 0,629. A divergência posterior ao checkpoint sugere sobreajuste ou instabilidade naquela execução; salvar a melhor época evitou usar os pesos finais. As curvas de perda (Figura~\ref{fig:curvas}) e acurácia (Figura~\ref{fig:curvas-acc}) mostram as seis trajetórias originais. O estudo posterior da Figura~\ref{fig:epocas-extra} revelou melhora mais tardia na validação, com ganhos menores após aproximadamente 150 épocas.
+\textbf{Subajuste e sobreajuste.} As MLPs terminaram com perda de treino de 1,49 (A) e 1,55 (B) e F1 de teste próximo de 0,53, indícios de capacidade efetiva ou aprendizagem insuficiente sob o protocolo adotado. Na execução original de até 12 épocas, a CNN~B-128 teve perda de validação 0,515 no checkpoint da época 10 e 0,872 na época 12, enquanto a perda de treino caiu de 0,674 para 0,629. A divergência posterior ao checkpoint sugere sobreajuste ou instabilidade naquela execução; salvar a melhor época evitou usar os pesos finais. As curvas de perda (Figura~\ref{fig:curvas}) e acurácia (Figura~\ref{fig:curvas-acc}) mostram as seis trajetórias originais. O estudo posterior da Figura~\ref{fig:epocas-extra} revelou melhora mais tardia na validação, com ganhos menores após aproximadamente 150 épocas: o limite de 12 épocas, somado à paciência de 4, produziu subajuste. As comparações entre arquiteturas e resoluções desta seção valem, portanto, para treinos curtos.
+
+\textbf{Comparação após 500 épocas.} Com maior duração, ambas as CNNs de 128 pixels alcançaram F1 de teste superior a 0,96, enquanto as MLPs ficaram entre 0,62 e 0,67. A CNN-B-256 liderou pelo critério pré-definido de validação e também no teste, com F1 0,9763. A diferença de 0,0114 para a CNN-B-128 veio acompanhada de quase três vezes o tempo por época. A CNN-A-256 foi inferior à CNN-A-128; portanto, não há ganho uniforme ao dobrar a resolução. Como cada configuração teve apenas uma execução, diferenças pequenas não estabelecem superioridade estatística.
 
 \textbf{Limites de generalização.} Cada configuração foi treinada uma única vez, com uma semente, então diferenças pequenas entre modelos podem estar dentro da variação aleatória entre execuções e não demonstram superioridade geral. O RESISC45 vem do Google Earth, com resolução espacial variável e regiões, estações e sensores misturados em todas as partições. Assim, o teste mede o desempenho em imagens da mesma distribuição, não em regiões, sensores ou épocas novas. O \textit{hash} perceptual detecta cópias e pequenas variações, mas não cenas vizinhas sobrepostas parcialmente, que podem tornar o teste otimista. Por fim, a resolução foi alterada por reamostragem da mesma imagem; uma imagem nativamente mais grosseira, capturada por outro sensor, tem ruído e borramento diferentes.
 
 \section{Conclusão}
 
-No recorte estudado, as CNNs em 128 pixels superaram as MLPs: a CNN~B selecionada na validação alcançou F1 macro de teste 0,841, contra 0,529 e 0,526 das MLPs. Dobrar a resolução trouxe ganho de apenas 0,005 para a CNN~A e perda de 0,021 para a B, com aproximadamente 2,4 vezes o tempo por época. Rio e montanha concentraram confusões relevantes, e a análise de seis erros de alta confiança indicou ambiguidades também entre deserto, floresta e área construída. O estudo posterior de duração foi interrompido após 387 épocas e alcançou F1 macro de validação 0,973 no checkpoint da época 372, sem nova medição no teste. Como cada configuração teve uma única execução e o teste compartilha a distribuição do conjunto original, os números não asseguram desempenho em novas regiões ou sensores. Trabalhos futuros incluem repetições com várias sementes, teste em outra base e comparação explícita com modelos pré-treinados; o bônus YOLO ainda não foi executado.
+No protocolo inicial, limitado a até 12 épocas, a melhor CNN obteve F1 macro de teste 0,841. O estudo isolado da CNN-B-128, interrompido após 387 épocas, alcançou 0,971 no teste e indicou que o limite inicial era curto. Repetindo as seis configurações do zero por 500 épocas completas, a CNN-B-256 foi selecionada na validação e obteve F1 macro 0,9763, acurácia 0,9762 e 1.025 acertos em 1.050 imagens de teste. A resolução de 256 pixels melhorou a CNN B, mas piorou a CNN A e custou cerca de três vezes mais por época. Como houve uma execução por configuração e três leituras do mesmo teste ao longo do projeto, estes resultados não asseguram desempenho em novas regiões ou sensores. Trabalhos futuros incluem repetir com outras sementes, avaliar outra base e comparar com modelos pré-treinados; o bônus YOLO ainda não foi executado.
 
 \section*{Referências}
 {\small\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\raggedright

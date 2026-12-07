@@ -1,0 +1,7 @@
+experimento,arquivo,classe_real,classe_prevista,confianca
+CNN-B-256,dados/raw/NWPU-RESISC45/desert/desert_274.jpg,desert,mountain,0.999995
+CNN-B-256,dados/raw/NWPU-RESISC45/desert/desert_614.jpg,desert,mountain,0.993922
+CNN-B-256,dados/raw/NWPU-RESISC45/mountain/mountain_632.jpg,mountain,desert,0.979651
+CNN-B-256,dados/raw/NWPU-RESISC45/desert/desert_173.jpg,desert,mountain,0.967651
+CNN-B-256,dados/raw/NWPU-RESISC45/mountain/mountain_064.jpg,mountain,desert,0.965311
+CNN-B-256,dados/raw/NWPU-RESISC45/storage_tank/storage_tank_514.jpg,storage_tank,airport,0.944185

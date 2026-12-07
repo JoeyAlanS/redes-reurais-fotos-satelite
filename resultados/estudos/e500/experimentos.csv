@@ -1,0 +1,7 @@
+experimento,familia,variante,resolucao,parametros,tamanho_modelo_mb,lote,limite_epocas,paciencia,epocas_executadas,checkpoint_epoca,tempo_total_s,tempo_medio_epoca_s,dispositivo,acuracia_validacao,f1_macro_validacao,precisao_macro_validacao,recall_macro_validacao,classes_sem_previsao_validacao,acuracia_teste,f1_macro_teste,precisao_macro_teste,recall_macro_teste,classes_sem_previsao_teste
+MLP-A-128,MLP,A,128,12586506,48.04,8,500,60,500,214,2827.7,5.5,NVIDIA GeForce RTX 2050,0.6425,0.6387,0.6411,0.6423,,0.6286,0.6155,0.6208,0.6286,
+MLP-B-128,MLP,B,128,12626314,48.22,8,500,60,500,253,2960.4,5.7,NVIDIA GeForce RTX 2050,0.674,0.6674,0.6706,0.6738,,0.6752,0.6652,0.6667,0.6752,
+CNN-A-128,CNN,A,128,95210,0.42,8,500,60,500,495,4527.8,9.0,NVIDIA GeForce RTX 2050,0.96,0.9598,0.9605,0.9599,,0.9619,0.962,0.9631,0.9619,
+CNN-B-128,CNN,B,128,424042,1.69,8,500,60,500,428,5142.1,10.2,NVIDIA GeForce RTX 2050,0.9704,0.9705,0.971,0.9704,,0.9648,0.9649,0.9662,0.9648,
+CNN-A-256,CNN,A,256,95210,0.42,8,500,60,500,408,13305.9,26.6,NVIDIA GeForce RTX 2050,0.9447,0.9444,0.945,0.9446,,0.9429,0.9426,0.944,0.9429,
+CNN-B-256,CNN,B,256,424042,1.69,8,500,60,500,313,14988.5,29.9,NVIDIA GeForce RTX 2050,0.98,0.98,0.9804,0.9799,,0.9762,0.9763,0.9765,0.9762,

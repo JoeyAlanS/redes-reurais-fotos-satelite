@@ -1,0 +1,1618 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796330437.553780  463811 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796330437.584979  463811 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796330438.274195  463811 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796330439.439839  463811 gpu_device.cc:2043] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 1454 MB memory:  -> device: 0, name: NVIDIA GeForce RTX 2050, pci bus id: 0000:01:00.0, compute capability: 8.6
+/home/joey/Documentos/GitHub/redes-reurais-fotos-satelite/.venv/lib/python3.12/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Modelo: CNN_A_128
+camada          tipo                      saída                   parâmetros
+----------------------------------------------------------------------------
+imagem_rgb      InputLayer                128 x 128 x 3                    0
+conv1           Conv2D                    128 x 128 x 32                 864
+bn1             BatchNormalization        128 x 128 x 32                 128
+relu1           ReLU                      128 x 128 x 32                   0
+pool1           MaxPooling2D              64 x 64 x 32                     0
+conv2           Conv2D                    64 x 64 x 64                18.432
+bn2             BatchNormalization        64 x 64 x 64                   256
+relu2           ReLU                      64 x 64 x 64                     0
+pool2           MaxPooling2D              32 x 32 x 64                     0
+conv3           Conv2D                    32 x 32 x 128               73.728
+bn3             BatchNormalization        32 x 32 x 128                  512
+relu3           ReLU                      32 x 32 x 128                    0
+pool3           MaxPooling2D              16 x 16 x 128                    0
+gap             GlobalAveragePooling2D    128                              0
+dropout         Dropout                   128                              0
+classe          Dense                     10                           1.290
+----------------------------------------------------------------------------
+Total de parâmetros: 95.210
+Treináveis: 94.762 | não treináveis (médias/variâncias do BatchNorm): 448
+
+Epoch 1/500
+I0000 00:00:1796330441.806085  463874 service.cc:153] XLA service 0x7f37d4eb8cc0 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
+I0000 00:00:1796330441.806113  463874 service.cc:161]   StreamExecutor [0]: NVIDIA GeForce RTX 2050, Compute Capability 8.6 (Driver: 13.4.0; Runtime: 12.9.0; Toolkit: 12.5.0; DNN: 9.28.1)
+I0000 00:00:1796330441.828507  463874 dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
+I0000 00:00:1796330441.968465  463874 cuda_dnn.cc:461] Loaded cuDNN version 92801
+I0000 00:00:1796330442.011643  463874 dot_merger.cc:481] Merging Dots in computation: a_inference_one_step_on_data_2938__.56
+I0000 00:00:1796330446.993754  463874 device_compiler.h:208] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+I0000 00:00:1796330455.506339  463876 dot_merger.cc:481] Merging Dots in computation: a_inference_one_step_on_data_2938__.56
+ — val_f1_macro=0.5197 (melhor 0.5197 na época 1)
+613/613 - 21s - 35ms/step - accuracy: 0.4919 - loss: 1.4422 - val_accuracy: 0.5605 - val_loss: 1.1568 - val_f1_macro: 0.5197 - tempo_epoca_s: 21.3448 - ram_processo_mb: 2919.2539 - ram_pico_processo_mb: 2918.4336 - gpu_memoria_mb: 1.6018 - gpu_memoria_pico_mb: 375.2224
+Epoch 2/500
+ — val_f1_macro=0.4497 (melhor 0.5197 na época 1)
+613/613 - 9s - 15ms/step - accuracy: 0.5903 - loss: 1.1654 - val_accuracy: 0.4900 - val_loss: 1.3415 - val_f1_macro: 0.4497 - tempo_epoca_s: 9.0384 - ram_processo_mb: 2926.5742 - ram_pico_processo_mb: 2925.8086 - gpu_memoria_mb: 1.6577 - gpu_memoria_pico_mb: 93.6506
+Epoch 3/500
+ — val_f1_macro=0.6475 (melhor 0.6475 na época 3)
+613/613 - 9s - 15ms/step - accuracy: 0.6372 - loss: 1.0530 - val_accuracy: 0.6644 - val_loss: 0.9194 - val_f1_macro: 0.6475 - tempo_epoca_s: 9.0784 - ram_processo_mb: 2929.0977 - ram_pico_processo_mb: 2928.4141 - gpu_memoria_mb: 1.6577 - gpu_memoria_pico_mb: 93.6504
+Epoch 4/500
+ — val_f1_macro=0.7441 (melhor 0.7441 na época 4)
+613/613 - 9s - 15ms/step - accuracy: 0.6684 - loss: 0.9665 - val_accuracy: 0.7502 - val_loss: 0.7657 - val_f1_macro: 0.7441 - tempo_epoca_s: 9.0843 - ram_processo_mb: 2929.6953 - ram_pico_processo_mb: 2928.8984 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 5/500
+ — val_f1_macro=0.6332 (melhor 0.7441 na época 4)
+613/613 - 9s - 15ms/step - accuracy: 0.6901 - loss: 0.8957 - val_accuracy: 0.6549 - val_loss: 0.9263 - val_f1_macro: 0.6332 - tempo_epoca_s: 8.9390 - ram_processo_mb: 2946.0195 - ram_pico_processo_mb: 2945.2578 - gpu_memoria_mb: 1.6560 - gpu_memoria_pico_mb: 93.6487
+Epoch 6/500
+ — val_f1_macro=0.7762 (melhor 0.7762 na época 6)
+613/613 - 9s - 15ms/step - accuracy: 0.7145 - loss: 0.8525 - val_accuracy: 0.7760 - val_loss: 0.6367 - val_f1_macro: 0.7762 - tempo_epoca_s: 9.0710 - ram_processo_mb: 2946.9180 - ram_pico_processo_mb: 2946.2539 - gpu_memoria_mb: 1.6560 - gpu_memoria_pico_mb: 93.6489
+Epoch 7/500
+ — val_f1_macro=0.7050 (melhor 0.7762 na época 6)
+613/613 - 9s - 15ms/step - accuracy: 0.7137 - loss: 0.8224 - val_accuracy: 0.7073 - val_loss: 0.7855 - val_f1_macro: 0.7050 - tempo_epoca_s: 8.9923 - ram_processo_mb: 2946.9297 - ram_pico_processo_mb: 2946.4844 - gpu_memoria_mb: 1.6030 - gpu_memoria_pico_mb: 93.5957
+Epoch 8/500
+ — val_f1_macro=0.7963 (melhor 0.7963 na época 8)
+613/613 - 9s - 15ms/step - accuracy: 0.7227 - loss: 0.7982 - val_accuracy: 0.7998 - val_loss: 0.5876 - val_f1_macro: 0.7963 - tempo_epoca_s: 9.0927 - ram_processo_mb: 2946.9297 - ram_pico_processo_mb: 2946.6055 - gpu_memoria_mb: 1.6030 - gpu_memoria_pico_mb: 93.5959
+Epoch 9/500
+ — val_f1_macro=0.7879 (melhor 0.7963 na época 8)
+613/613 - 9s - 15ms/step - accuracy: 0.7419 - loss: 0.7753 - val_accuracy: 0.7941 - val_loss: 0.6855 - val_f1_macro: 0.7879 - tempo_epoca_s: 9.0325 - ram_processo_mb: 2947.7461 - ram_pico_processo_mb: 2947.3320 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 10/500
+ — val_f1_macro=0.7849 (melhor 0.7963 na época 8)
+613/613 - 9s - 15ms/step - accuracy: 0.7480 - loss: 0.7482 - val_accuracy: 0.7931 - val_loss: 0.6117 - val_f1_macro: 0.7849 - tempo_epoca_s: 8.8959 - ram_processo_mb: 2948.3164 - ram_pico_processo_mb: 2947.6875 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 11/500
+ — val_f1_macro=0.7924 (melhor 0.7963 na época 8)
+613/613 - 9s - 15ms/step - accuracy: 0.7574 - loss: 0.7271 - val_accuracy: 0.7989 - val_loss: 0.6127 - val_f1_macro: 0.7924 - tempo_epoca_s: 9.0700 - ram_processo_mb: 2948.3203 - ram_pico_processo_mb: 2947.9141 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 12/500
+ — val_f1_macro=0.8146 (melhor 0.8146 na época 12)
+613/613 - 9s - 14ms/step - accuracy: 0.7598 - loss: 0.7142 - val_accuracy: 0.8160 - val_loss: 0.5585 - val_f1_macro: 0.8146 - tempo_epoca_s: 8.7939 - ram_processo_mb: 2948.3203 - ram_pico_processo_mb: 2947.9141 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 13/500
+ — val_f1_macro=0.7423 (melhor 0.8146 na época 12)
+613/613 - 9s - 15ms/step - accuracy: 0.7643 - loss: 0.6834 - val_accuracy: 0.7483 - val_loss: 0.7806 - val_f1_macro: 0.7423 - tempo_epoca_s: 9.0037 - ram_processo_mb: 2948.3203 - ram_pico_processo_mb: 2947.9141 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5972
+Epoch 14/500
+ — val_f1_macro=0.8120 (melhor 0.8146 na época 12)
+613/613 - 9s - 15ms/step - accuracy: 0.7633 - loss: 0.6993 - val_accuracy: 0.8160 - val_loss: 0.5895 - val_f1_macro: 0.8120 - tempo_epoca_s: 9.0101 - ram_processo_mb: 2948.3203 - ram_pico_processo_mb: 2947.9141 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5972
+Epoch 15/500
+ — val_f1_macro=0.7423 (melhor 0.8146 na época 12)
+613/613 - 9s - 15ms/step - accuracy: 0.7641 - loss: 0.6848 - val_accuracy: 0.7407 - val_loss: 0.7143 - val_f1_macro: 0.7423 - tempo_epoca_s: 9.1264 - ram_processo_mb: 2948.3281 - ram_pico_processo_mb: 2947.9141 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5972
+Epoch 16/500
+ — val_f1_macro=0.8379 (melhor 0.8379 na época 16)
+613/613 - 9s - 15ms/step - accuracy: 0.7696 - loss: 0.6743 - val_accuracy: 0.8379 - val_loss: 0.5110 - val_f1_macro: 0.8379 - tempo_epoca_s: 9.0479 - ram_processo_mb: 2948.6367 - ram_pico_processo_mb: 2948.2227 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5972
+Epoch 17/500
+ — val_f1_macro=0.8303 (melhor 0.8379 na época 16)
+613/613 - 9s - 15ms/step - accuracy: 0.7707 - loss: 0.6592 - val_accuracy: 0.8322 - val_loss: 0.5429 - val_f1_macro: 0.8303 - tempo_epoca_s: 9.1179 - ram_processo_mb: 2948.6367 - ram_pico_processo_mb: 2948.2227 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 18/500
+ — val_f1_macro=0.8659 (melhor 0.8659 na época 18)
+613/613 - 9s - 15ms/step - accuracy: 0.7941 - loss: 0.6275 - val_accuracy: 0.8684 - val_loss: 0.4585 - val_f1_macro: 0.8659 - tempo_epoca_s: 9.1268 - ram_processo_mb: 2948.6367 - ram_pico_processo_mb: 2948.2227 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 19/500
+ — val_f1_macro=0.8346 (melhor 0.8659 na época 18)
+613/613 - 9s - 15ms/step - accuracy: 0.7931 - loss: 0.6144 - val_accuracy: 0.8351 - val_loss: 0.5003 - val_f1_macro: 0.8346 - tempo_epoca_s: 9.0294 - ram_processo_mb: 2948.6367 - ram_pico_processo_mb: 2948.2227 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 20/500
+ — val_f1_macro=0.8092 (melhor 0.8659 na época 18)
+613/613 - 9s - 15ms/step - accuracy: 0.7960 - loss: 0.6124 - val_accuracy: 0.8160 - val_loss: 0.5931 - val_f1_macro: 0.8092 - tempo_epoca_s: 9.0412 - ram_processo_mb: 2948.6641 - ram_pico_processo_mb: 2948.2227 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 21/500
+ — val_f1_macro=0.8251 (melhor 0.8659 na época 18)
+613/613 - 9s - 15ms/step - accuracy: 0.7933 - loss: 0.6213 - val_accuracy: 0.8265 - val_loss: 0.5669 - val_f1_macro: 0.8251 - tempo_epoca_s: 9.0106 - ram_processo_mb: 2948.9453 - ram_pico_processo_mb: 2948.3945 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 22/500
+ — val_f1_macro=0.8415 (melhor 0.8659 na época 18)
+613/613 - 9s - 15ms/step - accuracy: 0.7986 - loss: 0.6040 - val_accuracy: 0.8418 - val_loss: 0.5142 - val_f1_macro: 0.8415 - tempo_epoca_s: 9.0801 - ram_processo_mb: 2948.9453 - ram_pico_processo_mb: 2948.3945 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 23/500
+ — val_f1_macro=0.8051 (melhor 0.8659 na época 18)
+613/613 - 9s - 15ms/step - accuracy: 0.8043 - loss: 0.5786 - val_accuracy: 0.8103 - val_loss: 0.6082 - val_f1_macro: 0.8051 - tempo_epoca_s: 9.0192 - ram_processo_mb: 2948.9492 - ram_pico_processo_mb: 2948.6055 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 24/500
+ — val_f1_macro=0.8209 (melhor 0.8659 na época 18)
+613/613 - 9s - 15ms/step - accuracy: 0.8060 - loss: 0.5655 - val_accuracy: 0.8227 - val_loss: 0.5697 - val_f1_macro: 0.8209 - tempo_epoca_s: 9.0489 - ram_processo_mb: 2948.9492 - ram_pico_processo_mb: 2948.6055 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 25/500
+ — val_f1_macro=0.8461 (melhor 0.8659 na época 18)
+613/613 - 9s - 15ms/step - accuracy: 0.8029 - loss: 0.5878 - val_accuracy: 0.8456 - val_loss: 0.4671 - val_f1_macro: 0.8461 - tempo_epoca_s: 8.8755 - ram_processo_mb: 2949.0273 - ram_pico_processo_mb: 2948.6055 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 26/500
+ — val_f1_macro=0.8184 (melhor 0.8659 na época 18)
+613/613 - 9s - 15ms/step - accuracy: 0.8090 - loss: 0.5621 - val_accuracy: 0.8217 - val_loss: 0.5609 - val_f1_macro: 0.8184 - tempo_epoca_s: 9.0056 - ram_processo_mb: 2949.1328 - ram_pico_processo_mb: 2948.6055 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 27/500
+ — val_f1_macro=0.8589 (melhor 0.8659 na época 18)
+613/613 - 9s - 15ms/step - accuracy: 0.8047 - loss: 0.5774 - val_accuracy: 0.8561 - val_loss: 0.4385 - val_f1_macro: 0.8589 - tempo_epoca_s: 9.0563 - ram_processo_mb: 2949.1602 - ram_pico_processo_mb: 2948.6055 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 28/500
+ — val_f1_macro=0.8511 (melhor 0.8659 na época 18)
+613/613 - 9s - 15ms/step - accuracy: 0.8194 - loss: 0.5387 - val_accuracy: 0.8522 - val_loss: 0.4628 - val_f1_macro: 0.8511 - tempo_epoca_s: 9.0072 - ram_processo_mb: 2949.2539 - ram_pico_processo_mb: 2948.6055 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 29/500
+ — val_f1_macro=0.8520 (melhor 0.8659 na época 18)
+613/613 - 9s - 15ms/step - accuracy: 0.8186 - loss: 0.5503 - val_accuracy: 0.8551 - val_loss: 0.4759 - val_f1_macro: 0.8520 - tempo_epoca_s: 9.1154 - ram_processo_mb: 2949.3086 - ram_pico_processo_mb: 2948.6445 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 30/500
+ — val_f1_macro=0.8350 (melhor 0.8659 na época 18)
+613/613 - 9s - 15ms/step - accuracy: 0.8206 - loss: 0.5449 - val_accuracy: 0.8360 - val_loss: 0.5153 - val_f1_macro: 0.8350 - tempo_epoca_s: 8.9128 - ram_processo_mb: 2949.4414 - ram_pico_processo_mb: 2948.8945 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 31/500
+ — val_f1_macro=0.7911 (melhor 0.8659 na época 18)
+613/613 - 9s - 15ms/step - accuracy: 0.8186 - loss: 0.5428 - val_accuracy: 0.7855 - val_loss: 0.6936 - val_f1_macro: 0.7911 - tempo_epoca_s: 9.0887 - ram_processo_mb: 2949.8164 - ram_pico_processo_mb: 2949.5156 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 32/500
+ — val_f1_macro=0.8698 (melhor 0.8698 na época 32)
+613/613 - 9s - 14ms/step - accuracy: 0.8194 - loss: 0.5352 - val_accuracy: 0.8704 - val_loss: 0.4107 - val_f1_macro: 0.8698 - tempo_epoca_s: 8.8366 - ram_processo_mb: 2949.8242 - ram_pico_processo_mb: 2949.6211 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 33/500
+ — val_f1_macro=0.8580 (melhor 0.8698 na época 32)
+613/613 - 9s - 15ms/step - accuracy: 0.8331 - loss: 0.5125 - val_accuracy: 0.8608 - val_loss: 0.4405 - val_f1_macro: 0.8580 - tempo_epoca_s: 8.9895 - ram_processo_mb: 2949.8281 - ram_pico_processo_mb: 2949.6211 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 34/500
+ — val_f1_macro=0.8695 (melhor 0.8698 na época 32)
+613/613 - 9s - 15ms/step - accuracy: 0.8239 - loss: 0.5283 - val_accuracy: 0.8713 - val_loss: 0.4103 - val_f1_macro: 0.8695 - tempo_epoca_s: 9.0704 - ram_processo_mb: 2950.0156 - ram_pico_processo_mb: 2949.6211 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 35/500
+ — val_f1_macro=0.8717 (melhor 0.8717 na época 35)
+613/613 - 9s - 15ms/step - accuracy: 0.8298 - loss: 0.5156 - val_accuracy: 0.8742 - val_loss: 0.4241 - val_f1_macro: 0.8717 - tempo_epoca_s: 8.9888 - ram_processo_mb: 2950.9336 - ram_pico_processo_mb: 2950.4570 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 36/500
+ — val_f1_macro=0.8475 (melhor 0.8717 na época 35)
+613/613 - 9s - 15ms/step - accuracy: 0.8309 - loss: 0.5107 - val_accuracy: 0.8513 - val_loss: 0.4693 - val_f1_macro: 0.8475 - tempo_epoca_s: 9.0858 - ram_processo_mb: 2950.9336 - ram_pico_processo_mb: 2950.5664 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 37/500
+ — val_f1_macro=0.8747 (melhor 0.8747 na época 37)
+613/613 - 9s - 15ms/step - accuracy: 0.8349 - loss: 0.4912 - val_accuracy: 0.8770 - val_loss: 0.3854 - val_f1_macro: 0.8747 - tempo_epoca_s: 9.0335 - ram_processo_mb: 2950.9336 - ram_pico_processo_mb: 2950.5664 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 38/500
+ — val_f1_macro=0.8285 (melhor 0.8747 na época 37)
+613/613 - 9s - 15ms/step - accuracy: 0.8315 - loss: 0.5044 - val_accuracy: 0.8294 - val_loss: 0.5048 - val_f1_macro: 0.8285 - tempo_epoca_s: 9.0441 - ram_processo_mb: 2950.9336 - ram_pico_processo_mb: 2950.5664 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6511
+Epoch 39/500
+ — val_f1_macro=0.8818 (melhor 0.8818 na época 39)
+613/613 - 9s - 15ms/step - accuracy: 0.8309 - loss: 0.4956 - val_accuracy: 0.8818 - val_loss: 0.3896 - val_f1_macro: 0.8818 - tempo_epoca_s: 8.9816 - ram_processo_mb: 2950.9336 - ram_pico_processo_mb: 2950.5664 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6511
+Epoch 40/500
+ — val_f1_macro=0.8546 (melhor 0.8818 na época 39)
+613/613 - 9s - 15ms/step - accuracy: 0.8280 - loss: 0.5032 - val_accuracy: 0.8580 - val_loss: 0.4368 - val_f1_macro: 0.8546 - tempo_epoca_s: 8.9754 - ram_processo_mb: 2950.9336 - ram_pico_processo_mb: 2950.5664 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 41/500
+ — val_f1_macro=0.8431 (melhor 0.8818 na época 39)
+613/613 - 9s - 15ms/step - accuracy: 0.8374 - loss: 0.4882 - val_accuracy: 0.8446 - val_loss: 0.5023 - val_f1_macro: 0.8431 - tempo_epoca_s: 9.0403 - ram_processo_mb: 2950.9336 - ram_pico_processo_mb: 2950.6289 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 42/500
+ — val_f1_macro=0.8839 (melhor 0.8839 na época 42)
+613/613 - 9s - 15ms/step - accuracy: 0.8402 - loss: 0.4831 - val_accuracy: 0.8875 - val_loss: 0.3861 - val_f1_macro: 0.8839 - tempo_epoca_s: 8.9983 - ram_processo_mb: 2950.9453 - ram_pico_processo_mb: 2950.6289 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 43/500
+ — val_f1_macro=0.8771 (melhor 0.8839 na época 42)
+613/613 - 9s - 15ms/step - accuracy: 0.8470 - loss: 0.4694 - val_accuracy: 0.8780 - val_loss: 0.3818 - val_f1_macro: 0.8771 - tempo_epoca_s: 9.0008 - ram_processo_mb: 2950.9453 - ram_pico_processo_mb: 2950.6289 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6511
+Epoch 44/500
+ — val_f1_macro=0.8343 (melhor 0.8839 na época 42)
+613/613 - 9s - 15ms/step - accuracy: 0.8470 - loss: 0.4585 - val_accuracy: 0.8379 - val_loss: 0.4745 - val_f1_macro: 0.8343 - tempo_epoca_s: 9.0477 - ram_processo_mb: 2950.9453 - ram_pico_processo_mb: 2950.6289 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6511
+Epoch 45/500
+ — val_f1_macro=0.8752 (melhor 0.8839 na época 42)
+613/613 - 9s - 15ms/step - accuracy: 0.8468 - loss: 0.4676 - val_accuracy: 0.8770 - val_loss: 0.3989 - val_f1_macro: 0.8752 - tempo_epoca_s: 8.8776 - ram_processo_mb: 2950.9453 - ram_pico_processo_mb: 2950.6289 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6511
+Epoch 46/500
+ — val_f1_macro=0.8850 (melhor 0.8850 na época 46)
+613/613 - 9s - 15ms/step - accuracy: 0.8439 - loss: 0.4673 - val_accuracy: 0.8847 - val_loss: 0.3765 - val_f1_macro: 0.8850 - tempo_epoca_s: 9.0094 - ram_processo_mb: 2950.9453 - ram_pico_processo_mb: 2950.6289 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6511
+Epoch 47/500
+ — val_f1_macro=0.8785 (melhor 0.8850 na época 46)
+613/613 - 9s - 15ms/step - accuracy: 0.8490 - loss: 0.4551 - val_accuracy: 0.8789 - val_loss: 0.3982 - val_f1_macro: 0.8785 - tempo_epoca_s: 8.9385 - ram_processo_mb: 2950.9609 - ram_pico_processo_mb: 2950.6289 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 48/500
+ — val_f1_macro=0.8853 (melhor 0.8853 na época 48)
+613/613 - 9s - 15ms/step - accuracy: 0.8500 - loss: 0.4552 - val_accuracy: 0.8856 - val_loss: 0.3619 - val_f1_macro: 0.8853 - tempo_epoca_s: 9.0188 - ram_processo_mb: 2950.9609 - ram_pico_processo_mb: 2950.6289 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 49/500
+ — val_f1_macro=0.8942 (melhor 0.8942 na época 49)
+613/613 - 9s - 15ms/step - accuracy: 0.8523 - loss: 0.4327 - val_accuracy: 0.8942 - val_loss: 0.3358 - val_f1_macro: 0.8942 - tempo_epoca_s: 8.9212 - ram_processo_mb: 2950.9609 - ram_pico_processo_mb: 2950.6289 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 50/500
+ — val_f1_macro=0.8769 (melhor 0.8942 na época 49)
+613/613 - 9s - 15ms/step - accuracy: 0.8533 - loss: 0.4416 - val_accuracy: 0.8789 - val_loss: 0.3941 - val_f1_macro: 0.8769 - tempo_epoca_s: 9.0027 - ram_processo_mb: 2951.0859 - ram_pico_processo_mb: 2950.6367 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 51/500
+ — val_f1_macro=0.8693 (melhor 0.8942 na época 49)
+613/613 - 9s - 15ms/step - accuracy: 0.8549 - loss: 0.4416 - val_accuracy: 0.8704 - val_loss: 0.3901 - val_f1_macro: 0.8693 - tempo_epoca_s: 8.9912 - ram_processo_mb: 2951.2734 - ram_pico_processo_mb: 2950.8828 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 52/500
+ — val_f1_macro=0.8943 (melhor 0.8943 na época 52)
+613/613 - 9s - 15ms/step - accuracy: 0.8549 - loss: 0.4399 - val_accuracy: 0.8951 - val_loss: 0.3413 - val_f1_macro: 0.8943 - tempo_epoca_s: 8.8589 - ram_processo_mb: 2951.9023 - ram_pico_processo_mb: 2951.3789 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 53/500
+ — val_f1_macro=0.8279 (melhor 0.8943 na época 52)
+613/613 - 9s - 15ms/step - accuracy: 0.8594 - loss: 0.4225 - val_accuracy: 0.8294 - val_loss: 0.5646 - val_f1_macro: 0.8279 - tempo_epoca_s: 8.9749 - ram_processo_mb: 2951.9141 - ram_pico_processo_mb: 2951.4844 - gpu_memoria_mb: 1.6592 - gpu_memoria_pico_mb: 93.6519
+Epoch 54/500
+ — val_f1_macro=0.8885 (melhor 0.8943 na época 52)
+613/613 - 9s - 15ms/step - accuracy: 0.8547 - loss: 0.4477 - val_accuracy: 0.8904 - val_loss: 0.3540 - val_f1_macro: 0.8885 - tempo_epoca_s: 9.1283 - ram_processo_mb: 2951.9141 - ram_pico_processo_mb: 2951.4844 - gpu_memoria_mb: 1.6592 - gpu_memoria_pico_mb: 93.6519
+Epoch 55/500
+ — val_f1_macro=0.8716 (melhor 0.8943 na época 52)
+613/613 - 9s - 15ms/step - accuracy: 0.8537 - loss: 0.4217 - val_accuracy: 0.8723 - val_loss: 0.4299 - val_f1_macro: 0.8716 - tempo_epoca_s: 9.0153 - ram_processo_mb: 2951.9141 - ram_pico_processo_mb: 2951.4844 - gpu_memoria_mb: 1.6592 - gpu_memoria_pico_mb: 93.6521
+Epoch 56/500
+ — val_f1_macro=0.8994 (melhor 0.8994 na época 56)
+613/613 - 9s - 15ms/step - accuracy: 0.8610 - loss: 0.4150 - val_accuracy: 0.8999 - val_loss: 0.3260 - val_f1_macro: 0.8994 - tempo_epoca_s: 8.9940 - ram_processo_mb: 2951.9141 - ram_pico_processo_mb: 2951.4844 - gpu_memoria_mb: 1.6592 - gpu_memoria_pico_mb: 93.6521
+Epoch 57/500
+ — val_f1_macro=0.8782 (melhor 0.8994 na época 56)
+613/613 - 9s - 15ms/step - accuracy: 0.8582 - loss: 0.4180 - val_accuracy: 0.8818 - val_loss: 0.3686 - val_f1_macro: 0.8782 - tempo_epoca_s: 9.0497 - ram_processo_mb: 2952.0391 - ram_pico_processo_mb: 2951.4844 - gpu_memoria_mb: 1.6045 - gpu_memoria_pico_mb: 93.5974
+Epoch 58/500
+ — val_f1_macro=0.8943 (melhor 0.8994 na época 56)
+613/613 - 9s - 15ms/step - accuracy: 0.8631 - loss: 0.4216 - val_accuracy: 0.8951 - val_loss: 0.3367 - val_f1_macro: 0.8943 - tempo_epoca_s: 8.9917 - ram_processo_mb: 2952.0391 - ram_pico_processo_mb: 2951.4844 - gpu_memoria_mb: 1.6045 - gpu_memoria_pico_mb: 93.5974
+Epoch 59/500
+ — val_f1_macro=0.8872 (melhor 0.8994 na época 56)
+613/613 - 9s - 15ms/step - accuracy: 0.8613 - loss: 0.4281 - val_accuracy: 0.8894 - val_loss: 0.3481 - val_f1_macro: 0.8872 - tempo_epoca_s: 8.8677 - ram_processo_mb: 2952.0391 - ram_pico_processo_mb: 2951.6484 - gpu_memoria_mb: 1.6045 - gpu_memoria_pico_mb: 93.5974
+Epoch 60/500
+ — val_f1_macro=0.8256 (melhor 0.8994 na época 56)
+613/613 - 9s - 15ms/step - accuracy: 0.8647 - loss: 0.4022 - val_accuracy: 0.8265 - val_loss: 0.5609 - val_f1_macro: 0.8256 - tempo_epoca_s: 8.9799 - ram_processo_mb: 2952.0391 - ram_pico_processo_mb: 2951.6484 - gpu_memoria_mb: 1.6045 - gpu_memoria_pico_mb: 93.5974
+Epoch 61/500
+ — val_f1_macro=0.8960 (melhor 0.8994 na época 56)
+613/613 - 9s - 15ms/step - accuracy: 0.8688 - loss: 0.3868 - val_accuracy: 0.8980 - val_loss: 0.3466 - val_f1_macro: 0.8960 - tempo_epoca_s: 9.0230 - ram_processo_mb: 2952.0391 - ram_pico_processo_mb: 2951.6484 - gpu_memoria_mb: 1.6045 - gpu_memoria_pico_mb: 93.5972
+Epoch 62/500
+ — val_f1_macro=0.9020 (melhor 0.9020 na época 62)
+613/613 - 9s - 15ms/step - accuracy: 0.8584 - loss: 0.4258 - val_accuracy: 0.9028 - val_loss: 0.3391 - val_f1_macro: 0.9020 - tempo_epoca_s: 8.9674 - ram_processo_mb: 2952.0391 - ram_pico_processo_mb: 2951.6484 - gpu_memoria_mb: 1.6045 - gpu_memoria_pico_mb: 93.5972
+Epoch 63/500
+ — val_f1_macro=0.8907 (melhor 0.9020 na época 62)
+613/613 - 9s - 15ms/step - accuracy: 0.8661 - loss: 0.4021 - val_accuracy: 0.8904 - val_loss: 0.3227 - val_f1_macro: 0.8907 - tempo_epoca_s: 8.9248 - ram_processo_mb: 2952.0391 - ram_pico_processo_mb: 2951.6484 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6511
+Epoch 64/500
+ — val_f1_macro=0.8740 (melhor 0.9020 na época 62)
+613/613 - 9s - 15ms/step - accuracy: 0.8645 - loss: 0.4043 - val_accuracy: 0.8723 - val_loss: 0.3718 - val_f1_macro: 0.8740 - tempo_epoca_s: 9.0323 - ram_processo_mb: 2952.0391 - ram_pico_processo_mb: 2951.6484 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6511
+Epoch 65/500
+ — val_f1_macro=0.8458 (melhor 0.9020 na época 62)
+613/613 - 9s - 15ms/step - accuracy: 0.8759 - loss: 0.3995 - val_accuracy: 0.8475 - val_loss: 0.4879 - val_f1_macro: 0.8458 - tempo_epoca_s: 9.0410 - ram_processo_mb: 2952.3281 - ram_pico_processo_mb: 2951.6602 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6511
+Epoch 66/500
+ — val_f1_macro=0.8879 (melhor 0.9020 na época 62)
+613/613 - 9s - 15ms/step - accuracy: 0.8698 - loss: 0.3945 - val_accuracy: 0.8875 - val_loss: 0.3377 - val_f1_macro: 0.8879 - tempo_epoca_s: 9.0244 - ram_processo_mb: 2952.3281 - ram_pico_processo_mb: 2951.8867 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6511
+Epoch 67/500
+ — val_f1_macro=0.8931 (melhor 0.9020 na época 62)
+613/613 - 9s - 15ms/step - accuracy: 0.8678 - loss: 0.3928 - val_accuracy: 0.8942 - val_loss: 0.3352 - val_f1_macro: 0.8931 - tempo_epoca_s: 9.0366 - ram_processo_mb: 2952.3281 - ram_pico_processo_mb: 2951.8867 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 68/500
+ — val_f1_macro=0.9033 (melhor 0.9033 na época 68)
+613/613 - 9s - 15ms/step - accuracy: 0.8802 - loss: 0.3634 - val_accuracy: 0.9047 - val_loss: 0.3301 - val_f1_macro: 0.9033 - tempo_epoca_s: 9.0469 - ram_processo_mb: 2952.3359 - ram_pico_processo_mb: 2951.9961 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 69/500
+ — val_f1_macro=0.8997 (melhor 0.9033 na época 68)
+613/613 - 9s - 15ms/step - accuracy: 0.8780 - loss: 0.3737 - val_accuracy: 0.9018 - val_loss: 0.3495 - val_f1_macro: 0.8997 - tempo_epoca_s: 9.0217 - ram_processo_mb: 2952.3398 - ram_pico_processo_mb: 2951.9961 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 70/500
+ — val_f1_macro=0.8709 (melhor 0.9033 na época 68)
+613/613 - 9s - 15ms/step - accuracy: 0.8706 - loss: 0.3958 - val_accuracy: 0.8732 - val_loss: 0.3738 - val_f1_macro: 0.8709 - tempo_epoca_s: 9.0075 - ram_processo_mb: 2952.5547 - ram_pico_processo_mb: 2952.1016 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 71/500
+ — val_f1_macro=0.9009 (melhor 0.9033 na época 68)
+613/613 - 9s - 15ms/step - accuracy: 0.8747 - loss: 0.3780 - val_accuracy: 0.9028 - val_loss: 0.3216 - val_f1_macro: 0.9009 - tempo_epoca_s: 9.0459 - ram_processo_mb: 2952.5586 - ram_pico_processo_mb: 2952.1016 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 72/500
+ — val_f1_macro=0.9055 (melhor 0.9055 na época 72)
+613/613 - 9s - 15ms/step - accuracy: 0.8741 - loss: 0.3716 - val_accuracy: 0.9066 - val_loss: 0.3068 - val_f1_macro: 0.9055 - tempo_epoca_s: 8.8884 - ram_processo_mb: 2953.1094 - ram_pico_processo_mb: 2952.6953 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 73/500
+ — val_f1_macro=0.8992 (melhor 0.9055 na época 72)
+613/613 - 9s - 15ms/step - accuracy: 0.8792 - loss: 0.3684 - val_accuracy: 0.8990 - val_loss: 0.3075 - val_f1_macro: 0.8992 - tempo_epoca_s: 9.0383 - ram_processo_mb: 2953.1133 - ram_pico_processo_mb: 2952.6953 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 74/500
+ — val_f1_macro=0.9024 (melhor 0.9055 na época 72)
+613/613 - 9s - 15ms/step - accuracy: 0.8776 - loss: 0.3646 - val_accuracy: 0.9018 - val_loss: 0.3221 - val_f1_macro: 0.9024 - tempo_epoca_s: 9.0231 - ram_processo_mb: 2953.3008 - ram_pico_processo_mb: 2952.8008 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 75/500
+ — val_f1_macro=0.9001 (melhor 0.9055 na época 72)
+613/613 - 9s - 15ms/step - accuracy: 0.8788 - loss: 0.3760 - val_accuracy: 0.9018 - val_loss: 0.3069 - val_f1_macro: 0.9001 - tempo_epoca_s: 9.0141 - ram_processo_mb: 2953.3008 - ram_pico_processo_mb: 2952.8008 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 76/500
+ — val_f1_macro=0.8822 (melhor 0.9055 na época 72)
+613/613 - 9s - 15ms/step - accuracy: 0.8831 - loss: 0.3568 - val_accuracy: 0.8837 - val_loss: 0.3770 - val_f1_macro: 0.8822 - tempo_epoca_s: 8.9664 - ram_processo_mb: 2953.3008 - ram_pico_processo_mb: 2952.8828 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 77/500
+ — val_f1_macro=0.8965 (melhor 0.9055 na época 72)
+613/613 - 9s - 15ms/step - accuracy: 0.8853 - loss: 0.3491 - val_accuracy: 0.8970 - val_loss: 0.3372 - val_f1_macro: 0.8965 - tempo_epoca_s: 9.0436 - ram_processo_mb: 2953.3008 - ram_pico_processo_mb: 2952.8828 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 78/500
+ — val_f1_macro=0.8879 (melhor 0.9055 na época 72)
+613/613 - 9s - 15ms/step - accuracy: 0.8761 - loss: 0.3811 - val_accuracy: 0.8875 - val_loss: 0.3644 - val_f1_macro: 0.8879 - tempo_epoca_s: 9.0911 - ram_processo_mb: 2953.3008 - ram_pico_processo_mb: 2952.8828 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 79/500
+ — val_f1_macro=0.9057 (melhor 0.9057 na época 79)
+613/613 - 9s - 15ms/step - accuracy: 0.8827 - loss: 0.3682 - val_accuracy: 0.9056 - val_loss: 0.3037 - val_f1_macro: 0.9057 - tempo_epoca_s: 8.8553 - ram_processo_mb: 2953.3008 - ram_pico_processo_mb: 2952.8828 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 80/500
+ — val_f1_macro=0.8336 (melhor 0.9057 na época 79)
+613/613 - 9s - 15ms/step - accuracy: 0.8802 - loss: 0.3554 - val_accuracy: 0.8351 - val_loss: 0.5113 - val_f1_macro: 0.8336 - tempo_epoca_s: 9.0532 - ram_processo_mb: 2953.5820 - ram_pico_processo_mb: 2952.9727 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 81/500
+ — val_f1_macro=0.8783 (melhor 0.9057 na época 79)
+613/613 - 9s - 15ms/step - accuracy: 0.8847 - loss: 0.3543 - val_accuracy: 0.8780 - val_loss: 0.3594 - val_f1_macro: 0.8783 - tempo_epoca_s: 8.9480 - ram_processo_mb: 2953.5820 - ram_pico_processo_mb: 2952.9727 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 82/500
+ — val_f1_macro=0.8958 (melhor 0.9057 na época 79)
+613/613 - 9s - 15ms/step - accuracy: 0.8825 - loss: 0.3573 - val_accuracy: 0.8970 - val_loss: 0.3061 - val_f1_macro: 0.8958 - tempo_epoca_s: 9.0796 - ram_processo_mb: 2953.5820 - ram_pico_processo_mb: 2952.9727 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 83/500
+ — val_f1_macro=0.9020 (melhor 0.9057 na época 79)
+613/613 - 9s - 15ms/step - accuracy: 0.8819 - loss: 0.3555 - val_accuracy: 0.9037 - val_loss: 0.3103 - val_f1_macro: 0.9020 - tempo_epoca_s: 9.0054 - ram_processo_mb: 2953.5820 - ram_pico_processo_mb: 2952.9727 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 84/500
+ — val_f1_macro=0.9089 (melhor 0.9089 na época 84)
+613/613 - 9s - 15ms/step - accuracy: 0.8845 - loss: 0.3473 - val_accuracy: 0.9094 - val_loss: 0.3102 - val_f1_macro: 0.9089 - tempo_epoca_s: 9.0997 - ram_processo_mb: 2953.5898 - ram_pico_processo_mb: 2952.9727 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 85/500
+ — val_f1_macro=0.8543 (melhor 0.9089 na época 84)
+613/613 - 9s - 15ms/step - accuracy: 0.8851 - loss: 0.3445 - val_accuracy: 0.8551 - val_loss: 0.4490 - val_f1_macro: 0.8543 - tempo_epoca_s: 9.0586 - ram_processo_mb: 2953.5938 - ram_pico_processo_mb: 2952.9727 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 86/500
+ — val_f1_macro=0.8992 (melhor 0.9089 na época 84)
+613/613 - 9s - 15ms/step - accuracy: 0.8908 - loss: 0.3350 - val_accuracy: 0.9009 - val_loss: 0.3221 - val_f1_macro: 0.8992 - tempo_epoca_s: 8.8862 - ram_processo_mb: 2953.5938 - ram_pico_processo_mb: 2952.9844 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6519
+Epoch 87/500
+ — val_f1_macro=0.9040 (melhor 0.9089 na época 84)
+613/613 - 9s - 15ms/step - accuracy: 0.8890 - loss: 0.3404 - val_accuracy: 0.9056 - val_loss: 0.2982 - val_f1_macro: 0.9040 - tempo_epoca_s: 9.0658 - ram_processo_mb: 2953.8750 - ram_pico_processo_mb: 2953.4766 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6519
+Epoch 88/500
+ — val_f1_macro=0.8905 (melhor 0.9089 na época 84)
+613/613 - 9s - 15ms/step - accuracy: 0.8831 - loss: 0.3426 - val_accuracy: 0.8913 - val_loss: 0.3135 - val_f1_macro: 0.8905 - tempo_epoca_s: 9.0229 - ram_processo_mb: 2953.8750 - ram_pico_processo_mb: 2953.4766 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6519
+Epoch 89/500
+ — val_f1_macro=0.9182 (melhor 0.9182 na época 89)
+613/613 - 9s - 15ms/step - accuracy: 0.8835 - loss: 0.3455 - val_accuracy: 0.9190 - val_loss: 0.2853 - val_f1_macro: 0.9182 - tempo_epoca_s: 9.0882 - ram_processo_mb: 2953.8750 - ram_pico_processo_mb: 2953.4766 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6519
+Epoch 90/500
+ — val_f1_macro=0.9039 (melhor 0.9182 na época 89)
+613/613 - 9s - 15ms/step - accuracy: 0.8908 - loss: 0.3330 - val_accuracy: 0.9047 - val_loss: 0.2902 - val_f1_macro: 0.9039 - tempo_epoca_s: 8.9433 - ram_processo_mb: 2953.8789 - ram_pico_processo_mb: 2953.4766 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 91/500
+ — val_f1_macro=0.9170 (melhor 0.9182 na época 89)
+613/613 - 9s - 15ms/step - accuracy: 0.8847 - loss: 0.3371 - val_accuracy: 0.9180 - val_loss: 0.2762 - val_f1_macro: 0.9170 - tempo_epoca_s: 9.0755 - ram_processo_mb: 2954.9844 - ram_pico_processo_mb: 2954.4219 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5972
+Epoch 92/500
+ — val_f1_macro=0.8930 (melhor 0.9182 na época 89)
+613/613 - 9s - 14ms/step - accuracy: 0.8884 - loss: 0.3257 - val_accuracy: 0.8932 - val_loss: 0.3489 - val_f1_macro: 0.8930 - tempo_epoca_s: 8.8292 - ram_processo_mb: 2954.9844 - ram_pico_processo_mb: 2954.6445 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 93/500
+ — val_f1_macro=0.9148 (melhor 0.9182 na época 89)
+613/613 - 9s - 15ms/step - accuracy: 0.8888 - loss: 0.3325 - val_accuracy: 0.9161 - val_loss: 0.2674 - val_f1_macro: 0.9148 - tempo_epoca_s: 9.0118 - ram_processo_mb: 2954.9844 - ram_pico_processo_mb: 2954.6445 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 94/500
+ — val_f1_macro=0.9077 (melhor 0.9182 na época 89)
+613/613 - 9s - 15ms/step - accuracy: 0.8878 - loss: 0.3326 - val_accuracy: 0.9085 - val_loss: 0.2785 - val_f1_macro: 0.9077 - tempo_epoca_s: 9.0763 - ram_processo_mb: 2954.9844 - ram_pico_processo_mb: 2954.6445 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5972
+Epoch 95/500
+ — val_f1_macro=0.8975 (melhor 0.9182 na época 89)
+613/613 - 9s - 15ms/step - accuracy: 0.8849 - loss: 0.3350 - val_accuracy: 0.8990 - val_loss: 0.3436 - val_f1_macro: 0.8975 - tempo_epoca_s: 8.9413 - ram_processo_mb: 2954.9844 - ram_pico_processo_mb: 2954.6445 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 96/500
+ — val_f1_macro=0.8696 (melhor 0.9182 na época 89)
+613/613 - 9s - 15ms/step - accuracy: 0.8882 - loss: 0.3224 - val_accuracy: 0.8694 - val_loss: 0.4420 - val_f1_macro: 0.8696 - tempo_epoca_s: 9.0662 - ram_processo_mb: 2954.9844 - ram_pico_processo_mb: 2954.6445 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 97/500
+ — val_f1_macro=0.8944 (melhor 0.9182 na época 89)
+613/613 - 9s - 15ms/step - accuracy: 0.8974 - loss: 0.3223 - val_accuracy: 0.8961 - val_loss: 0.3637 - val_f1_macro: 0.8944 - tempo_epoca_s: 9.0193 - ram_processo_mb: 2955.0156 - ram_pico_processo_mb: 2954.6445 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5972
+Epoch 98/500
+ — val_f1_macro=0.8973 (melhor 0.9182 na época 89)
+613/613 - 9s - 15ms/step - accuracy: 0.8886 - loss: 0.3297 - val_accuracy: 0.8970 - val_loss: 0.3530 - val_f1_macro: 0.8973 - tempo_epoca_s: 9.0539 - ram_processo_mb: 2955.0156 - ram_pico_processo_mb: 2954.6445 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 99/500
+ — val_f1_macro=0.8715 (melhor 0.9182 na época 89)
+613/613 - 9s - 14ms/step - accuracy: 0.8972 - loss: 0.3181 - val_accuracy: 0.8723 - val_loss: 0.3822 - val_f1_macro: 0.8715 - tempo_epoca_s: 8.8439 - ram_processo_mb: 2955.0156 - ram_pico_processo_mb: 2954.6445 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 100/500
+ — val_f1_macro=0.9045 (melhor 0.9182 na época 89)
+613/613 - 9s - 15ms/step - accuracy: 0.8943 - loss: 0.3218 - val_accuracy: 0.9056 - val_loss: 0.3104 - val_f1_macro: 0.9045 - tempo_epoca_s: 8.9628 - ram_processo_mb: 2955.0156 - ram_pico_processo_mb: 2954.6445 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5972
+Epoch 101/500
+ — val_f1_macro=0.9127 (melhor 0.9182 na época 89)
+613/613 - 9s - 15ms/step - accuracy: 0.8959 - loss: 0.3226 - val_accuracy: 0.9133 - val_loss: 0.2959 - val_f1_macro: 0.9127 - tempo_epoca_s: 9.0598 - ram_processo_mb: 2955.0156 - ram_pico_processo_mb: 2954.6445 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 102/500
+ — val_f1_macro=0.8954 (melhor 0.9182 na época 89)
+613/613 - 9s - 15ms/step - accuracy: 0.8939 - loss: 0.3264 - val_accuracy: 0.8970 - val_loss: 0.3091 - val_f1_macro: 0.8954 - tempo_epoca_s: 8.9885 - ram_processo_mb: 2955.0156 - ram_pico_processo_mb: 2954.6445 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 103/500
+ — val_f1_macro=0.9160 (melhor 0.9182 na época 89)
+613/613 - 9s - 15ms/step - accuracy: 0.8994 - loss: 0.3171 - val_accuracy: 0.9161 - val_loss: 0.2869 - val_f1_macro: 0.9160 - tempo_epoca_s: 9.0519 - ram_processo_mb: 2955.0156 - ram_pico_processo_mb: 2954.6445 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5972
+Epoch 104/500
+ — val_f1_macro=0.9137 (melhor 0.9182 na época 89)
+613/613 - 9s - 15ms/step - accuracy: 0.8937 - loss: 0.3152 - val_accuracy: 0.9152 - val_loss: 0.2656 - val_f1_macro: 0.9137 - tempo_epoca_s: 9.0145 - ram_processo_mb: 2955.0156 - ram_pico_processo_mb: 2954.6445 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 105/500
+ — val_f1_macro=0.9200 (melhor 0.9200 na época 105)
+613/613 - 9s - 15ms/step - accuracy: 0.8935 - loss: 0.3053 - val_accuracy: 0.9209 - val_loss: 0.2595 - val_f1_macro: 0.9200 - tempo_epoca_s: 9.0875 - ram_processo_mb: 2955.0195 - ram_pico_processo_mb: 2954.6445 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 106/500
+ — val_f1_macro=0.9051 (melhor 0.9200 na época 105)
+613/613 - 9s - 15ms/step - accuracy: 0.8927 - loss: 0.3321 - val_accuracy: 0.9056 - val_loss: 0.2890 - val_f1_macro: 0.9051 - tempo_epoca_s: 8.8706 - ram_processo_mb: 2955.0234 - ram_pico_processo_mb: 2954.6445 - gpu_memoria_mb: 1.6592 - gpu_memoria_pico_mb: 93.6519
+Epoch 107/500
+ — val_f1_macro=0.9227 (melhor 0.9227 na época 107)
+613/613 - 9s - 15ms/step - accuracy: 0.8927 - loss: 0.3106 - val_accuracy: 0.9237 - val_loss: 0.2655 - val_f1_macro: 0.9227 - tempo_epoca_s: 9.1327 - ram_processo_mb: 2956.1055 - ram_pico_processo_mb: 2955.5352 - gpu_memoria_mb: 1.6592 - gpu_memoria_pico_mb: 93.6519
+Epoch 108/500
+ — val_f1_macro=0.8443 (melhor 0.9227 na época 107)
+613/613 - 9s - 15ms/step - accuracy: 0.9041 - loss: 0.2910 - val_accuracy: 0.8484 - val_loss: 0.4760 - val_f1_macro: 0.8443 - tempo_epoca_s: 9.0183 - ram_processo_mb: 2956.1055 - ram_pico_processo_mb: 2955.6523 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 109/500
+ — val_f1_macro=0.9026 (melhor 0.9227 na época 107)
+613/613 - 9s - 15ms/step - accuracy: 0.9010 - loss: 0.3080 - val_accuracy: 0.9047 - val_loss: 0.2995 - val_f1_macro: 0.9026 - tempo_epoca_s: 9.0139 - ram_processo_mb: 2956.1055 - ram_pico_processo_mb: 2955.6523 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 110/500
+ — val_f1_macro=0.8786 (melhor 0.9227 na época 107)
+613/613 - 9s - 15ms/step - accuracy: 0.8957 - loss: 0.3076 - val_accuracy: 0.8808 - val_loss: 0.3637 - val_f1_macro: 0.8786 - tempo_epoca_s: 9.0806 - ram_processo_mb: 2956.1055 - ram_pico_processo_mb: 2955.6523 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 111/500
+ — val_f1_macro=0.9129 (melhor 0.9227 na época 107)
+613/613 - 9s - 15ms/step - accuracy: 0.8939 - loss: 0.3020 - val_accuracy: 0.9133 - val_loss: 0.2788 - val_f1_macro: 0.9129 - tempo_epoca_s: 9.0147 - ram_processo_mb: 2956.2930 - ram_pico_processo_mb: 2955.6523 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 112/500
+ — val_f1_macro=0.9201 (melhor 0.9227 na época 107)
+613/613 - 9s - 15ms/step - accuracy: 0.8957 - loss: 0.3023 - val_accuracy: 0.9209 - val_loss: 0.2810 - val_f1_macro: 0.9201 - tempo_epoca_s: 8.9665 - ram_processo_mb: 2956.3047 - ram_pico_processo_mb: 2955.7070 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 113/500
+ — val_f1_macro=0.8932 (melhor 0.9227 na época 107)
+613/613 - 9s - 15ms/step - accuracy: 0.8957 - loss: 0.3003 - val_accuracy: 0.8942 - val_loss: 0.3216 - val_f1_macro: 0.8932 - tempo_epoca_s: 8.9662 - ram_processo_mb: 2956.3047 - ram_pico_processo_mb: 2955.9531 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 114/500
+ — val_f1_macro=0.9182 (melhor 0.9227 na época 107)
+613/613 - 9s - 15ms/step - accuracy: 0.9061 - loss: 0.2951 - val_accuracy: 0.9190 - val_loss: 0.2738 - val_f1_macro: 0.9182 - tempo_epoca_s: 9.0852 - ram_processo_mb: 2956.3047 - ram_pico_processo_mb: 2955.9531 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 115/500
+ — val_f1_macro=0.9157 (melhor 0.9227 na época 107)
+613/613 - 9s - 15ms/step - accuracy: 0.8966 - loss: 0.3011 - val_accuracy: 0.9161 - val_loss: 0.2700 - val_f1_macro: 0.9157 - tempo_epoca_s: 8.9915 - ram_processo_mb: 2956.3047 - ram_pico_processo_mb: 2955.9531 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 116/500
+ — val_f1_macro=0.9003 (melhor 0.9227 na época 107)
+613/613 - 9s - 15ms/step - accuracy: 0.9008 - loss: 0.3110 - val_accuracy: 0.9009 - val_loss: 0.3059 - val_f1_macro: 0.9003 - tempo_epoca_s: 8.9118 - ram_processo_mb: 2956.6797 - ram_pico_processo_mb: 2956.1641 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 117/500
+ — val_f1_macro=0.9053 (melhor 0.9227 na época 107)
+613/613 - 8s - 14ms/step - accuracy: 0.8994 - loss: 0.3050 - val_accuracy: 0.9066 - val_loss: 0.3308 - val_f1_macro: 0.9053 - tempo_epoca_s: 8.4461 - ram_processo_mb: 2956.6797 - ram_pico_processo_mb: 2956.1641 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 118/500
+ — val_f1_macro=0.9115 (melhor 0.9227 na época 107)
+613/613 - 9s - 14ms/step - accuracy: 0.8966 - loss: 0.3129 - val_accuracy: 0.9133 - val_loss: 0.3263 - val_f1_macro: 0.9115 - tempo_epoca_s: 8.7142 - ram_processo_mb: 2956.6797 - ram_pico_processo_mb: 2956.1641 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 119/500
+ — val_f1_macro=0.8866 (melhor 0.9227 na época 107)
+613/613 - 9s - 15ms/step - accuracy: 0.9033 - loss: 0.2971 - val_accuracy: 0.8894 - val_loss: 0.3333 - val_f1_macro: 0.8866 - tempo_epoca_s: 9.0603 - ram_processo_mb: 2956.6797 - ram_pico_processo_mb: 2956.1641 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 120/500
+ — val_f1_macro=0.9187 (melhor 0.9227 na época 107)
+613/613 - 9s - 15ms/step - accuracy: 0.9057 - loss: 0.2784 - val_accuracy: 0.9199 - val_loss: 0.2688 - val_f1_macro: 0.9187 - tempo_epoca_s: 8.8685 - ram_processo_mb: 2956.6797 - ram_pico_processo_mb: 2956.3477 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 121/500
+ — val_f1_macro=0.8955 (melhor 0.9227 na época 107)
+613/613 - 9s - 15ms/step - accuracy: 0.9025 - loss: 0.2922 - val_accuracy: 0.8970 - val_loss: 0.3290 - val_f1_macro: 0.8955 - tempo_epoca_s: 9.0795 - ram_processo_mb: 2956.6836 - ram_pico_processo_mb: 2956.3477 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 122/500
+ — val_f1_macro=0.9247 (melhor 0.9247 na época 122)
+613/613 - 9s - 15ms/step - accuracy: 0.9012 - loss: 0.3004 - val_accuracy: 0.9256 - val_loss: 0.2454 - val_f1_macro: 0.9247 - tempo_epoca_s: 8.9566 - ram_processo_mb: 2956.7422 - ram_pico_processo_mb: 2956.3477 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 123/500
+ — val_f1_macro=0.9211 (melhor 0.9247 na época 122)
+613/613 - 9s - 15ms/step - accuracy: 0.9070 - loss: 0.2799 - val_accuracy: 0.9218 - val_loss: 0.2384 - val_f1_macro: 0.9211 - tempo_epoca_s: 8.8757 - ram_processo_mb: 2956.7539 - ram_pico_processo_mb: 2956.3477 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 124/500
+ — val_f1_macro=0.9098 (melhor 0.9247 na época 122)
+613/613 - 8s - 14ms/step - accuracy: 0.9035 - loss: 0.2872 - val_accuracy: 0.9113 - val_loss: 0.2854 - val_f1_macro: 0.9098 - tempo_epoca_s: 8.2836 - ram_processo_mb: 2957.8711 - ram_pico_processo_mb: 2957.4180 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 125/500
+ — val_f1_macro=0.9235 (melhor 0.9247 na época 122)
+613/613 - 9s - 15ms/step - accuracy: 0.9086 - loss: 0.2911 - val_accuracy: 0.9237 - val_loss: 0.2383 - val_f1_macro: 0.9235 - tempo_epoca_s: 8.8944 - ram_processo_mb: 2957.8711 - ram_pico_processo_mb: 2957.5352 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 126/500
+ — val_f1_macro=0.9064 (melhor 0.9247 na época 122)
+613/613 - 9s - 15ms/step - accuracy: 0.9029 - loss: 0.2897 - val_accuracy: 0.9075 - val_loss: 0.2861 - val_f1_macro: 0.9064 - tempo_epoca_s: 9.0192 - ram_processo_mb: 2957.8750 - ram_pico_processo_mb: 2957.5352 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 127/500
+ — val_f1_macro=0.9216 (melhor 0.9247 na época 122)
+613/613 - 9s - 14ms/step - accuracy: 0.9021 - loss: 0.2926 - val_accuracy: 0.9228 - val_loss: 0.2602 - val_f1_macro: 0.9216 - tempo_epoca_s: 8.8123 - ram_processo_mb: 2957.8750 - ram_pico_processo_mb: 2957.5352 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 128/500
+ — val_f1_macro=0.9057 (melhor 0.9247 na época 122)
+613/613 - 9s - 15ms/step - accuracy: 0.9076 - loss: 0.2808 - val_accuracy: 0.9075 - val_loss: 0.2884 - val_f1_macro: 0.9057 - tempo_epoca_s: 9.0418 - ram_processo_mb: 2957.8750 - ram_pico_processo_mb: 2957.5352 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 129/500
+ — val_f1_macro=0.9122 (melhor 0.9247 na época 122)
+613/613 - 9s - 15ms/step - accuracy: 0.9010 - loss: 0.2902 - val_accuracy: 0.9123 - val_loss: 0.2600 - val_f1_macro: 0.9122 - tempo_epoca_s: 8.9738 - ram_processo_mb: 2957.8750 - ram_pico_processo_mb: 2957.5352 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 130/500
+ — val_f1_macro=0.9179 (melhor 0.9247 na época 122)
+613/613 - 9s - 15ms/step - accuracy: 0.9033 - loss: 0.2859 - val_accuracy: 0.9190 - val_loss: 0.2525 - val_f1_macro: 0.9179 - tempo_epoca_s: 8.8641 - ram_processo_mb: 2958.4531 - ram_pico_processo_mb: 2957.6953 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 131/500
+ — val_f1_macro=0.9200 (melhor 0.9247 na época 122)
+613/613 - 8s - 13ms/step - accuracy: 0.9033 - loss: 0.2895 - val_accuracy: 0.9209 - val_loss: 0.2551 - val_f1_macro: 0.9200 - tempo_epoca_s: 8.1540 - ram_processo_mb: 2958.4570 - ram_pico_processo_mb: 2957.8125 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 132/500
+ — val_f1_macro=0.9069 (melhor 0.9247 na época 122)
+613/613 - 9s - 14ms/step - accuracy: 0.9133 - loss: 0.2709 - val_accuracy: 0.9066 - val_loss: 0.2825 - val_f1_macro: 0.9069 - tempo_epoca_s: 8.8298 - ram_processo_mb: 2958.4570 - ram_pico_processo_mb: 2958.2891 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 133/500
+ — val_f1_macro=0.8940 (melhor 0.9247 na época 122)
+613/613 - 9s - 15ms/step - accuracy: 0.9074 - loss: 0.2783 - val_accuracy: 0.8951 - val_loss: 0.3329 - val_f1_macro: 0.8940 - tempo_epoca_s: 8.9417 - ram_processo_mb: 2958.4570 - ram_pico_processo_mb: 2958.2891 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 134/500
+ — val_f1_macro=0.9193 (melhor 0.9247 na época 122)
+613/613 - 9s - 14ms/step - accuracy: 0.9068 - loss: 0.2831 - val_accuracy: 0.9199 - val_loss: 0.2538 - val_f1_macro: 0.9193 - tempo_epoca_s: 8.8539 - ram_processo_mb: 2958.4570 - ram_pico_processo_mb: 2958.2891 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 135/500
+ — val_f1_macro=0.9042 (melhor 0.9247 na época 122)
+613/613 - 9s - 15ms/step - accuracy: 0.9041 - loss: 0.2745 - val_accuracy: 0.9066 - val_loss: 0.2786 - val_f1_macro: 0.9042 - tempo_epoca_s: 8.9672 - ram_processo_mb: 2958.5156 - ram_pico_processo_mb: 2958.2891 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 136/500
+ — val_f1_macro=0.9130 (melhor 0.9247 na época 122)
+613/613 - 9s - 15ms/step - accuracy: 0.9002 - loss: 0.2851 - val_accuracy: 0.9142 - val_loss: 0.2861 - val_f1_macro: 0.9130 - tempo_epoca_s: 9.0009 - ram_processo_mb: 2958.5156 - ram_pico_processo_mb: 2958.2891 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 137/500
+ — val_f1_macro=0.9225 (melhor 0.9247 na época 122)
+613/613 - 9s - 15ms/step - accuracy: 0.9082 - loss: 0.2718 - val_accuracy: 0.9237 - val_loss: 0.2578 - val_f1_macro: 0.9225 - tempo_epoca_s: 8.9096 - ram_processo_mb: 2958.5195 - ram_pico_processo_mb: 2958.2891 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 138/500
+ — val_f1_macro=0.9165 (melhor 0.9247 na época 122)
+613/613 - 9s - 15ms/step - accuracy: 0.9086 - loss: 0.2679 - val_accuracy: 0.9180 - val_loss: 0.2646 - val_f1_macro: 0.9165 - tempo_epoca_s: 8.9823 - ram_processo_mb: 2958.5273 - ram_pico_processo_mb: 2958.4414 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 139/500
+ — val_f1_macro=0.9146 (melhor 0.9247 na época 122)
+613/613 - 9s - 15ms/step - accuracy: 0.9035 - loss: 0.2885 - val_accuracy: 0.9161 - val_loss: 0.2697 - val_f1_macro: 0.9146 - tempo_epoca_s: 9.0054 - ram_processo_mb: 2958.8203 - ram_pico_processo_mb: 2958.4414 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 140/500
+ — val_f1_macro=0.9164 (melhor 0.9247 na época 122)
+613/613 - 9s - 15ms/step - accuracy: 0.9078 - loss: 0.2766 - val_accuracy: 0.9180 - val_loss: 0.2413 - val_f1_macro: 0.9164 - tempo_epoca_s: 9.0325 - ram_processo_mb: 2958.8203 - ram_pico_processo_mb: 2958.4414 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 141/500
+ — val_f1_macro=0.9210 (melhor 0.9247 na época 122)
+613/613 - 9s - 15ms/step - accuracy: 0.9096 - loss: 0.2656 - val_accuracy: 0.9218 - val_loss: 0.2454 - val_f1_macro: 0.9210 - tempo_epoca_s: 8.9835 - ram_processo_mb: 2958.8242 - ram_pico_processo_mb: 2958.4414 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 142/500
+ — val_f1_macro=0.9089 (melhor 0.9247 na época 122)
+613/613 - 9s - 15ms/step - accuracy: 0.9102 - loss: 0.2639 - val_accuracy: 0.9094 - val_loss: 0.2524 - val_f1_macro: 0.9089 - tempo_epoca_s: 9.0790 - ram_processo_mb: 2958.8320 - ram_pico_processo_mb: 2958.5078 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 143/500
+ — val_f1_macro=0.9220 (melhor 0.9247 na época 122)
+613/613 - 9s - 14ms/step - accuracy: 0.9147 - loss: 0.2646 - val_accuracy: 0.9228 - val_loss: 0.2416 - val_f1_macro: 0.9220 - tempo_epoca_s: 8.8366 - ram_processo_mb: 2958.8320 - ram_pico_processo_mb: 2958.5078 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 144/500
+ — val_f1_macro=0.9286 (melhor 0.9286 na época 144)
+613/613 - 9s - 15ms/step - accuracy: 0.9051 - loss: 0.2807 - val_accuracy: 0.9295 - val_loss: 0.2345 - val_f1_macro: 0.9286 - tempo_epoca_s: 9.0520 - ram_processo_mb: 2959.2070 - ram_pico_processo_mb: 2958.7148 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 145/500
+ — val_f1_macro=0.9221 (melhor 0.9286 na época 144)
+613/613 - 9s - 15ms/step - accuracy: 0.9106 - loss: 0.2663 - val_accuracy: 0.9228 - val_loss: 0.2791 - val_f1_macro: 0.9221 - tempo_epoca_s: 8.9915 - ram_processo_mb: 2959.2383 - ram_pico_processo_mb: 2958.8242 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 146/500
+ — val_f1_macro=0.9356 (melhor 0.9356 na época 146)
+613/613 - 9s - 15ms/step - accuracy: 0.9114 - loss: 0.2664 - val_accuracy: 0.9361 - val_loss: 0.2159 - val_f1_macro: 0.9356 - tempo_epoca_s: 9.0391 - ram_processo_mb: 2959.4805 - ram_pico_processo_mb: 2959.0625 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 147/500
+ — val_f1_macro=0.9167 (melhor 0.9356 na época 146)
+613/613 - 9s - 15ms/step - accuracy: 0.9063 - loss: 0.2680 - val_accuracy: 0.9161 - val_loss: 0.2581 - val_f1_macro: 0.9167 - tempo_epoca_s: 9.0747 - ram_processo_mb: 2959.7617 - ram_pico_processo_mb: 2959.1797 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 148/500
+ — val_f1_macro=0.9215 (melhor 0.9356 na época 146)
+613/613 - 9s - 15ms/step - accuracy: 0.9104 - loss: 0.2659 - val_accuracy: 0.9218 - val_loss: 0.2667 - val_f1_macro: 0.9215 - tempo_epoca_s: 8.9903 - ram_processo_mb: 2959.7617 - ram_pico_processo_mb: 2959.2773 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 149/500
+ — val_f1_macro=0.9247 (melhor 0.9356 na época 146)
+613/613 - 9s - 15ms/step - accuracy: 0.9123 - loss: 0.2515 - val_accuracy: 0.9256 - val_loss: 0.2694 - val_f1_macro: 0.9247 - tempo_epoca_s: 9.0269 - ram_processo_mb: 2959.7617 - ram_pico_processo_mb: 2959.2773 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 150/500
+ — val_f1_macro=0.9275 (melhor 0.9356 na época 146)
+613/613 - 9s - 15ms/step - accuracy: 0.9192 - loss: 0.2503 - val_accuracy: 0.9285 - val_loss: 0.2475 - val_f1_macro: 0.9275 - tempo_epoca_s: 9.0295 - ram_processo_mb: 2959.7812 - ram_pico_processo_mb: 2959.3789 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 151/500
+ — val_f1_macro=0.9150 (melhor 0.9356 na época 146)
+613/613 - 9s - 15ms/step - accuracy: 0.9139 - loss: 0.2543 - val_accuracy: 0.9161 - val_loss: 0.2732 - val_f1_macro: 0.9150 - tempo_epoca_s: 9.0647 - ram_processo_mb: 2959.7812 - ram_pico_processo_mb: 2959.3789 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 152/500
+ — val_f1_macro=0.9260 (melhor 0.9356 na época 146)
+613/613 - 9s - 15ms/step - accuracy: 0.9084 - loss: 0.2776 - val_accuracy: 0.9266 - val_loss: 0.2373 - val_f1_macro: 0.9260 - tempo_epoca_s: 9.0180 - ram_processo_mb: 2960.0586 - ram_pico_processo_mb: 2959.5898 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 153/500
+ — val_f1_macro=0.9188 (melhor 0.9356 na época 146)
+613/613 - 9s - 15ms/step - accuracy: 0.9178 - loss: 0.2511 - val_accuracy: 0.9199 - val_loss: 0.2672 - val_f1_macro: 0.9188 - tempo_epoca_s: 9.0444 - ram_processo_mb: 2960.0625 - ram_pico_processo_mb: 2959.8320 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 154/500
+ — val_f1_macro=0.8977 (melhor 0.9356 na época 146)
+613/613 - 9s - 15ms/step - accuracy: 0.9133 - loss: 0.2606 - val_accuracy: 0.8990 - val_loss: 0.2996 - val_f1_macro: 0.8977 - tempo_epoca_s: 9.0845 - ram_processo_mb: 2960.0625 - ram_pico_processo_mb: 2959.8320 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 155/500
+ — val_f1_macro=0.9251 (melhor 0.9356 na época 146)
+613/613 - 9s - 15ms/step - accuracy: 0.9168 - loss: 0.2547 - val_accuracy: 0.9256 - val_loss: 0.2384 - val_f1_macro: 0.9251 - tempo_epoca_s: 8.9885 - ram_processo_mb: 2960.0625 - ram_pico_processo_mb: 2959.8320 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 156/500
+ — val_f1_macro=0.9263 (melhor 0.9356 na época 146)
+613/613 - 9s - 14ms/step - accuracy: 0.9100 - loss: 0.2572 - val_accuracy: 0.9266 - val_loss: 0.2225 - val_f1_macro: 0.9263 - tempo_epoca_s: 8.8519 - ram_processo_mb: 2960.1250 - ram_pico_processo_mb: 2959.8320 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 157/500
+ — val_f1_macro=0.9304 (melhor 0.9356 na época 146)
+613/613 - 9s - 15ms/step - accuracy: 0.9151 - loss: 0.2602 - val_accuracy: 0.9314 - val_loss: 0.2251 - val_f1_macro: 0.9304 - tempo_epoca_s: 9.0088 - ram_processo_mb: 2960.1484 - ram_pico_processo_mb: 2959.8320 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 158/500
+ — val_f1_macro=0.9332 (melhor 0.9356 na época 146)
+613/613 - 9s - 15ms/step - accuracy: 0.9141 - loss: 0.2473 - val_accuracy: 0.9333 - val_loss: 0.2421 - val_f1_macro: 0.9332 - tempo_epoca_s: 9.0941 - ram_processo_mb: 2960.1602 - ram_pico_processo_mb: 2959.8320 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 159/500
+ — val_f1_macro=0.8933 (melhor 0.9356 na época 146)
+613/613 - 9s - 15ms/step - accuracy: 0.9106 - loss: 0.2638 - val_accuracy: 0.8923 - val_loss: 0.3180 - val_f1_macro: 0.8933 - tempo_epoca_s: 8.9721 - ram_processo_mb: 2960.2695 - ram_pico_processo_mb: 2959.8320 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 160/500
+ — val_f1_macro=0.9104 (melhor 0.9356 na época 146)
+613/613 - 9s - 15ms/step - accuracy: 0.9125 - loss: 0.2538 - val_accuracy: 0.9123 - val_loss: 0.2701 - val_f1_macro: 0.9104 - tempo_epoca_s: 9.0105 - ram_processo_mb: 2960.3320 - ram_pico_processo_mb: 2959.8438 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 161/500
+ — val_f1_macro=0.9175 (melhor 0.9356 na época 146)
+613/613 - 9s - 15ms/step - accuracy: 0.9225 - loss: 0.2247 - val_accuracy: 0.9180 - val_loss: 0.2626 - val_f1_macro: 0.9175 - tempo_epoca_s: 8.9738 - ram_processo_mb: 2960.4258 - ram_pico_processo_mb: 2960.0898 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 162/500
+ — val_f1_macro=0.9272 (melhor 0.9356 na época 146)
+613/613 - 9s - 15ms/step - accuracy: 0.9135 - loss: 0.2499 - val_accuracy: 0.9276 - val_loss: 0.2328 - val_f1_macro: 0.9272 - tempo_epoca_s: 8.9985 - ram_processo_mb: 2960.4844 - ram_pico_processo_mb: 2960.0898 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 163/500
+ — val_f1_macro=0.9401 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9149 - loss: 0.2483 - val_accuracy: 0.9409 - val_loss: 0.2229 - val_f1_macro: 0.9401 - tempo_epoca_s: 8.9134 - ram_processo_mb: 2960.5586 - ram_pico_processo_mb: 2960.0898 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 164/500
+ — val_f1_macro=0.9217 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9163 - loss: 0.2535 - val_accuracy: 0.9218 - val_loss: 0.2555 - val_f1_macro: 0.9217 - tempo_epoca_s: 8.9774 - ram_processo_mb: 2960.5859 - ram_pico_processo_mb: 2960.0898 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 165/500
+ — val_f1_macro=0.9291 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9143 - loss: 0.2426 - val_accuracy: 0.9304 - val_loss: 0.2176 - val_f1_macro: 0.9291 - tempo_epoca_s: 9.0450 - ram_processo_mb: 2961.7383 - ram_pico_processo_mb: 2960.8789 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 166/500
+ — val_f1_macro=0.9327 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9239 - loss: 0.2259 - val_accuracy: 0.9333 - val_loss: 0.2335 - val_f1_macro: 0.9327 - tempo_epoca_s: 9.0167 - ram_processo_mb: 2961.7422 - ram_pico_processo_mb: 2961.2422 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 167/500
+ — val_f1_macro=0.9296 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9096 - loss: 0.2534 - val_accuracy: 0.9304 - val_loss: 0.2236 - val_f1_macro: 0.9296 - tempo_epoca_s: 9.0584 - ram_processo_mb: 2961.7422 - ram_pico_processo_mb: 2961.2422 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 168/500
+ — val_f1_macro=0.9214 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9172 - loss: 0.2486 - val_accuracy: 0.9218 - val_loss: 0.2339 - val_f1_macro: 0.9214 - tempo_epoca_s: 9.0316 - ram_processo_mb: 2961.7422 - ram_pico_processo_mb: 2961.2422 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 169/500
+ — val_f1_macro=0.8988 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9137 - loss: 0.2504 - val_accuracy: 0.8999 - val_loss: 0.3117 - val_f1_macro: 0.8988 - tempo_epoca_s: 9.0366 - ram_processo_mb: 2961.7422 - ram_pico_processo_mb: 2961.3047 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 170/500
+ — val_f1_macro=0.9037 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9178 - loss: 0.2453 - val_accuracy: 0.9037 - val_loss: 0.2858 - val_f1_macro: 0.9037 - tempo_epoca_s: 8.8796 - ram_processo_mb: 2961.7422 - ram_pico_processo_mb: 2961.4297 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 171/500
+ — val_f1_macro=0.9301 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9188 - loss: 0.2457 - val_accuracy: 0.9314 - val_loss: 0.2181 - val_f1_macro: 0.9301 - tempo_epoca_s: 9.0080 - ram_processo_mb: 2961.7422 - ram_pico_processo_mb: 2961.4297 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 172/500
+ — val_f1_macro=0.9323 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9133 - loss: 0.2428 - val_accuracy: 0.9333 - val_loss: 0.2141 - val_f1_macro: 0.9323 - tempo_epoca_s: 9.0685 - ram_processo_mb: 2961.7500 - ram_pico_processo_mb: 2961.5273 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 173/500
+ — val_f1_macro=0.9294 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9261 - loss: 0.2212 - val_accuracy: 0.9295 - val_loss: 0.2361 - val_f1_macro: 0.9294 - tempo_epoca_s: 8.9808 - ram_processo_mb: 2961.7500 - ram_pico_processo_mb: 2961.5273 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 174/500
+ — val_f1_macro=0.9199 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9257 - loss: 0.2272 - val_accuracy: 0.9209 - val_loss: 0.2285 - val_f1_macro: 0.9199 - tempo_epoca_s: 9.0594 - ram_processo_mb: 2961.7500 - ram_pico_processo_mb: 2961.5273 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 175/500
+ — val_f1_macro=0.9238 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9208 - loss: 0.2369 - val_accuracy: 0.9247 - val_loss: 0.2389 - val_f1_macro: 0.9238 - tempo_epoca_s: 8.9952 - ram_processo_mb: 2961.7500 - ram_pico_processo_mb: 2961.5273 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 176/500
+ — val_f1_macro=0.9132 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9172 - loss: 0.2536 - val_accuracy: 0.9142 - val_loss: 0.2584 - val_f1_macro: 0.9132 - tempo_epoca_s: 8.8696 - ram_processo_mb: 2961.7500 - ram_pico_processo_mb: 2961.5273 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 177/500
+ — val_f1_macro=0.9318 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9190 - loss: 0.2520 - val_accuracy: 0.9323 - val_loss: 0.2098 - val_f1_macro: 0.9318 - tempo_epoca_s: 8.9746 - ram_processo_mb: 2961.7578 - ram_pico_processo_mb: 2961.5273 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 178/500
+ — val_f1_macro=0.9261 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9186 - loss: 0.2363 - val_accuracy: 0.9266 - val_loss: 0.2157 - val_f1_macro: 0.9261 - tempo_epoca_s: 8.9537 - ram_processo_mb: 2961.7578 - ram_pico_processo_mb: 2961.5273 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 179/500
+ — val_f1_macro=0.9223 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9202 - loss: 0.2396 - val_accuracy: 0.9237 - val_loss: 0.2353 - val_f1_macro: 0.9223 - tempo_epoca_s: 9.0813 - ram_processo_mb: 2961.7617 - ram_pico_processo_mb: 2961.5273 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 180/500
+ — val_f1_macro=0.9318 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9192 - loss: 0.2434 - val_accuracy: 0.9323 - val_loss: 0.2234 - val_f1_macro: 0.9318 - tempo_epoca_s: 8.9841 - ram_processo_mb: 2961.7891 - ram_pico_processo_mb: 2961.5273 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 181/500
+ — val_f1_macro=0.9270 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9194 - loss: 0.2311 - val_accuracy: 0.9276 - val_loss: 0.2277 - val_f1_macro: 0.9270 - tempo_epoca_s: 9.0760 - ram_processo_mb: 2961.8438 - ram_pico_processo_mb: 2961.5273 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 182/500
+ — val_f1_macro=0.9360 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9278 - loss: 0.2287 - val_accuracy: 0.9371 - val_loss: 0.2045 - val_f1_macro: 0.9360 - tempo_epoca_s: 9.0459 - ram_processo_mb: 2962.2422 - ram_pico_processo_mb: 2961.5273 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 183/500
+ — val_f1_macro=0.9318 (melhor 0.9401 na época 163)
+613/613 - 9s - 14ms/step - accuracy: 0.9247 - loss: 0.2304 - val_accuracy: 0.9323 - val_loss: 0.2411 - val_f1_macro: 0.9318 - tempo_epoca_s: 8.8342 - ram_processo_mb: 2962.2422 - ram_pico_processo_mb: 2961.6094 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 184/500
+ — val_f1_macro=0.9327 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9216 - loss: 0.2342 - val_accuracy: 0.9333 - val_loss: 0.2180 - val_f1_macro: 0.9327 - tempo_epoca_s: 9.0877 - ram_processo_mb: 2962.2422 - ram_pico_processo_mb: 2961.6094 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 185/500
+ — val_f1_macro=0.9154 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9227 - loss: 0.2307 - val_accuracy: 0.9161 - val_loss: 0.2638 - val_f1_macro: 0.9154 - tempo_epoca_s: 9.0255 - ram_processo_mb: 2962.2500 - ram_pico_processo_mb: 2961.7031 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 186/500
+ — val_f1_macro=0.9343 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9200 - loss: 0.2290 - val_accuracy: 0.9352 - val_loss: 0.2117 - val_f1_macro: 0.9343 - tempo_epoca_s: 9.0504 - ram_processo_mb: 2962.2500 - ram_pico_processo_mb: 2961.8125 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 187/500
+ — val_f1_macro=0.9351 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9221 - loss: 0.2291 - val_accuracy: 0.9361 - val_loss: 0.2108 - val_f1_macro: 0.9351 - tempo_epoca_s: 8.9724 - ram_processo_mb: 2962.2812 - ram_pico_processo_mb: 2961.9297 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 188/500
+ — val_f1_macro=0.8967 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9274 - loss: 0.2172 - val_accuracy: 0.8980 - val_loss: 0.2975 - val_f1_macro: 0.8967 - tempo_epoca_s: 9.0713 - ram_processo_mb: 2962.3555 - ram_pico_processo_mb: 2961.9297 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 189/500
+ — val_f1_macro=0.9266 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9257 - loss: 0.2223 - val_accuracy: 0.9276 - val_loss: 0.2244 - val_f1_macro: 0.9266 - tempo_epoca_s: 8.9637 - ram_processo_mb: 2962.4219 - ram_pico_processo_mb: 2962.0312 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 190/500
+ — val_f1_macro=0.9260 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9231 - loss: 0.2153 - val_accuracy: 0.9266 - val_loss: 0.2403 - val_f1_macro: 0.9260 - tempo_epoca_s: 8.8773 - ram_processo_mb: 2962.5078 - ram_pico_processo_mb: 2962.0312 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 191/500
+ — val_f1_macro=0.9285 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9229 - loss: 0.2214 - val_accuracy: 0.9295 - val_loss: 0.2269 - val_f1_macro: 0.9285 - tempo_epoca_s: 9.0028 - ram_processo_mb: 2962.5781 - ram_pico_processo_mb: 2962.0312 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 192/500
+ — val_f1_macro=0.9332 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9208 - loss: 0.2344 - val_accuracy: 0.9342 - val_loss: 0.2192 - val_f1_macro: 0.9332 - tempo_epoca_s: 9.0599 - ram_processo_mb: 2962.6445 - ram_pico_processo_mb: 2962.0312 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 193/500
+ — val_f1_macro=0.9333 (melhor 0.9401 na época 163)
+613/613 - 9s - 15ms/step - accuracy: 0.9259 - loss: 0.2381 - val_accuracy: 0.9342 - val_loss: 0.2321 - val_f1_macro: 0.9333 - tempo_epoca_s: 8.9845 - ram_processo_mb: 2962.7148 - ram_pico_processo_mb: 2962.2070 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 194/500
+ — val_f1_macro=0.9429 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9263 - loss: 0.2218 - val_accuracy: 0.9438 - val_loss: 0.2080 - val_f1_macro: 0.9429 - tempo_epoca_s: 9.0380 - ram_processo_mb: 2962.8164 - ram_pico_processo_mb: 2962.2070 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 195/500
+ — val_f1_macro=0.9289 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9263 - loss: 0.2232 - val_accuracy: 0.9295 - val_loss: 0.2305 - val_f1_macro: 0.9289 - tempo_epoca_s: 9.0529 - ram_processo_mb: 2962.8203 - ram_pico_processo_mb: 2962.4453 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 196/500
+ — val_f1_macro=0.9242 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9249 - loss: 0.2220 - val_accuracy: 0.9247 - val_loss: 0.2205 - val_f1_macro: 0.9242 - tempo_epoca_s: 8.9439 - ram_processo_mb: 2963.9531 - ram_pico_processo_mb: 2963.5586 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 197/500
+ — val_f1_macro=0.9367 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9229 - loss: 0.2284 - val_accuracy: 0.9371 - val_loss: 0.2013 - val_f1_macro: 0.9367 - tempo_epoca_s: 9.0715 - ram_processo_mb: 2963.9531 - ram_pico_processo_mb: 2963.5586 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 198/500
+ — val_f1_macro=0.9268 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9225 - loss: 0.2251 - val_accuracy: 0.9276 - val_loss: 0.2296 - val_f1_macro: 0.9268 - tempo_epoca_s: 8.9482 - ram_processo_mb: 2964.1445 - ram_pico_processo_mb: 2963.5586 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 199/500
+ — val_f1_macro=0.8980 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9259 - loss: 0.2232 - val_accuracy: 0.8970 - val_loss: 0.3020 - val_f1_macro: 0.8980 - tempo_epoca_s: 9.0617 - ram_processo_mb: 2964.1523 - ram_pico_processo_mb: 2963.6562 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 200/500
+ — val_f1_macro=0.9384 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9284 - loss: 0.2179 - val_accuracy: 0.9390 - val_loss: 0.1964 - val_f1_macro: 0.9384 - tempo_epoca_s: 8.9476 - ram_processo_mb: 2964.1758 - ram_pico_processo_mb: 2963.6562 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 201/500
+ — val_f1_macro=0.9356 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9274 - loss: 0.2185 - val_accuracy: 0.9361 - val_loss: 0.2210 - val_f1_macro: 0.9356 - tempo_epoca_s: 9.0364 - ram_processo_mb: 2964.1758 - ram_pico_processo_mb: 2963.7578 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 202/500
+ — val_f1_macro=0.9390 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9243 - loss: 0.2317 - val_accuracy: 0.9399 - val_loss: 0.2109 - val_f1_macro: 0.9390 - tempo_epoca_s: 9.0529 - ram_processo_mb: 2964.1836 - ram_pico_processo_mb: 2963.7578 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 203/500
+ — val_f1_macro=0.9330 (melhor 0.9429 na época 194)
+613/613 - 9s - 14ms/step - accuracy: 0.9253 - loss: 0.2256 - val_accuracy: 0.9342 - val_loss: 0.2130 - val_f1_macro: 0.9330 - tempo_epoca_s: 8.8242 - ram_processo_mb: 2964.1836 - ram_pico_processo_mb: 2963.8438 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 204/500
+ — val_f1_macro=0.9168 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9243 - loss: 0.2274 - val_accuracy: 0.9171 - val_loss: 0.2463 - val_f1_macro: 0.9168 - tempo_epoca_s: 9.0393 - ram_processo_mb: 2964.1836 - ram_pico_processo_mb: 2963.8438 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 205/500
+ — val_f1_macro=0.9114 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9300 - loss: 0.2127 - val_accuracy: 0.9123 - val_loss: 0.3097 - val_f1_macro: 0.9114 - tempo_epoca_s: 8.9955 - ram_processo_mb: 2964.1836 - ram_pico_processo_mb: 2963.8438 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 206/500
+ — val_f1_macro=0.9318 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9200 - loss: 0.2300 - val_accuracy: 0.9323 - val_loss: 0.2158 - val_f1_macro: 0.9318 - tempo_epoca_s: 9.0401 - ram_processo_mb: 2964.1914 - ram_pico_processo_mb: 2963.8438 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 207/500
+ — val_f1_macro=0.9328 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9298 - loss: 0.2116 - val_accuracy: 0.9333 - val_loss: 0.2181 - val_f1_macro: 0.9328 - tempo_epoca_s: 8.9836 - ram_processo_mb: 2964.1914 - ram_pico_processo_mb: 2963.8438 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 208/500
+ — val_f1_macro=0.9354 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9241 - loss: 0.2154 - val_accuracy: 0.9361 - val_loss: 0.2363 - val_f1_macro: 0.9354 - tempo_epoca_s: 9.0400 - ram_processo_mb: 2964.1914 - ram_pico_processo_mb: 2963.8438 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 209/500
+ — val_f1_macro=0.9221 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9267 - loss: 0.2198 - val_accuracy: 0.9228 - val_loss: 0.2511 - val_f1_macro: 0.9221 - tempo_epoca_s: 9.0328 - ram_processo_mb: 2964.1914 - ram_pico_processo_mb: 2963.8438 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 210/500
+ — val_f1_macro=0.9272 (melhor 0.9429 na época 194)
+613/613 - 9s - 14ms/step - accuracy: 0.9261 - loss: 0.2173 - val_accuracy: 0.9285 - val_loss: 0.2157 - val_f1_macro: 0.9272 - tempo_epoca_s: 8.8083 - ram_processo_mb: 2964.1953 - ram_pico_processo_mb: 2963.8633 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 211/500
+ — val_f1_macro=0.9328 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9267 - loss: 0.2219 - val_accuracy: 0.9333 - val_loss: 0.2065 - val_f1_macro: 0.9328 - tempo_epoca_s: 9.0848 - ram_processo_mb: 2964.5508 - ram_pico_processo_mb: 2963.9805 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 212/500
+ — val_f1_macro=0.9262 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9251 - loss: 0.2172 - val_accuracy: 0.9266 - val_loss: 0.2342 - val_f1_macro: 0.9262 - tempo_epoca_s: 9.0149 - ram_processo_mb: 2964.5508 - ram_pico_processo_mb: 2964.0898 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 213/500
+ — val_f1_macro=0.9328 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9265 - loss: 0.2108 - val_accuracy: 0.9333 - val_loss: 0.2324 - val_f1_macro: 0.9328 - tempo_epoca_s: 9.0239 - ram_processo_mb: 2964.5508 - ram_pico_processo_mb: 2964.2031 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 214/500
+ — val_f1_macro=0.9329 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9267 - loss: 0.2182 - val_accuracy: 0.9333 - val_loss: 0.2256 - val_f1_macro: 0.9329 - tempo_epoca_s: 8.9973 - ram_processo_mb: 2964.5508 - ram_pico_processo_mb: 2964.2031 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 215/500
+ — val_f1_macro=0.9307 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9261 - loss: 0.2204 - val_accuracy: 0.9314 - val_loss: 0.2091 - val_f1_macro: 0.9307 - tempo_epoca_s: 9.0564 - ram_processo_mb: 2964.5508 - ram_pico_processo_mb: 2964.2031 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 216/500
+ — val_f1_macro=0.9365 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9294 - loss: 0.2141 - val_accuracy: 0.9371 - val_loss: 0.2171 - val_f1_macro: 0.9365 - tempo_epoca_s: 9.0005 - ram_processo_mb: 2964.5742 - ram_pico_processo_mb: 2964.2031 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 217/500
+ — val_f1_macro=0.9364 (melhor 0.9429 na época 194)
+613/613 - 9s - 14ms/step - accuracy: 0.9282 - loss: 0.2142 - val_accuracy: 0.9371 - val_loss: 0.1970 - val_f1_macro: 0.9364 - tempo_epoca_s: 8.8447 - ram_processo_mb: 2964.6406 - ram_pico_processo_mb: 2964.2031 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 218/500
+ — val_f1_macro=0.9274 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9253 - loss: 0.2196 - val_accuracy: 0.9276 - val_loss: 0.2221 - val_f1_macro: 0.9274 - tempo_epoca_s: 9.0144 - ram_processo_mb: 2964.6992 - ram_pico_processo_mb: 2964.2031 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 219/500
+ — val_f1_macro=0.9313 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9255 - loss: 0.2179 - val_accuracy: 0.9323 - val_loss: 0.2215 - val_f1_macro: 0.9313 - tempo_epoca_s: 8.9554 - ram_processo_mb: 2964.7969 - ram_pico_processo_mb: 2964.2031 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 220/500
+ — val_f1_macro=0.9286 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9214 - loss: 0.2240 - val_accuracy: 0.9295 - val_loss: 0.2258 - val_f1_macro: 0.9286 - tempo_epoca_s: 9.1083 - ram_processo_mb: 2964.8594 - ram_pico_processo_mb: 2964.2422 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 221/500
+ — val_f1_macro=0.9330 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9290 - loss: 0.2115 - val_accuracy: 0.9333 - val_loss: 0.2400 - val_f1_macro: 0.9330 - tempo_epoca_s: 9.0559 - ram_processo_mb: 2964.9219 - ram_pico_processo_mb: 2964.3594 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 222/500
+ — val_f1_macro=0.9321 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9272 - loss: 0.2079 - val_accuracy: 0.9333 - val_loss: 0.2208 - val_f1_macro: 0.9321 - tempo_epoca_s: 9.0630 - ram_processo_mb: 2965.0078 - ram_pico_processo_mb: 2964.6016 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 223/500
+ — val_f1_macro=0.9321 (melhor 0.9429 na época 194)
+613/613 - 9s - 14ms/step - accuracy: 0.9284 - loss: 0.2173 - val_accuracy: 0.9333 - val_loss: 0.2397 - val_f1_macro: 0.9321 - tempo_epoca_s: 8.7821 - ram_processo_mb: 2965.0664 - ram_pico_processo_mb: 2964.7148 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 224/500
+ — val_f1_macro=0.9306 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9323 - loss: 0.2089 - val_accuracy: 0.9314 - val_loss: 0.2149 - val_f1_macro: 0.9306 - tempo_epoca_s: 9.0590 - ram_processo_mb: 2965.1289 - ram_pico_processo_mb: 2964.7148 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 225/500
+ — val_f1_macro=0.9346 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9270 - loss: 0.2131 - val_accuracy: 0.9352 - val_loss: 0.2097 - val_f1_macro: 0.9346 - tempo_epoca_s: 9.0459 - ram_processo_mb: 2965.1953 - ram_pico_processo_mb: 2964.7148 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 226/500
+ — val_f1_macro=0.9372 (melhor 0.9429 na época 194)
+613/613 - 9s - 15ms/step - accuracy: 0.9239 - loss: 0.2175 - val_accuracy: 0.9380 - val_loss: 0.2166 - val_f1_macro: 0.9372 - tempo_epoca_s: 8.9660 - ram_processo_mb: 2965.4609 - ram_pico_processo_mb: 2964.8047 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 227/500
+ — val_f1_macro=0.9450 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9296 - loss: 0.1986 - val_accuracy: 0.9457 - val_loss: 0.1932 - val_f1_macro: 0.9450 - tempo_epoca_s: 9.0663 - ram_processo_mb: 2965.5820 - ram_pico_processo_mb: 2965.0391 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6516
+Epoch 228/500
+ — val_f1_macro=0.9260 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9298 - loss: 0.2048 - val_accuracy: 0.9266 - val_loss: 0.2624 - val_f1_macro: 0.9260 - tempo_epoca_s: 8.9540 - ram_processo_mb: 2965.8242 - ram_pico_processo_mb: 2965.2891 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 229/500
+ — val_f1_macro=0.9284 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9327 - loss: 0.1975 - val_accuracy: 0.9295 - val_loss: 0.2352 - val_f1_macro: 0.9284 - tempo_epoca_s: 9.0882 - ram_processo_mb: 2966.0742 - ram_pico_processo_mb: 2965.3906 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 230/500
+ — val_f1_macro=0.9281 (melhor 0.9450 na época 227)
+613/613 - 9s - 14ms/step - accuracy: 0.9343 - loss: 0.1956 - val_accuracy: 0.9295 - val_loss: 0.2359 - val_f1_macro: 0.9281 - tempo_epoca_s: 8.8537 - ram_processo_mb: 2966.0742 - ram_pico_processo_mb: 2965.6289 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 231/500
+ — val_f1_macro=0.9266 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9290 - loss: 0.2142 - val_accuracy: 0.9266 - val_loss: 0.2351 - val_f1_macro: 0.9266 - tempo_epoca_s: 9.0887 - ram_processo_mb: 2966.0742 - ram_pico_processo_mb: 2965.7383 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 232/500
+ — val_f1_macro=0.9368 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9290 - loss: 0.2154 - val_accuracy: 0.9371 - val_loss: 0.1909 - val_f1_macro: 0.9368 - tempo_epoca_s: 9.0151 - ram_processo_mb: 2966.9805 - ram_pico_processo_mb: 2966.3555 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 233/500
+ — val_f1_macro=0.9377 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9353 - loss: 0.1970 - val_accuracy: 0.9380 - val_loss: 0.1918 - val_f1_macro: 0.9377 - tempo_epoca_s: 8.9468 - ram_processo_mb: 2966.9883 - ram_pico_processo_mb: 2966.4570 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 234/500
+ — val_f1_macro=0.9398 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9276 - loss: 0.2130 - val_accuracy: 0.9409 - val_loss: 0.2058 - val_f1_macro: 0.9398 - tempo_epoca_s: 9.1038 - ram_processo_mb: 2966.9883 - ram_pico_processo_mb: 2966.4570 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 235/500
+ — val_f1_macro=0.9185 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9329 - loss: 0.2002 - val_accuracy: 0.9180 - val_loss: 0.2428 - val_f1_macro: 0.9185 - tempo_epoca_s: 9.0309 - ram_processo_mb: 2966.9883 - ram_pico_processo_mb: 2966.4570 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 236/500
+ — val_f1_macro=0.9353 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9282 - loss: 0.2054 - val_accuracy: 0.9361 - val_loss: 0.1998 - val_f1_macro: 0.9353 - tempo_epoca_s: 8.9692 - ram_processo_mb: 2966.9883 - ram_pico_processo_mb: 2966.4570 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 237/500
+ — val_f1_macro=0.9302 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9323 - loss: 0.2054 - val_accuracy: 0.9304 - val_loss: 0.1972 - val_f1_macro: 0.9302 - tempo_epoca_s: 8.9143 - ram_processo_mb: 2966.9883 - ram_pico_processo_mb: 2966.4570 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 238/500
+ — val_f1_macro=0.9345 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9319 - loss: 0.1996 - val_accuracy: 0.9352 - val_loss: 0.1914 - val_f1_macro: 0.9345 - tempo_epoca_s: 9.0164 - ram_processo_mb: 2966.9883 - ram_pico_processo_mb: 2966.4922 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 239/500
+ — val_f1_macro=0.9391 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9300 - loss: 0.2085 - val_accuracy: 0.9399 - val_loss: 0.2013 - val_f1_macro: 0.9391 - tempo_epoca_s: 9.0436 - ram_processo_mb: 2966.9883 - ram_pico_processo_mb: 2966.4922 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 240/500
+ — val_f1_macro=0.9365 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9351 - loss: 0.1985 - val_accuracy: 0.9380 - val_loss: 0.2136 - val_f1_macro: 0.9365 - tempo_epoca_s: 9.0018 - ram_processo_mb: 2966.9961 - ram_pico_processo_mb: 2966.4922 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 241/500
+ — val_f1_macro=0.9148 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9357 - loss: 0.1931 - val_accuracy: 0.9171 - val_loss: 0.2380 - val_f1_macro: 0.9148 - tempo_epoca_s: 9.0172 - ram_processo_mb: 2967.0078 - ram_pico_processo_mb: 2966.7109 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 242/500
+ — val_f1_macro=0.9381 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9351 - loss: 0.1937 - val_accuracy: 0.9390 - val_loss: 0.2164 - val_f1_macro: 0.9381 - tempo_epoca_s: 9.0006 - ram_processo_mb: 2967.0078 - ram_pico_processo_mb: 2966.7109 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 243/500
+ — val_f1_macro=0.9370 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9300 - loss: 0.2048 - val_accuracy: 0.9371 - val_loss: 0.1757 - val_f1_macro: 0.9370 - tempo_epoca_s: 9.0217 - ram_processo_mb: 2967.0078 - ram_pico_processo_mb: 2966.7109 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 244/500
+ — val_f1_macro=0.9394 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9288 - loss: 0.2025 - val_accuracy: 0.9399 - val_loss: 0.1891 - val_f1_macro: 0.9394 - tempo_epoca_s: 8.9869 - ram_processo_mb: 2967.0078 - ram_pico_processo_mb: 2966.7109 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 245/500
+ — val_f1_macro=0.9300 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9265 - loss: 0.2135 - val_accuracy: 0.9314 - val_loss: 0.2180 - val_f1_macro: 0.9300 - tempo_epoca_s: 9.0407 - ram_processo_mb: 2967.0078 - ram_pico_processo_mb: 2966.7109 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 246/500
+ — val_f1_macro=0.9345 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9337 - loss: 0.1951 - val_accuracy: 0.9342 - val_loss: 0.2017 - val_f1_macro: 0.9345 - tempo_epoca_s: 8.9808 - ram_processo_mb: 2967.2227 - ram_pico_processo_mb: 2966.7109 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 247/500
+ — val_f1_macro=0.9422 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9321 - loss: 0.1881 - val_accuracy: 0.9428 - val_loss: 0.1923 - val_f1_macro: 0.9422 - tempo_epoca_s: 9.0495 - ram_processo_mb: 2967.2305 - ram_pico_processo_mb: 2966.7539 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 248/500
+ — val_f1_macro=0.9299 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9306 - loss: 0.1982 - val_accuracy: 0.9314 - val_loss: 0.2421 - val_f1_macro: 0.9299 - tempo_epoca_s: 9.0339 - ram_processo_mb: 2967.2305 - ram_pico_processo_mb: 2966.8711 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 249/500
+ — val_f1_macro=0.9246 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9382 - loss: 0.1888 - val_accuracy: 0.9247 - val_loss: 0.2122 - val_f1_macro: 0.9246 - tempo_epoca_s: 9.0408 - ram_processo_mb: 2967.2383 - ram_pico_processo_mb: 2966.8711 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 250/500
+ — val_f1_macro=0.9373 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9302 - loss: 0.2108 - val_accuracy: 0.9380 - val_loss: 0.2106 - val_f1_macro: 0.9373 - tempo_epoca_s: 8.8888 - ram_processo_mb: 2967.7109 - ram_pico_processo_mb: 2967.3359 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 251/500
+ — val_f1_macro=0.9354 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9337 - loss: 0.1895 - val_accuracy: 0.9361 - val_loss: 0.2063 - val_f1_macro: 0.9354 - tempo_epoca_s: 9.0003 - ram_processo_mb: 2967.7109 - ram_pico_processo_mb: 2967.3359 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 252/500
+ — val_f1_macro=0.9373 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9347 - loss: 0.1974 - val_accuracy: 0.9380 - val_loss: 0.2011 - val_f1_macro: 0.9373 - tempo_epoca_s: 9.1051 - ram_processo_mb: 2967.7109 - ram_pico_processo_mb: 2967.3359 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 253/500
+ — val_f1_macro=0.9433 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9372 - loss: 0.1939 - val_accuracy: 0.9438 - val_loss: 0.1888 - val_f1_macro: 0.9433 - tempo_epoca_s: 8.9710 - ram_processo_mb: 2967.7109 - ram_pico_processo_mb: 2967.3359 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 254/500
+ — val_f1_macro=0.9325 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9355 - loss: 0.1879 - val_accuracy: 0.9333 - val_loss: 0.2136 - val_f1_macro: 0.9325 - tempo_epoca_s: 8.9819 - ram_processo_mb: 2967.7891 - ram_pico_processo_mb: 2967.3359 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 255/500
+ — val_f1_macro=0.9372 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9361 - loss: 0.1937 - val_accuracy: 0.9380 - val_loss: 0.2014 - val_f1_macro: 0.9372 - tempo_epoca_s: 9.0290 - ram_processo_mb: 2967.7930 - ram_pico_processo_mb: 2967.3359 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 256/500
+ — val_f1_macro=0.9349 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9310 - loss: 0.1892 - val_accuracy: 0.9361 - val_loss: 0.2087 - val_f1_macro: 0.9349 - tempo_epoca_s: 8.9825 - ram_processo_mb: 2967.7930 - ram_pico_processo_mb: 2967.3359 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 257/500
+ — val_f1_macro=0.9291 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9351 - loss: 0.1881 - val_accuracy: 0.9304 - val_loss: 0.2223 - val_f1_macro: 0.9291 - tempo_epoca_s: 8.9279 - ram_processo_mb: 2967.8008 - ram_pico_processo_mb: 2967.3359 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 258/500
+ — val_f1_macro=0.9288 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9343 - loss: 0.1996 - val_accuracy: 0.9295 - val_loss: 0.2288 - val_f1_macro: 0.9288 - tempo_epoca_s: 8.9610 - ram_processo_mb: 2967.8047 - ram_pico_processo_mb: 2967.3633 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 259/500
+ — val_f1_macro=0.9353 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9337 - loss: 0.1981 - val_accuracy: 0.9361 - val_loss: 0.2057 - val_f1_macro: 0.9353 - tempo_epoca_s: 9.0956 - ram_processo_mb: 2967.9844 - ram_pico_processo_mb: 2967.4648 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 260/500
+ — val_f1_macro=0.9355 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9351 - loss: 0.1916 - val_accuracy: 0.9361 - val_loss: 0.2110 - val_f1_macro: 0.9355 - tempo_epoca_s: 9.0432 - ram_processo_mb: 2968.0469 - ram_pico_processo_mb: 2967.4648 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 261/500
+ — val_f1_macro=0.9116 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9327 - loss: 0.1972 - val_accuracy: 0.9123 - val_loss: 0.2627 - val_f1_macro: 0.9116 - tempo_epoca_s: 9.0698 - ram_processo_mb: 2968.1211 - ram_pico_processo_mb: 2967.5547 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 262/500
+ — val_f1_macro=0.9410 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9374 - loss: 0.1804 - val_accuracy: 0.9418 - val_loss: 0.1814 - val_f1_macro: 0.9410 - tempo_epoca_s: 9.0135 - ram_processo_mb: 2968.2344 - ram_pico_processo_mb: 2967.5547 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 263/500
+ — val_f1_macro=0.9180 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9382 - loss: 0.1866 - val_accuracy: 0.9190 - val_loss: 0.2561 - val_f1_macro: 0.9180 - tempo_epoca_s: 8.9226 - ram_processo_mb: 2968.2695 - ram_pico_processo_mb: 2967.7578 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 264/500
+ — val_f1_macro=0.9287 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9335 - loss: 0.1882 - val_accuracy: 0.9304 - val_loss: 0.2313 - val_f1_macro: 0.9287 - tempo_epoca_s: 8.9435 - ram_processo_mb: 2968.3359 - ram_pico_processo_mb: 2967.7578 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 265/500
+ — val_f1_macro=0.9410 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9396 - loss: 0.1919 - val_accuracy: 0.9418 - val_loss: 0.1967 - val_f1_macro: 0.9410 - tempo_epoca_s: 9.0242 - ram_processo_mb: 2968.3359 - ram_pico_processo_mb: 2967.8594 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 266/500
+ — val_f1_macro=0.9171 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9408 - loss: 0.1805 - val_accuracy: 0.9180 - val_loss: 0.2654 - val_f1_macro: 0.9171 - tempo_epoca_s: 9.0383 - ram_processo_mb: 2968.4531 - ram_pico_processo_mb: 2967.8594 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 267/500
+ — val_f1_macro=0.9372 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9325 - loss: 0.2037 - val_accuracy: 0.9380 - val_loss: 0.2056 - val_f1_macro: 0.9372 - tempo_epoca_s: 9.0080 - ram_processo_mb: 2968.8555 - ram_pico_processo_mb: 2968.2109 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 268/500
+ — val_f1_macro=0.9334 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9314 - loss: 0.1968 - val_accuracy: 0.9342 - val_loss: 0.2253 - val_f1_macro: 0.9334 - tempo_epoca_s: 9.0472 - ram_processo_mb: 2968.8555 - ram_pico_processo_mb: 2968.2109 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 269/500
+ — val_f1_macro=0.9327 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9365 - loss: 0.1845 - val_accuracy: 0.9333 - val_loss: 0.1981 - val_f1_macro: 0.9327 - tempo_epoca_s: 8.9904 - ram_processo_mb: 2968.8594 - ram_pico_processo_mb: 2968.3008 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 270/500
+ — val_f1_macro=0.9384 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9380 - loss: 0.1759 - val_accuracy: 0.9390 - val_loss: 0.1966 - val_f1_macro: 0.9384 - tempo_epoca_s: 8.8981 - ram_processo_mb: 2969.0469 - ram_pico_processo_mb: 2968.6602 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 271/500
+ — val_f1_macro=0.9330 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9365 - loss: 0.1907 - val_accuracy: 0.9342 - val_loss: 0.1965 - val_f1_macro: 0.9330 - tempo_epoca_s: 9.0708 - ram_processo_mb: 2969.0469 - ram_pico_processo_mb: 2968.6602 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 272/500
+ — val_f1_macro=0.9383 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9382 - loss: 0.1944 - val_accuracy: 0.9390 - val_loss: 0.1990 - val_f1_macro: 0.9383 - tempo_epoca_s: 8.9895 - ram_processo_mb: 2969.0898 - ram_pico_processo_mb: 2968.6602 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 273/500
+ — val_f1_macro=0.9382 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9398 - loss: 0.1772 - val_accuracy: 0.9390 - val_loss: 0.2207 - val_f1_macro: 0.9382 - tempo_epoca_s: 9.0252 - ram_processo_mb: 2947.9297 - ram_pico_processo_mb: 2968.6602 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 274/500
+ — val_f1_macro=0.9358 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9374 - loss: 0.1805 - val_accuracy: 0.9361 - val_loss: 0.2254 - val_f1_macro: 0.9358 - tempo_epoca_s: 8.9714 - ram_processo_mb: 2947.9492 - ram_pico_processo_mb: 2968.6602 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 275/500
+ — val_f1_macro=0.9353 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9396 - loss: 0.1764 - val_accuracy: 0.9361 - val_loss: 0.2023 - val_f1_macro: 0.9353 - tempo_epoca_s: 9.0592 - ram_processo_mb: 2948.5703 - ram_pico_processo_mb: 2968.6602 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 276/500
+ — val_f1_macro=0.9408 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9319 - loss: 0.1922 - val_accuracy: 0.9418 - val_loss: 0.2020 - val_f1_macro: 0.9408 - tempo_epoca_s: 8.9872 - ram_processo_mb: 2949.1719 - ram_pico_processo_mb: 2968.6602 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 277/500
+ — val_f1_macro=0.9415 (melhor 0.9450 na época 227)
+613/613 - 9s - 14ms/step - accuracy: 0.9425 - loss: 0.1779 - val_accuracy: 0.9428 - val_loss: 0.1930 - val_f1_macro: 0.9415 - tempo_epoca_s: 8.8604 - ram_processo_mb: 2949.2461 - ram_pico_processo_mb: 2968.6602 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 278/500
+ — val_f1_macro=0.9362 (melhor 0.9450 na época 227)
+613/613 - 9s - 15ms/step - accuracy: 0.9380 - loss: 0.1798 - val_accuracy: 0.9371 - val_loss: 0.1939 - val_f1_macro: 0.9362 - tempo_epoca_s: 9.0519 - ram_processo_mb: 2949.6758 - ram_pico_processo_mb: 2968.6602 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 279/500
+ — val_f1_macro=0.9450 (melhor 0.9450 na época 279)
+613/613 - 9s - 15ms/step - accuracy: 0.9325 - loss: 0.1912 - val_accuracy: 0.9457 - val_loss: 0.2057 - val_f1_macro: 0.9450 - tempo_epoca_s: 9.0512 - ram_processo_mb: 2949.6797 - ram_pico_processo_mb: 2968.6602 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 280/500
+ — val_f1_macro=0.9423 (melhor 0.9450 na época 279)
+613/613 - 9s - 15ms/step - accuracy: 0.9378 - loss: 0.1789 - val_accuracy: 0.9428 - val_loss: 0.1829 - val_f1_macro: 0.9423 - tempo_epoca_s: 9.0864 - ram_processo_mb: 2949.6836 - ram_pico_processo_mb: 2968.6602 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 281/500
+ — val_f1_macro=0.9324 (melhor 0.9450 na época 279)
+613/613 - 9s - 15ms/step - accuracy: 0.9345 - loss: 0.1849 - val_accuracy: 0.9333 - val_loss: 0.2027 - val_f1_macro: 0.9324 - tempo_epoca_s: 9.0126 - ram_processo_mb: 2950.7695 - ram_pico_processo_mb: 2968.6602 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 282/500
+ — val_f1_macro=0.9421 (melhor 0.9450 na época 279)
+613/613 - 9s - 15ms/step - accuracy: 0.9361 - loss: 0.1918 - val_accuracy: 0.9428 - val_loss: 0.1873 - val_f1_macro: 0.9421 - tempo_epoca_s: 9.0597 - ram_processo_mb: 2950.7734 - ram_pico_processo_mb: 2968.6602 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 283/500
+ — val_f1_macro=0.9431 (melhor 0.9450 na época 279)
+613/613 - 9s - 15ms/step - accuracy: 0.9408 - loss: 0.1739 - val_accuracy: 0.9438 - val_loss: 0.1772 - val_f1_macro: 0.9431 - tempo_epoca_s: 8.9886 - ram_processo_mb: 2983.3359 - ram_pico_processo_mb: 2982.7031 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 284/500
+ — val_f1_macro=0.9335 (melhor 0.9450 na época 279)
+613/613 - 9s - 15ms/step - accuracy: 0.9404 - loss: 0.1819 - val_accuracy: 0.9342 - val_loss: 0.2072 - val_f1_macro: 0.9335 - tempo_epoca_s: 8.8749 - ram_processo_mb: 2984.5078 - ram_pico_processo_mb: 2983.6836 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 285/500
+ — val_f1_macro=0.9337 (melhor 0.9450 na época 279)
+613/613 - 9s - 15ms/step - accuracy: 0.9390 - loss: 0.1823 - val_accuracy: 0.9352 - val_loss: 0.2239 - val_f1_macro: 0.9337 - tempo_epoca_s: 9.0945 - ram_processo_mb: 2984.5898 - ram_pico_processo_mb: 2983.9258 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 286/500
+ — val_f1_macro=0.9449 (melhor 0.9450 na época 279)
+613/613 - 9s - 15ms/step - accuracy: 0.9365 - loss: 0.1885 - val_accuracy: 0.9457 - val_loss: 0.1886 - val_f1_macro: 0.9449 - tempo_epoca_s: 8.9470 - ram_processo_mb: 2984.5977 - ram_pico_processo_mb: 2984.0352 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 287/500
+ — val_f1_macro=0.9466 (melhor 0.9466 na época 287)
+613/613 - 9s - 15ms/step - accuracy: 0.9402 - loss: 0.1735 - val_accuracy: 0.9476 - val_loss: 0.1906 - val_f1_macro: 0.9466 - tempo_epoca_s: 9.0516 - ram_processo_mb: 2984.5977 - ram_pico_processo_mb: 2984.0352 - gpu_memoria_mb: 1.6584 - gpu_memoria_pico_mb: 93.6514
+Epoch 288/500
+ — val_f1_macro=0.9347 (melhor 0.9466 na época 287)
+613/613 - 9s - 15ms/step - accuracy: 0.9363 - loss: 0.1902 - val_accuracy: 0.9352 - val_loss: 0.1907 - val_f1_macro: 0.9347 - tempo_epoca_s: 9.0166 - ram_processo_mb: 2984.7891 - ram_pico_processo_mb: 2984.1289 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 289/500
+ — val_f1_macro=0.9341 (melhor 0.9466 na época 287)
+613/613 - 9s - 15ms/step - accuracy: 0.9465 - loss: 0.1804 - val_accuracy: 0.9342 - val_loss: 0.1925 - val_f1_macro: 0.9341 - tempo_epoca_s: 9.0751 - ram_processo_mb: 2985.1367 - ram_pico_processo_mb: 2984.3711 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 290/500
+ — val_f1_macro=0.9356 (melhor 0.9466 na época 287)
+613/613 - 9s - 15ms/step - accuracy: 0.9367 - loss: 0.1833 - val_accuracy: 0.9361 - val_loss: 0.2096 - val_f1_macro: 0.9356 - tempo_epoca_s: 8.9716 - ram_processo_mb: 2985.3008 - ram_pico_processo_mb: 2984.6094 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 291/500
+ — val_f1_macro=0.9387 (melhor 0.9466 na época 287)
+613/613 - 9s - 15ms/step - accuracy: 0.9410 - loss: 0.1754 - val_accuracy: 0.9399 - val_loss: 0.1950 - val_f1_macro: 0.9387 - tempo_epoca_s: 9.0383 - ram_processo_mb: 2985.4375 - ram_pico_processo_mb: 2984.8516 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 292/500
+ — val_f1_macro=0.9367 (melhor 0.9466 na época 287)
+613/613 - 9s - 15ms/step - accuracy: 0.9396 - loss: 0.1733 - val_accuracy: 0.9380 - val_loss: 0.1966 - val_f1_macro: 0.9367 - tempo_epoca_s: 9.1061 - ram_processo_mb: 2985.4531 - ram_pico_processo_mb: 2984.8516 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 293/500
+ — val_f1_macro=0.9396 (melhor 0.9466 na época 287)
+613/613 - 9s - 15ms/step - accuracy: 0.9351 - loss: 0.1928 - val_accuracy: 0.9399 - val_loss: 0.1918 - val_f1_macro: 0.9396 - tempo_epoca_s: 9.0027 - ram_processo_mb: 2985.4531 - ram_pico_processo_mb: 2984.9688 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 294/500
+ — val_f1_macro=0.9415 (melhor 0.9466 na época 287)
+613/613 - 9s - 15ms/step - accuracy: 0.9423 - loss: 0.1762 - val_accuracy: 0.9428 - val_loss: 0.1866 - val_f1_macro: 0.9415 - tempo_epoca_s: 9.0422 - ram_processo_mb: 2985.5430 - ram_pico_processo_mb: 2985.0820 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 295/500
+ — val_f1_macro=0.9495 (melhor 0.9495 na época 295)
+613/613 - 9s - 15ms/step - accuracy: 0.9433 - loss: 0.1781 - val_accuracy: 0.9504 - val_loss: 0.1856 - val_f1_macro: 0.9495 - tempo_epoca_s: 9.0261 - ram_processo_mb: 2985.5469 - ram_pico_processo_mb: 2985.0820 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 296/500
+ — val_f1_macro=0.9396 (melhor 0.9495 na época 295)
+613/613 - 9s - 15ms/step - accuracy: 0.9443 - loss: 0.1630 - val_accuracy: 0.9409 - val_loss: 0.2068 - val_f1_macro: 0.9396 - tempo_epoca_s: 9.0395 - ram_processo_mb: 2985.5469 - ram_pico_processo_mb: 2985.0820 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 297/500
+ — val_f1_macro=0.9466 (melhor 0.9495 na época 295)
+613/613 - 9s - 14ms/step - accuracy: 0.9378 - loss: 0.1773 - val_accuracy: 0.9476 - val_loss: 0.1889 - val_f1_macro: 0.9466 - tempo_epoca_s: 8.7783 - ram_processo_mb: 2986.5391 - ram_pico_processo_mb: 2985.9141 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 298/500
+ — val_f1_macro=0.9431 (melhor 0.9495 na época 295)
+613/613 - 9s - 15ms/step - accuracy: 0.9359 - loss: 0.1816 - val_accuracy: 0.9438 - val_loss: 0.1826 - val_f1_macro: 0.9431 - tempo_epoca_s: 9.0771 - ram_processo_mb: 2986.5391 - ram_pico_processo_mb: 2985.9141 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 299/500
+ — val_f1_macro=0.9393 (melhor 0.9495 na época 295)
+613/613 - 9s - 15ms/step - accuracy: 0.9408 - loss: 0.1820 - val_accuracy: 0.9399 - val_loss: 0.1985 - val_f1_macro: 0.9393 - tempo_epoca_s: 9.0238 - ram_processo_mb: 2986.5391 - ram_pico_processo_mb: 2985.9141 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 300/500
+ — val_f1_macro=0.9389 (melhor 0.9495 na época 295)
+613/613 - 9s - 15ms/step - accuracy: 0.9402 - loss: 0.1688 - val_accuracy: 0.9399 - val_loss: 0.1985 - val_f1_macro: 0.9389 - tempo_epoca_s: 8.9968 - ram_processo_mb: 2986.5391 - ram_pico_processo_mb: 2985.9141 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 301/500
+ — val_f1_macro=0.9450 (melhor 0.9495 na época 295)
+613/613 - 9s - 15ms/step - accuracy: 0.9390 - loss: 0.1789 - val_accuracy: 0.9457 - val_loss: 0.1731 - val_f1_macro: 0.9450 - tempo_epoca_s: 9.0599 - ram_processo_mb: 2986.5391 - ram_pico_processo_mb: 2985.9531 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 302/500
+ — val_f1_macro=0.9322 (melhor 0.9495 na época 295)
+613/613 - 9s - 15ms/step - accuracy: 0.9443 - loss: 0.1817 - val_accuracy: 0.9323 - val_loss: 0.2156 - val_f1_macro: 0.9322 - tempo_epoca_s: 9.0269 - ram_processo_mb: 2986.5391 - ram_pico_processo_mb: 2985.9531 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 303/500
+ — val_f1_macro=0.9422 (melhor 0.9495 na época 295)
+613/613 - 9s - 15ms/step - accuracy: 0.9427 - loss: 0.1739 - val_accuracy: 0.9428 - val_loss: 0.1793 - val_f1_macro: 0.9422 - tempo_epoca_s: 9.0389 - ram_processo_mb: 2986.5625 - ram_pico_processo_mb: 2985.9531 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 304/500
+ — val_f1_macro=0.9356 (melhor 0.9495 na época 295)
+613/613 - 9s - 15ms/step - accuracy: 0.9412 - loss: 0.1693 - val_accuracy: 0.9371 - val_loss: 0.2160 - val_f1_macro: 0.9356 - tempo_epoca_s: 8.8886 - ram_processo_mb: 2986.9375 - ram_pico_processo_mb: 2986.4219 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 305/500
+ — val_f1_macro=0.9347 (melhor 0.9495 na época 295)
+613/613 - 9s - 15ms/step - accuracy: 0.9421 - loss: 0.1726 - val_accuracy: 0.9352 - val_loss: 0.2099 - val_f1_macro: 0.9347 - tempo_epoca_s: 8.9847 - ram_processo_mb: 2986.9414 - ram_pico_processo_mb: 2986.5391 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 306/500
+ — val_f1_macro=0.9424 (melhor 0.9495 na época 295)
+613/613 - 9s - 15ms/step - accuracy: 0.9400 - loss: 0.1680 - val_accuracy: 0.9428 - val_loss: 0.1942 - val_f1_macro: 0.9424 - tempo_epoca_s: 8.9741 - ram_processo_mb: 2986.9414 - ram_pico_processo_mb: 2986.5391 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 307/500
+ — val_f1_macro=0.9374 (melhor 0.9495 na época 295)
+613/613 - 9s - 15ms/step - accuracy: 0.9400 - loss: 0.1764 - val_accuracy: 0.9380 - val_loss: 0.2222 - val_f1_macro: 0.9374 - tempo_epoca_s: 9.0181 - ram_processo_mb: 2986.9453 - ram_pico_processo_mb: 2986.5391 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 308/500
+ — val_f1_macro=0.9337 (melhor 0.9495 na época 295)
+613/613 - 9s - 15ms/step - accuracy: 0.9412 - loss: 0.1714 - val_accuracy: 0.9342 - val_loss: 0.2466 - val_f1_macro: 0.9337 - tempo_epoca_s: 9.0583 - ram_processo_mb: 2986.9453 - ram_pico_processo_mb: 2986.5391 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 309/500
+ — val_f1_macro=0.9436 (melhor 0.9495 na época 295)
+613/613 - 9s - 15ms/step - accuracy: 0.9421 - loss: 0.1708 - val_accuracy: 0.9447 - val_loss: 0.1926 - val_f1_macro: 0.9436 - tempo_epoca_s: 9.0407 - ram_processo_mb: 2986.9453 - ram_pico_processo_mb: 2986.5391 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 310/500
+ — val_f1_macro=0.9444 (melhor 0.9495 na época 295)
+613/613 - 9s - 15ms/step - accuracy: 0.9396 - loss: 0.1705 - val_accuracy: 0.9457 - val_loss: 0.1884 - val_f1_macro: 0.9444 - tempo_epoca_s: 9.0299 - ram_processo_mb: 2986.9453 - ram_pico_processo_mb: 2986.5391 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 311/500
+ — val_f1_macro=0.9498 (melhor 0.9498 na época 311)
+613/613 - 9s - 15ms/step - accuracy: 0.9392 - loss: 0.1756 - val_accuracy: 0.9504 - val_loss: 0.1788 - val_f1_macro: 0.9498 - tempo_epoca_s: 8.8833 - ram_processo_mb: 2987.4062 - ram_pico_processo_mb: 2986.5391 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 312/500
+ — val_f1_macro=0.9328 (melhor 0.9498 na época 311)
+613/613 - 9s - 15ms/step - accuracy: 0.9429 - loss: 0.1686 - val_accuracy: 0.9333 - val_loss: 0.1888 - val_f1_macro: 0.9328 - tempo_epoca_s: 8.9065 - ram_processo_mb: 2987.4102 - ram_pico_processo_mb: 2986.7070 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 313/500
+ — val_f1_macro=0.9332 (melhor 0.9498 na época 311)
+613/613 - 9s - 15ms/step - accuracy: 0.9347 - loss: 0.1827 - val_accuracy: 0.9333 - val_loss: 0.2112 - val_f1_macro: 0.9332 - tempo_epoca_s: 8.9693 - ram_processo_mb: 2987.6016 - ram_pico_processo_mb: 2986.9531 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 314/500
+ — val_f1_macro=0.9401 (melhor 0.9498 na época 311)
+613/613 - 9s - 15ms/step - accuracy: 0.9433 - loss: 0.1798 - val_accuracy: 0.9409 - val_loss: 0.1695 - val_f1_macro: 0.9401 - tempo_epoca_s: 9.0610 - ram_processo_mb: 2987.6016 - ram_pico_processo_mb: 2986.9531 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 315/500
+ — val_f1_macro=0.9392 (melhor 0.9498 na época 311)
+613/613 - 9s - 15ms/step - accuracy: 0.9390 - loss: 0.1686 - val_accuracy: 0.9409 - val_loss: 0.2112 - val_f1_macro: 0.9392 - tempo_epoca_s: 9.0768 - ram_processo_mb: 2987.6016 - ram_pico_processo_mb: 2987.0391 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 316/500
+ — val_f1_macro=0.9362 (melhor 0.9498 na época 311)
+613/613 - 9s - 15ms/step - accuracy: 0.9445 - loss: 0.1664 - val_accuracy: 0.9371 - val_loss: 0.1957 - val_f1_macro: 0.9362 - tempo_epoca_s: 9.0262 - ram_processo_mb: 2987.6016 - ram_pico_processo_mb: 2987.0391 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 317/500
+ — val_f1_macro=0.9453 (melhor 0.9498 na época 311)
+613/613 - 9s - 14ms/step - accuracy: 0.9425 - loss: 0.1725 - val_accuracy: 0.9457 - val_loss: 0.1947 - val_f1_macro: 0.9453 - tempo_epoca_s: 8.8294 - ram_processo_mb: 2987.6016 - ram_pico_processo_mb: 2987.1328 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 318/500
+ — val_f1_macro=0.9479 (melhor 0.9498 na época 311)
+613/613 - 9s - 15ms/step - accuracy: 0.9437 - loss: 0.1676 - val_accuracy: 0.9485 - val_loss: 0.1609 - val_f1_macro: 0.9479 - tempo_epoca_s: 8.9100 - ram_processo_mb: 2988.5078 - ram_pico_processo_mb: 2987.8672 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 319/500
+ — val_f1_macro=0.9457 (melhor 0.9498 na época 311)
+613/613 - 9s - 15ms/step - accuracy: 0.9394 - loss: 0.1715 - val_accuracy: 0.9466 - val_loss: 0.1805 - val_f1_macro: 0.9457 - tempo_epoca_s: 9.0330 - ram_processo_mb: 2988.5078 - ram_pico_processo_mb: 2987.8672 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 320/500
+ — val_f1_macro=0.9377 (melhor 0.9498 na época 311)
+613/613 - 9s - 15ms/step - accuracy: 0.9443 - loss: 0.1631 - val_accuracy: 0.9390 - val_loss: 0.1817 - val_f1_macro: 0.9377 - tempo_epoca_s: 8.9952 - ram_processo_mb: 2988.5078 - ram_pico_processo_mb: 2987.9531 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 321/500
+ — val_f1_macro=0.9428 (melhor 0.9498 na época 311)
+613/613 - 9s - 15ms/step - accuracy: 0.9392 - loss: 0.1681 - val_accuracy: 0.9428 - val_loss: 0.1697 - val_f1_macro: 0.9428 - tempo_epoca_s: 9.0921 - ram_processo_mb: 2988.5078 - ram_pico_processo_mb: 2987.9531 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 322/500
+ — val_f1_macro=0.9416 (melhor 0.9498 na época 311)
+613/613 - 9s - 15ms/step - accuracy: 0.9402 - loss: 0.1728 - val_accuracy: 0.9418 - val_loss: 0.1836 - val_f1_macro: 0.9416 - tempo_epoca_s: 9.0388 - ram_processo_mb: 2988.5078 - ram_pico_processo_mb: 2988.0312 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 323/500
+ — val_f1_macro=0.9347 (melhor 0.9498 na época 311)
+613/613 - 9s - 15ms/step - accuracy: 0.9429 - loss: 0.1656 - val_accuracy: 0.9352 - val_loss: 0.2073 - val_f1_macro: 0.9347 - tempo_epoca_s: 8.9902 - ram_processo_mb: 2988.5078 - ram_pico_processo_mb: 2988.0312 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 324/500
+ — val_f1_macro=0.9439 (melhor 0.9498 na época 311)
+613/613 - 9s - 15ms/step - accuracy: 0.9418 - loss: 0.1775 - val_accuracy: 0.9447 - val_loss: 0.1924 - val_f1_macro: 0.9439 - tempo_epoca_s: 8.9072 - ram_processo_mb: 2988.5078 - ram_pico_processo_mb: 2988.0312 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 325/500
+ — val_f1_macro=0.9437 (melhor 0.9498 na época 311)
+613/613 - 9s - 15ms/step - accuracy: 0.9449 - loss: 0.1600 - val_accuracy: 0.9447 - val_loss: 0.1894 - val_f1_macro: 0.9437 - tempo_epoca_s: 9.0256 - ram_processo_mb: 2988.5078 - ram_pico_processo_mb: 2988.0312 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 326/500
+ — val_f1_macro=0.9431 (melhor 0.9498 na época 311)
+613/613 - 9s - 15ms/step - accuracy: 0.9425 - loss: 0.1734 - val_accuracy: 0.9438 - val_loss: 0.1784 - val_f1_macro: 0.9431 - tempo_epoca_s: 9.0315 - ram_processo_mb: 2988.5117 - ram_pico_processo_mb: 2988.0312 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 327/500
+ — val_f1_macro=0.9325 (melhor 0.9498 na época 311)
+613/613 - 9s - 15ms/step - accuracy: 0.9478 - loss: 0.1568 - val_accuracy: 0.9333 - val_loss: 0.2218 - val_f1_macro: 0.9325 - tempo_epoca_s: 9.0451 - ram_processo_mb: 2988.5117 - ram_pico_processo_mb: 2988.0312 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 328/500
+ — val_f1_macro=0.9461 (melhor 0.9498 na época 311)
+613/613 - 9s - 15ms/step - accuracy: 0.9357 - loss: 0.1836 - val_accuracy: 0.9466 - val_loss: 0.1923 - val_f1_macro: 0.9461 - tempo_epoca_s: 9.0749 - ram_processo_mb: 2988.5117 - ram_pico_processo_mb: 2988.0312 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 329/500
+ — val_f1_macro=0.9477 (melhor 0.9498 na época 311)
+613/613 - 9s - 15ms/step - accuracy: 0.9453 - loss: 0.1682 - val_accuracy: 0.9485 - val_loss: 0.1868 - val_f1_macro: 0.9477 - tempo_epoca_s: 8.9664 - ram_processo_mb: 2988.5117 - ram_pico_processo_mb: 2988.0312 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 330/500
+ — val_f1_macro=0.9374 (melhor 0.9498 na época 311)
+613/613 - 9s - 15ms/step - accuracy: 0.9421 - loss: 0.1703 - val_accuracy: 0.9380 - val_loss: 0.1799 - val_f1_macro: 0.9374 - tempo_epoca_s: 9.0723 - ram_processo_mb: 2988.5117 - ram_pico_processo_mb: 2988.0312 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 331/500
+ — val_f1_macro=0.9491 (melhor 0.9498 na época 311)
+613/613 - 9s - 15ms/step - accuracy: 0.9447 - loss: 0.1523 - val_accuracy: 0.9495 - val_loss: 0.1826 - val_f1_macro: 0.9491 - tempo_epoca_s: 8.9316 - ram_processo_mb: 2988.5156 - ram_pico_processo_mb: 2988.0312 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 332/500
+ — val_f1_macro=0.9296 (melhor 0.9498 na época 311)
+613/613 - 9s - 15ms/step - accuracy: 0.9425 - loss: 0.1676 - val_accuracy: 0.9304 - val_loss: 0.1994 - val_f1_macro: 0.9296 - tempo_epoca_s: 9.0041 - ram_processo_mb: 2988.5195 - ram_pico_processo_mb: 2988.1523 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 333/500
+ — val_f1_macro=0.9345 (melhor 0.9498 na época 311)
+613/613 - 9s - 15ms/step - accuracy: 0.9482 - loss: 0.1606 - val_accuracy: 0.9352 - val_loss: 0.1952 - val_f1_macro: 0.9345 - tempo_epoca_s: 9.0765 - ram_processo_mb: 2988.5391 - ram_pico_processo_mb: 2988.1523 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5967
+Epoch 334/500
+ — val_f1_macro=0.9499 (melhor 0.9499 na época 334)
+613/613 - 9s - 15ms/step - accuracy: 0.9461 - loss: 0.1615 - val_accuracy: 0.9504 - val_loss: 0.1761 - val_f1_macro: 0.9499 - tempo_epoca_s: 9.0085 - ram_processo_mb: 2988.5938 - ram_pico_processo_mb: 2988.1523 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 335/500
+ — val_f1_macro=0.9416 (melhor 0.9499 na época 334)
+613/613 - 9s - 15ms/step - accuracy: 0.9474 - loss: 0.1592 - val_accuracy: 0.9418 - val_loss: 0.1962 - val_f1_macro: 0.9416 - tempo_epoca_s: 9.0566 - ram_processo_mb: 2988.6445 - ram_pico_processo_mb: 2988.1523 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 336/500
+ — val_f1_macro=0.9425 (melhor 0.9499 na época 334)
+613/613 - 9s - 15ms/step - accuracy: 0.9465 - loss: 0.1667 - val_accuracy: 0.9428 - val_loss: 0.1912 - val_f1_macro: 0.9425 - tempo_epoca_s: 8.9919 - ram_processo_mb: 2989.7930 - ram_pico_processo_mb: 2989.2227 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 337/500
+ — val_f1_macro=0.9382 (melhor 0.9499 na época 334)
+613/613 - 9s - 15ms/step - accuracy: 0.9463 - loss: 0.1544 - val_accuracy: 0.9390 - val_loss: 0.2015 - val_f1_macro: 0.9382 - tempo_epoca_s: 9.1101 - ram_processo_mb: 2989.7930 - ram_pico_processo_mb: 2989.2227 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 338/500
+ — val_f1_macro=0.9497 (melhor 0.9499 na época 334)
+613/613 - 9s - 15ms/step - accuracy: 0.9427 - loss: 0.1649 - val_accuracy: 0.9504 - val_loss: 0.1615 - val_f1_macro: 0.9497 - tempo_epoca_s: 9.0708 - ram_processo_mb: 2989.7969 - ram_pico_processo_mb: 2989.2227 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 339/500
+ — val_f1_macro=0.9393 (melhor 0.9499 na época 334)
+613/613 - 9s - 15ms/step - accuracy: 0.9478 - loss: 0.1621 - val_accuracy: 0.9399 - val_loss: 0.2056 - val_f1_macro: 0.9393 - tempo_epoca_s: 9.0083 - ram_processo_mb: 2989.7969 - ram_pico_processo_mb: 2989.2227 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 340/500
+ — val_f1_macro=0.9451 (melhor 0.9499 na época 334)
+613/613 - 9s - 15ms/step - accuracy: 0.9453 - loss: 0.1621 - val_accuracy: 0.9457 - val_loss: 0.1978 - val_f1_macro: 0.9451 - tempo_epoca_s: 9.0673 - ram_processo_mb: 2989.7969 - ram_pico_processo_mb: 2989.2227 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 341/500
+ — val_f1_macro=0.9526 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9463 - loss: 0.1621 - val_accuracy: 0.9533 - val_loss: 0.1743 - val_f1_macro: 0.9526 - tempo_epoca_s: 9.0443 - ram_processo_mb: 2989.8125 - ram_pico_processo_mb: 2989.2227 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6516
+Epoch 342/500
+ — val_f1_macro=0.9389 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9453 - loss: 0.1606 - val_accuracy: 0.9399 - val_loss: 0.2061 - val_f1_macro: 0.9389 - tempo_epoca_s: 9.0217 - ram_processo_mb: 2989.8125 - ram_pico_processo_mb: 2989.2227 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 343/500
+ — val_f1_macro=0.9506 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9425 - loss: 0.1723 - val_accuracy: 0.9514 - val_loss: 0.1867 - val_f1_macro: 0.9506 - tempo_epoca_s: 9.0739 - ram_processo_mb: 2989.8125 - ram_pico_processo_mb: 2989.2227 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 344/500
+ — val_f1_macro=0.9399 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9512 - loss: 0.1473 - val_accuracy: 0.9399 - val_loss: 0.1951 - val_f1_macro: 0.9399 - tempo_epoca_s: 8.8828 - ram_processo_mb: 2989.8125 - ram_pico_processo_mb: 2989.2422 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 345/500
+ — val_f1_macro=0.9449 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9455 - loss: 0.1667 - val_accuracy: 0.9457 - val_loss: 0.1676 - val_f1_macro: 0.9449 - tempo_epoca_s: 9.0646 - ram_processo_mb: 2990.0000 - ram_pico_processo_mb: 2989.2422 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 346/500
+ — val_f1_macro=0.9440 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9480 - loss: 0.1562 - val_accuracy: 0.9447 - val_loss: 0.1904 - val_f1_macro: 0.9440 - tempo_epoca_s: 8.9937 - ram_processo_mb: 2990.0000 - ram_pico_processo_mb: 2989.4766 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 347/500
+ — val_f1_macro=0.9363 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9453 - loss: 0.1654 - val_accuracy: 0.9371 - val_loss: 0.1889 - val_f1_macro: 0.9363 - tempo_epoca_s: 9.1151 - ram_processo_mb: 2990.0000 - ram_pico_processo_mb: 2989.4766 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 348/500
+ — val_f1_macro=0.9439 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9433 - loss: 0.1591 - val_accuracy: 0.9447 - val_loss: 0.1860 - val_f1_macro: 0.9439 - tempo_epoca_s: 9.0257 - ram_processo_mb: 2990.0156 - ram_pico_processo_mb: 2989.4766 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 349/500
+ — val_f1_macro=0.9378 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9455 - loss: 0.1617 - val_accuracy: 0.9371 - val_loss: 0.1925 - val_f1_macro: 0.9378 - tempo_epoca_s: 9.0516 - ram_processo_mb: 2990.7656 - ram_pico_processo_mb: 2989.9414 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 350/500
+ — val_f1_macro=0.9433 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9431 - loss: 0.1656 - val_accuracy: 0.9438 - val_loss: 0.1961 - val_f1_macro: 0.9433 - tempo_epoca_s: 8.9862 - ram_processo_mb: 2990.7656 - ram_pico_processo_mb: 2989.9414 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 351/500
+ — val_f1_macro=0.9402 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9449 - loss: 0.1625 - val_accuracy: 0.9409 - val_loss: 0.2082 - val_f1_macro: 0.9402 - tempo_epoca_s: 8.9155 - ram_processo_mb: 2990.7656 - ram_pico_processo_mb: 2990.1641 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 352/500
+ — val_f1_macro=0.9442 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9484 - loss: 0.1568 - val_accuracy: 0.9447 - val_loss: 0.1918 - val_f1_macro: 0.9442 - tempo_epoca_s: 8.9815 - ram_processo_mb: 2990.7656 - ram_pico_processo_mb: 2990.1641 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 353/500
+ — val_f1_macro=0.9438 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9406 - loss: 0.1663 - val_accuracy: 0.9438 - val_loss: 0.1644 - val_f1_macro: 0.9438 - tempo_epoca_s: 8.9922 - ram_processo_mb: 2990.7656 - ram_pico_processo_mb: 2990.1641 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 354/500
+ — val_f1_macro=0.9433 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9474 - loss: 0.1532 - val_accuracy: 0.9438 - val_loss: 0.1693 - val_f1_macro: 0.9433 - tempo_epoca_s: 8.9911 - ram_processo_mb: 2990.7656 - ram_pico_processo_mb: 2990.1641 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 355/500
+ — val_f1_macro=0.9418 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9482 - loss: 0.1479 - val_accuracy: 0.9418 - val_loss: 0.1748 - val_f1_macro: 0.9418 - tempo_epoca_s: 9.0027 - ram_processo_mb: 2990.7656 - ram_pico_processo_mb: 2990.1641 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 356/500
+ — val_f1_macro=0.9410 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9443 - loss: 0.1734 - val_accuracy: 0.9428 - val_loss: 0.2041 - val_f1_macro: 0.9410 - tempo_epoca_s: 9.0620 - ram_processo_mb: 2990.7656 - ram_pico_processo_mb: 2990.1641 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 357/500
+ — val_f1_macro=0.9445 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9478 - loss: 0.1504 - val_accuracy: 0.9447 - val_loss: 0.1692 - val_f1_macro: 0.9445 - tempo_epoca_s: 9.0016 - ram_processo_mb: 2990.7656 - ram_pico_processo_mb: 2990.1992 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 358/500
+ — val_f1_macro=0.9470 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9512 - loss: 0.1489 - val_accuracy: 0.9476 - val_loss: 0.1665 - val_f1_macro: 0.9470 - tempo_epoca_s: 8.9348 - ram_processo_mb: 2990.7656 - ram_pico_processo_mb: 2990.3242 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 359/500
+ — val_f1_macro=0.9397 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9486 - loss: 0.1598 - val_accuracy: 0.9399 - val_loss: 0.1856 - val_f1_macro: 0.9397 - tempo_epoca_s: 8.9845 - ram_processo_mb: 2990.7656 - ram_pico_processo_mb: 2990.3242 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 360/500
+ — val_f1_macro=0.9418 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9451 - loss: 0.1591 - val_accuracy: 0.9428 - val_loss: 0.1946 - val_f1_macro: 0.9418 - tempo_epoca_s: 8.9758 - ram_processo_mb: 2990.7773 - ram_pico_processo_mb: 2990.5664 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 361/500
+ — val_f1_macro=0.9498 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9433 - loss: 0.1564 - val_accuracy: 0.9504 - val_loss: 0.1644 - val_f1_macro: 0.9498 - tempo_epoca_s: 9.1046 - ram_processo_mb: 2990.7812 - ram_pico_processo_mb: 2990.5664 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 362/500
+ — val_f1_macro=0.9427 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9484 - loss: 0.1595 - val_accuracy: 0.9438 - val_loss: 0.1956 - val_f1_macro: 0.9427 - tempo_epoca_s: 8.9794 - ram_processo_mb: 2990.7852 - ram_pico_processo_mb: 2990.5664 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 363/500
+ — val_f1_macro=0.9373 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9469 - loss: 0.1613 - val_accuracy: 0.9380 - val_loss: 0.1672 - val_f1_macro: 0.9373 - tempo_epoca_s: 9.0775 - ram_processo_mb: 2991.1562 - ram_pico_processo_mb: 2990.5664 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 364/500
+ — val_f1_macro=0.9382 (melhor 0.9526 na época 341)
+613/613 - 9s - 14ms/step - accuracy: 0.9484 - loss: 0.1496 - val_accuracy: 0.9390 - val_loss: 0.2088 - val_f1_macro: 0.9382 - tempo_epoca_s: 8.8062 - ram_processo_mb: 2991.1562 - ram_pico_processo_mb: 2990.5664 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 365/500
+ — val_f1_macro=0.9468 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9459 - loss: 0.1559 - val_accuracy: 0.9476 - val_loss: 0.1820 - val_f1_macro: 0.9468 - tempo_epoca_s: 9.0783 - ram_processo_mb: 2991.1602 - ram_pico_processo_mb: 2990.6133 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 366/500
+ — val_f1_macro=0.9473 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9412 - loss: 0.1586 - val_accuracy: 0.9476 - val_loss: 0.1698 - val_f1_macro: 0.9473 - tempo_epoca_s: 9.0235 - ram_processo_mb: 2991.1602 - ram_pico_processo_mb: 2990.6133 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 367/500
+ — val_f1_macro=0.9518 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9459 - loss: 0.1626 - val_accuracy: 0.9523 - val_loss: 0.1793 - val_f1_macro: 0.9518 - tempo_epoca_s: 9.0809 - ram_processo_mb: 2991.1641 - ram_pico_processo_mb: 2990.6133 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 368/500
+ — val_f1_macro=0.9424 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9541 - loss: 0.1400 - val_accuracy: 0.9428 - val_loss: 0.1987 - val_f1_macro: 0.9424 - tempo_epoca_s: 9.0776 - ram_processo_mb: 2991.1797 - ram_pico_processo_mb: 2990.6133 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 369/500
+ — val_f1_macro=0.9463 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9514 - loss: 0.1453 - val_accuracy: 0.9466 - val_loss: 0.1927 - val_f1_macro: 0.9463 - tempo_epoca_s: 8.9897 - ram_processo_mb: 2991.2617 - ram_pico_processo_mb: 2990.6133 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 370/500
+ — val_f1_macro=0.9466 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9529 - loss: 0.1506 - val_accuracy: 0.9466 - val_loss: 0.2101 - val_f1_macro: 0.9466 - tempo_epoca_s: 9.0448 - ram_processo_mb: 2991.3125 - ram_pico_processo_mb: 2990.6133 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 371/500
+ — val_f1_macro=0.9434 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9478 - loss: 0.1592 - val_accuracy: 0.9438 - val_loss: 0.1682 - val_f1_macro: 0.9434 - tempo_epoca_s: 8.8746 - ram_processo_mb: 2991.4141 - ram_pico_processo_mb: 2990.6562 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 372/500
+ — val_f1_macro=0.9505 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9531 - loss: 0.1439 - val_accuracy: 0.9514 - val_loss: 0.1766 - val_f1_macro: 0.9505 - tempo_epoca_s: 9.0194 - ram_processo_mb: 2991.4531 - ram_pico_processo_mb: 2990.9062 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 373/500
+ — val_f1_macro=0.9496 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9504 - loss: 0.1493 - val_accuracy: 0.9504 - val_loss: 0.1626 - val_f1_macro: 0.9496 - tempo_epoca_s: 9.0212 - ram_processo_mb: 2991.5273 - ram_pico_processo_mb: 2991.0234 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 374/500
+ — val_f1_macro=0.9410 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9494 - loss: 0.1531 - val_accuracy: 0.9418 - val_loss: 0.1700 - val_f1_macro: 0.9410 - tempo_epoca_s: 9.0863 - ram_processo_mb: 2991.5977 - ram_pico_processo_mb: 2991.0234 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 375/500
+ — val_f1_macro=0.9498 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9502 - loss: 0.1494 - val_accuracy: 0.9504 - val_loss: 0.1576 - val_f1_macro: 0.9498 - tempo_epoca_s: 9.0819 - ram_processo_mb: 2991.7148 - ram_pico_processo_mb: 2991.0234 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 376/500
+ — val_f1_macro=0.9450 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9459 - loss: 0.1589 - val_accuracy: 0.9457 - val_loss: 0.1855 - val_f1_macro: 0.9450 - tempo_epoca_s: 8.9986 - ram_processo_mb: 2991.7500 - ram_pico_processo_mb: 2991.0234 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 377/500
+ — val_f1_macro=0.9437 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9525 - loss: 0.1449 - val_accuracy: 0.9447 - val_loss: 0.1863 - val_f1_macro: 0.9437 - tempo_epoca_s: 9.0528 - ram_processo_mb: 2991.8125 - ram_pico_processo_mb: 2991.2227 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 378/500
+ — val_f1_macro=0.9488 (melhor 0.9526 na época 341)
+613/613 - 9s - 14ms/step - accuracy: 0.9486 - loss: 0.1454 - val_accuracy: 0.9495 - val_loss: 0.1784 - val_f1_macro: 0.9488 - tempo_epoca_s: 8.8240 - ram_processo_mb: 2991.8711 - ram_pico_processo_mb: 2991.3320 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 379/500
+ — val_f1_macro=0.9407 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9474 - loss: 0.1499 - val_accuracy: 0.9409 - val_loss: 0.1653 - val_f1_macro: 0.9407 - tempo_epoca_s: 9.0334 - ram_processo_mb: 2991.9961 - ram_pico_processo_mb: 2991.3320 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5967
+Epoch 380/500
+ — val_f1_macro=0.9449 (melhor 0.9526 na época 341)
+613/613 - 9s - 15ms/step - accuracy: 0.9516 - loss: 0.1454 - val_accuracy: 0.9457 - val_loss: 0.1775 - val_f1_macro: 0.9449 - tempo_epoca_s: 9.0263 - ram_processo_mb: 2992.0117 - ram_pico_processo_mb: 2991.3320 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 381/500
+ — val_f1_macro=0.9559 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9472 - loss: 0.1454 - val_accuracy: 0.9561 - val_loss: 0.1514 - val_f1_macro: 0.9559 - tempo_epoca_s: 9.0580 - ram_processo_mb: 2992.0859 - ram_pico_processo_mb: 2991.3320 - gpu_memoria_mb: 1.6038 - gpu_memoria_pico_mb: 93.5964
+Epoch 382/500
+ — val_f1_macro=0.9536 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9482 - loss: 0.1507 - val_accuracy: 0.9542 - val_loss: 0.1623 - val_f1_macro: 0.9536 - tempo_epoca_s: 9.0171 - ram_processo_mb: 2992.1094 - ram_pico_processo_mb: 2991.4141 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 383/500
+ — val_f1_macro=0.9497 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9504 - loss: 0.1437 - val_accuracy: 0.9504 - val_loss: 0.1846 - val_f1_macro: 0.9497 - tempo_epoca_s: 9.0379 - ram_processo_mb: 2993.2539 - ram_pico_processo_mb: 2992.9141 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 384/500
+ — val_f1_macro=0.9528 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9496 - loss: 0.1490 - val_accuracy: 0.9533 - val_loss: 0.1610 - val_f1_macro: 0.9528 - tempo_epoca_s: 8.9695 - ram_processo_mb: 2993.2539 - ram_pico_processo_mb: 2992.9141 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 385/500
+ — val_f1_macro=0.9359 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9484 - loss: 0.1512 - val_accuracy: 0.9361 - val_loss: 0.1992 - val_f1_macro: 0.9359 - tempo_epoca_s: 8.9631 - ram_processo_mb: 2993.2539 - ram_pico_processo_mb: 2992.9141 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 386/500
+ — val_f1_macro=0.9379 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9545 - loss: 0.1433 - val_accuracy: 0.9380 - val_loss: 0.2055 - val_f1_macro: 0.9379 - tempo_epoca_s: 9.0620 - ram_processo_mb: 2993.2539 - ram_pico_processo_mb: 2992.9141 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 387/500
+ — val_f1_macro=0.9462 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9510 - loss: 0.1478 - val_accuracy: 0.9466 - val_loss: 0.2123 - val_f1_macro: 0.9462 - tempo_epoca_s: 8.9910 - ram_processo_mb: 2993.2578 - ram_pico_processo_mb: 2992.9141 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 388/500
+ — val_f1_macro=0.9466 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9506 - loss: 0.1516 - val_accuracy: 0.9476 - val_loss: 0.1876 - val_f1_macro: 0.9466 - tempo_epoca_s: 9.0352 - ram_processo_mb: 2993.2578 - ram_pico_processo_mb: 2992.9141 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 389/500
+ — val_f1_macro=0.9425 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9484 - loss: 0.1519 - val_accuracy: 0.9438 - val_loss: 0.2094 - val_f1_macro: 0.9425 - tempo_epoca_s: 8.9981 - ram_processo_mb: 2993.2656 - ram_pico_processo_mb: 2992.9141 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 390/500
+ — val_f1_macro=0.9489 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9455 - loss: 0.1505 - val_accuracy: 0.9495 - val_loss: 0.1732 - val_f1_macro: 0.9489 - tempo_epoca_s: 9.0234 - ram_processo_mb: 2993.2812 - ram_pico_processo_mb: 2992.9141 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 391/500
+ — val_f1_macro=0.9519 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9543 - loss: 0.1399 - val_accuracy: 0.9523 - val_loss: 0.1621 - val_f1_macro: 0.9519 - tempo_epoca_s: 8.9164 - ram_processo_mb: 2993.2812 - ram_pico_processo_mb: 2992.9141 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 392/500
+ — val_f1_macro=0.9422 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9457 - loss: 0.1503 - val_accuracy: 0.9428 - val_loss: 0.1896 - val_f1_macro: 0.9422 - tempo_epoca_s: 8.9579 - ram_processo_mb: 2993.2852 - ram_pico_processo_mb: 2992.9141 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 393/500
+ — val_f1_macro=0.9431 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9465 - loss: 0.1497 - val_accuracy: 0.9438 - val_loss: 0.1840 - val_f1_macro: 0.9431 - tempo_epoca_s: 9.0534 - ram_processo_mb: 2993.2852 - ram_pico_processo_mb: 2992.9141 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 394/500
+ — val_f1_macro=0.9332 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9482 - loss: 0.1463 - val_accuracy: 0.9342 - val_loss: 0.2201 - val_f1_macro: 0.9332 - tempo_epoca_s: 8.9922 - ram_processo_mb: 2993.2852 - ram_pico_processo_mb: 2992.9141 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 395/500
+ — val_f1_macro=0.9499 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9525 - loss: 0.1429 - val_accuracy: 0.9504 - val_loss: 0.1738 - val_f1_macro: 0.9499 - tempo_epoca_s: 9.0758 - ram_processo_mb: 2993.2852 - ram_pico_processo_mb: 2992.9141 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 396/500
+ — val_f1_macro=0.9488 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9441 - loss: 0.1603 - val_accuracy: 0.9495 - val_loss: 0.1773 - val_f1_macro: 0.9488 - tempo_epoca_s: 9.0188 - ram_processo_mb: 2993.2891 - ram_pico_processo_mb: 2992.9141 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 397/500
+ — val_f1_macro=0.9491 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9508 - loss: 0.1388 - val_accuracy: 0.9495 - val_loss: 0.1669 - val_f1_macro: 0.9491 - tempo_epoca_s: 9.0509 - ram_processo_mb: 2993.2930 - ram_pico_processo_mb: 2992.9141 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 398/500
+ — val_f1_macro=0.9481 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9441 - loss: 0.1535 - val_accuracy: 0.9485 - val_loss: 0.1708 - val_f1_macro: 0.9481 - tempo_epoca_s: 8.9003 - ram_processo_mb: 2993.3164 - ram_pico_processo_mb: 2992.9141 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 399/500
+ — val_f1_macro=0.9498 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9502 - loss: 0.1466 - val_accuracy: 0.9504 - val_loss: 0.1580 - val_f1_macro: 0.9498 - tempo_epoca_s: 9.0083 - ram_processo_mb: 2993.3828 - ram_pico_processo_mb: 2992.9141 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 400/500
+ — val_f1_macro=0.9413 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9508 - loss: 0.1461 - val_accuracy: 0.9418 - val_loss: 0.1853 - val_f1_macro: 0.9413 - tempo_epoca_s: 9.0704 - ram_processo_mb: 2993.4531 - ram_pico_processo_mb: 2992.9141 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 401/500
+ — val_f1_macro=0.9483 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9418 - loss: 0.1642 - val_accuracy: 0.9485 - val_loss: 0.1632 - val_f1_macro: 0.9483 - tempo_epoca_s: 9.0121 - ram_processo_mb: 2993.5352 - ram_pico_processo_mb: 2992.9727 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 402/500
+ — val_f1_macro=0.9486 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9496 - loss: 0.1471 - val_accuracy: 0.9495 - val_loss: 0.1808 - val_f1_macro: 0.9486 - tempo_epoca_s: 9.0757 - ram_processo_mb: 2993.5898 - ram_pico_processo_mb: 2992.9727 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 403/500
+ — val_f1_macro=0.9430 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9514 - loss: 0.1388 - val_accuracy: 0.9438 - val_loss: 0.1741 - val_f1_macro: 0.9430 - tempo_epoca_s: 9.0010 - ram_processo_mb: 2993.6719 - ram_pico_processo_mb: 2993.0664 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 404/500
+ — val_f1_macro=0.9452 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9567 - loss: 0.1317 - val_accuracy: 0.9457 - val_loss: 0.2017 - val_f1_macro: 0.9452 - tempo_epoca_s: 9.0127 - ram_processo_mb: 2993.6719 - ram_pico_processo_mb: 2993.0664 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 405/500
+ — val_f1_macro=0.9482 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9506 - loss: 0.1407 - val_accuracy: 0.9485 - val_loss: 0.1619 - val_f1_macro: 0.9482 - tempo_epoca_s: 8.9713 - ram_processo_mb: 2993.8477 - ram_pico_processo_mb: 2993.2891 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 406/500
+ — val_f1_macro=0.9470 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9502 - loss: 0.1477 - val_accuracy: 0.9476 - val_loss: 0.1819 - val_f1_macro: 0.9470 - tempo_epoca_s: 9.0423 - ram_processo_mb: 2994.2031 - ram_pico_processo_mb: 2993.6523 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 407/500
+ — val_f1_macro=0.9487 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9523 - loss: 0.1492 - val_accuracy: 0.9495 - val_loss: 0.1736 - val_f1_macro: 0.9487 - tempo_epoca_s: 9.1057 - ram_processo_mb: 2994.2031 - ram_pico_processo_mb: 2993.7773 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 408/500
+ — val_f1_macro=0.9414 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9496 - loss: 0.1459 - val_accuracy: 0.9418 - val_loss: 0.1840 - val_f1_macro: 0.9414 - tempo_epoca_s: 8.9731 - ram_processo_mb: 2994.2031 - ram_pico_processo_mb: 2993.7773 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 409/500
+ — val_f1_macro=0.9429 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9529 - loss: 0.1406 - val_accuracy: 0.9438 - val_loss: 0.1796 - val_f1_macro: 0.9429 - tempo_epoca_s: 9.0133 - ram_processo_mb: 2994.2031 - ram_pico_processo_mb: 2993.7773 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 410/500
+ — val_f1_macro=0.9498 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9490 - loss: 0.1491 - val_accuracy: 0.9504 - val_loss: 0.1774 - val_f1_macro: 0.9498 - tempo_epoca_s: 9.0443 - ram_processo_mb: 2994.2031 - ram_pico_processo_mb: 2993.7773 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 411/500
+ — val_f1_macro=0.9438 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9547 - loss: 0.1379 - val_accuracy: 0.9447 - val_loss: 0.1920 - val_f1_macro: 0.9438 - tempo_epoca_s: 8.8738 - ram_processo_mb: 2994.2461 - ram_pico_processo_mb: 2993.7773 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 412/500
+ — val_f1_macro=0.9518 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9506 - loss: 0.1496 - val_accuracy: 0.9523 - val_loss: 0.1683 - val_f1_macro: 0.9518 - tempo_epoca_s: 8.9646 - ram_processo_mb: 2994.3203 - ram_pico_processo_mb: 2993.7773 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 413/500
+ — val_f1_macro=0.9491 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9494 - loss: 0.1443 - val_accuracy: 0.9495 - val_loss: 0.1556 - val_f1_macro: 0.9491 - tempo_epoca_s: 8.9998 - ram_processo_mb: 2994.3789 - ram_pico_processo_mb: 2993.8359 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 414/500
+ — val_f1_macro=0.9293 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9525 - loss: 0.1353 - val_accuracy: 0.9304 - val_loss: 0.1974 - val_f1_macro: 0.9293 - tempo_epoca_s: 9.0654 - ram_processo_mb: 2994.4648 - ram_pico_processo_mb: 2993.8359 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 415/500
+ — val_f1_macro=0.9558 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9504 - loss: 0.1475 - val_accuracy: 0.9561 - val_loss: 0.1674 - val_f1_macro: 0.9558 - tempo_epoca_s: 8.9411 - ram_processo_mb: 2994.5156 - ram_pico_processo_mb: 2994.0547 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 416/500
+ — val_f1_macro=0.9271 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9533 - loss: 0.1370 - val_accuracy: 0.9276 - val_loss: 0.2385 - val_f1_macro: 0.9271 - tempo_epoca_s: 9.0921 - ram_processo_mb: 2994.5938 - ram_pico_processo_mb: 2994.0547 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 417/500
+ — val_f1_macro=0.9419 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9543 - loss: 0.1312 - val_accuracy: 0.9428 - val_loss: 0.1850 - val_f1_macro: 0.9419 - tempo_epoca_s: 9.0113 - ram_processo_mb: 2994.6602 - ram_pico_processo_mb: 2994.0547 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 418/500
+ — val_f1_macro=0.9420 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9518 - loss: 0.1407 - val_accuracy: 0.9428 - val_loss: 0.1841 - val_f1_macro: 0.9420 - tempo_epoca_s: 8.9236 - ram_processo_mb: 2994.7852 - ram_pico_processo_mb: 2994.1328 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 419/500
+ — val_f1_macro=0.9537 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9514 - loss: 0.1395 - val_accuracy: 0.9542 - val_loss: 0.1595 - val_f1_macro: 0.9537 - tempo_epoca_s: 9.0184 - ram_processo_mb: 2994.8086 - ram_pico_processo_mb: 2994.1328 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 420/500
+ — val_f1_macro=0.9537 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9521 - loss: 0.1460 - val_accuracy: 0.9542 - val_loss: 0.1691 - val_f1_macro: 0.9537 - tempo_epoca_s: 9.0509 - ram_processo_mb: 2994.8828 - ram_pico_processo_mb: 2994.1328 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 421/500
+ — val_f1_macro=0.9529 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9549 - loss: 0.1354 - val_accuracy: 0.9533 - val_loss: 0.1534 - val_f1_macro: 0.9529 - tempo_epoca_s: 9.0929 - ram_processo_mb: 2994.9453 - ram_pico_processo_mb: 2994.3516 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 422/500
+ — val_f1_macro=0.9467 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9537 - loss: 0.1362 - val_accuracy: 0.9476 - val_loss: 0.1741 - val_f1_macro: 0.9467 - tempo_epoca_s: 8.9919 - ram_processo_mb: 2995.0078 - ram_pico_processo_mb: 2994.3516 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 423/500
+ — val_f1_macro=0.9520 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9508 - loss: 0.1481 - val_accuracy: 0.9523 - val_loss: 0.1715 - val_f1_macro: 0.9520 - tempo_epoca_s: 9.0606 - ram_processo_mb: 2995.4258 - ram_pico_processo_mb: 2994.7031 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 424/500
+ — val_f1_macro=0.9348 (melhor 0.9559 na época 381)
+613/613 - 9s - 15ms/step - accuracy: 0.9510 - loss: 0.1421 - val_accuracy: 0.9352 - val_loss: 0.1817 - val_f1_macro: 0.9348 - tempo_epoca_s: 8.9091 - ram_processo_mb: 2995.4258 - ram_pico_processo_mb: 2994.9453 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 425/500
+ — val_f1_macro=0.9577 (melhor 0.9577 na época 425)
+613/613 - 9s - 15ms/step - accuracy: 0.9486 - loss: 0.1516 - val_accuracy: 0.9581 - val_loss: 0.1671 - val_f1_macro: 0.9577 - tempo_epoca_s: 8.8683 - ram_processo_mb: 2995.4258 - ram_pico_processo_mb: 2994.9453 - gpu_memoria_mb: 1.6587 - gpu_memoria_pico_mb: 93.6514
+Epoch 426/500
+ — val_f1_macro=0.9538 (melhor 0.9577 na época 425)
+613/613 - 9s - 15ms/step - accuracy: 0.9531 - loss: 0.1411 - val_accuracy: 0.9542 - val_loss: 0.1509 - val_f1_macro: 0.9538 - tempo_epoca_s: 8.9813 - ram_processo_mb: 2995.4297 - ram_pico_processo_mb: 2994.9453 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 427/500
+ — val_f1_macro=0.9479 (melhor 0.9577 na época 425)
+613/613 - 9s - 15ms/step - accuracy: 0.9486 - loss: 0.1446 - val_accuracy: 0.9485 - val_loss: 0.1693 - val_f1_macro: 0.9479 - tempo_epoca_s: 9.0678 - ram_processo_mb: 2995.6133 - ram_pico_processo_mb: 2994.9453 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 428/500
+ — val_f1_macro=0.9510 (melhor 0.9577 na época 425)
+613/613 - 9s - 15ms/step - accuracy: 0.9527 - loss: 0.1332 - val_accuracy: 0.9514 - val_loss: 0.1585 - val_f1_macro: 0.9510 - tempo_epoca_s: 8.9972 - ram_processo_mb: 2995.6172 - ram_pico_processo_mb: 2994.9453 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 429/500
+ — val_f1_macro=0.9529 (melhor 0.9577 na época 425)
+613/613 - 9s - 15ms/step - accuracy: 0.9529 - loss: 0.1385 - val_accuracy: 0.9533 - val_loss: 0.1549 - val_f1_macro: 0.9529 - tempo_epoca_s: 8.9814 - ram_processo_mb: 2996.4609 - ram_pico_processo_mb: 2995.7383 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 430/500
+ — val_f1_macro=0.9462 (melhor 0.9577 na época 425)
+613/613 - 9s - 15ms/step - accuracy: 0.9549 - loss: 0.1309 - val_accuracy: 0.9466 - val_loss: 0.1877 - val_f1_macro: 0.9462 - tempo_epoca_s: 9.0759 - ram_processo_mb: 2996.4766 - ram_pico_processo_mb: 2995.8633 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 431/500
+ — val_f1_macro=0.9395 (melhor 0.9577 na época 425)
+613/613 - 9s - 14ms/step - accuracy: 0.9533 - loss: 0.1391 - val_accuracy: 0.9399 - val_loss: 0.1977 - val_f1_macro: 0.9395 - tempo_epoca_s: 8.8438 - ram_processo_mb: 2996.4766 - ram_pico_processo_mb: 2995.9453 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 432/500
+ — val_f1_macro=0.9544 (melhor 0.9577 na época 425)
+613/613 - 9s - 15ms/step - accuracy: 0.9472 - loss: 0.1556 - val_accuracy: 0.9552 - val_loss: 0.1842 - val_f1_macro: 0.9544 - tempo_epoca_s: 9.0245 - ram_processo_mb: 2996.4766 - ram_pico_processo_mb: 2995.9453 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 433/500
+ — val_f1_macro=0.9530 (melhor 0.9577 na época 425)
+613/613 - 9s - 15ms/step - accuracy: 0.9525 - loss: 0.1381 - val_accuracy: 0.9533 - val_loss: 0.1699 - val_f1_macro: 0.9530 - tempo_epoca_s: 9.0046 - ram_processo_mb: 2996.6641 - ram_pico_processo_mb: 2995.9453 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 434/500
+ — val_f1_macro=0.9535 (melhor 0.9577 na época 425)
+613/613 - 9s - 15ms/step - accuracy: 0.9572 - loss: 0.1276 - val_accuracy: 0.9542 - val_loss: 0.1652 - val_f1_macro: 0.9535 - tempo_epoca_s: 9.1065 - ram_processo_mb: 2996.6641 - ram_pico_processo_mb: 2995.9453 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 435/500
+ — val_f1_macro=0.9403 (melhor 0.9577 na época 425)
+613/613 - 9s - 15ms/step - accuracy: 0.9535 - loss: 0.1347 - val_accuracy: 0.9409 - val_loss: 0.1897 - val_f1_macro: 0.9403 - tempo_epoca_s: 9.0342 - ram_processo_mb: 2996.6641 - ram_pico_processo_mb: 2996.1133 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 436/500
+ — val_f1_macro=0.9426 (melhor 0.9577 na época 425)
+613/613 - 9s - 15ms/step - accuracy: 0.9525 - loss: 0.1343 - val_accuracy: 0.9428 - val_loss: 0.1734 - val_f1_macro: 0.9426 - tempo_epoca_s: 9.0747 - ram_processo_mb: 2996.6641 - ram_pico_processo_mb: 2996.2266 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 437/500
+ — val_f1_macro=0.9407 (melhor 0.9577 na época 425)
+613/613 - 9s - 15ms/step - accuracy: 0.9586 - loss: 0.1191 - val_accuracy: 0.9409 - val_loss: 0.1710 - val_f1_macro: 0.9407 - tempo_epoca_s: 9.0199 - ram_processo_mb: 2996.6641 - ram_pico_processo_mb: 2996.2266 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 438/500
+ — val_f1_macro=0.9548 (melhor 0.9577 na época 425)
+613/613 - 9s - 14ms/step - accuracy: 0.9565 - loss: 0.1322 - val_accuracy: 0.9552 - val_loss: 0.1814 - val_f1_macro: 0.9548 - tempo_epoca_s: 8.8475 - ram_processo_mb: 2996.6641 - ram_pico_processo_mb: 2996.2266 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 439/500
+ — val_f1_macro=0.9470 (melhor 0.9577 na época 425)
+613/613 - 9s - 15ms/step - accuracy: 0.9574 - loss: 0.1276 - val_accuracy: 0.9476 - val_loss: 0.1521 - val_f1_macro: 0.9470 - tempo_epoca_s: 9.0180 - ram_processo_mb: 2996.6641 - ram_pico_processo_mb: 2996.2266 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 440/500
+ — val_f1_macro=0.9469 (melhor 0.9577 na época 425)
+613/613 - 9s - 15ms/step - accuracy: 0.9500 - loss: 0.1441 - val_accuracy: 0.9476 - val_loss: 0.1767 - val_f1_macro: 0.9469 - tempo_epoca_s: 8.9246 - ram_processo_mb: 2996.7891 - ram_pico_processo_mb: 2996.2266 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 441/500
+ — val_f1_macro=0.9304 (melhor 0.9577 na época 425)
+613/613 - 9s - 15ms/step - accuracy: 0.9537 - loss: 0.1453 - val_accuracy: 0.9314 - val_loss: 0.2059 - val_f1_macro: 0.9304 - tempo_epoca_s: 9.0308 - ram_processo_mb: 2996.7930 - ram_pico_processo_mb: 2996.2266 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 442/500
+ — val_f1_macro=0.9577 (melhor 0.9577 na época 442)
+613/613 - 9s - 15ms/step - accuracy: 0.9523 - loss: 0.1449 - val_accuracy: 0.9581 - val_loss: 0.1741 - val_f1_macro: 0.9577 - tempo_epoca_s: 8.9943 - ram_processo_mb: 2996.7930 - ram_pico_processo_mb: 2996.2266 - gpu_memoria_mb: 1.6040 - gpu_memoria_pico_mb: 93.5969
+Epoch 443/500
+ — val_f1_macro=0.9527 (melhor 0.9577 na época 442)
+613/613 - 9s - 15ms/step - accuracy: 0.9551 - loss: 0.1303 - val_accuracy: 0.9533 - val_loss: 0.1784 - val_f1_macro: 0.9527 - tempo_epoca_s: 9.0279 - ram_processo_mb: 2996.8633 - ram_pico_processo_mb: 2996.2266 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6519
+Epoch 444/500
+ — val_f1_macro=0.9467 (melhor 0.9577 na época 442)
+613/613 - 9s - 15ms/step - accuracy: 0.9529 - loss: 0.1340 - val_accuracy: 0.9476 - val_loss: 0.1788 - val_f1_macro: 0.9467 - tempo_epoca_s: 8.9751 - ram_processo_mb: 2997.1367 - ram_pico_processo_mb: 2996.4922 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6519
+Epoch 445/500
+ — val_f1_macro=0.9478 (melhor 0.9577 na época 442)
+613/613 - 9s - 14ms/step - accuracy: 0.9480 - loss: 0.1395 - val_accuracy: 0.9485 - val_loss: 0.1656 - val_f1_macro: 0.9478 - tempo_epoca_s: 8.8318 - ram_processo_mb: 2997.1367 - ram_pico_processo_mb: 2996.4922 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6519
+Epoch 446/500
+ — val_f1_macro=0.9508 (melhor 0.9577 na época 442)
+613/613 - 9s - 15ms/step - accuracy: 0.9504 - loss: 0.1335 - val_accuracy: 0.9514 - val_loss: 0.1577 - val_f1_macro: 0.9508 - tempo_epoca_s: 9.1307 - ram_processo_mb: 2997.1367 - ram_pico_processo_mb: 2996.4922 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6519
+Epoch 447/500
+ — val_f1_macro=0.9459 (melhor 0.9577 na época 442)
+613/613 - 9s - 15ms/step - accuracy: 0.9565 - loss: 0.1288 - val_accuracy: 0.9466 - val_loss: 0.1934 - val_f1_macro: 0.9459 - tempo_epoca_s: 8.9140 - ram_processo_mb: 2997.1406 - ram_pico_processo_mb: 2996.4922 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6519
+Epoch 448/500
+ — val_f1_macro=0.9362 (melhor 0.9577 na época 442)
+613/613 - 9s - 15ms/step - accuracy: 0.9563 - loss: 0.1354 - val_accuracy: 0.9371 - val_loss: 0.1871 - val_f1_macro: 0.9362 - tempo_epoca_s: 9.0384 - ram_processo_mb: 2997.1445 - ram_pico_processo_mb: 2996.5781 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6519
+Epoch 449/500
+ — val_f1_macro=0.9536 (melhor 0.9577 na época 442)
+613/613 - 9s - 15ms/step - accuracy: 0.9533 - loss: 0.1302 - val_accuracy: 0.9542 - val_loss: 0.1706 - val_f1_macro: 0.9536 - tempo_epoca_s: 8.9672 - ram_processo_mb: 2997.1445 - ram_pico_processo_mb: 2996.6836 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6519
+Epoch 450/500
+ — val_f1_macro=0.9525 (melhor 0.9577 na época 442)
+613/613 - 9s - 15ms/step - accuracy: 0.9559 - loss: 0.1284 - val_accuracy: 0.9533 - val_loss: 0.1616 - val_f1_macro: 0.9525 - tempo_epoca_s: 9.0748 - ram_processo_mb: 2997.4062 - ram_pico_processo_mb: 2996.8008 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6519
+Epoch 451/500
+ — val_f1_macro=0.9478 (melhor 0.9577 na época 442)
+613/613 - 9s - 15ms/step - accuracy: 0.9543 - loss: 0.1334 - val_accuracy: 0.9485 - val_loss: 0.1605 - val_f1_macro: 0.9478 - tempo_epoca_s: 8.9662 - ram_processo_mb: 2997.4141 - ram_pico_processo_mb: 2996.8984 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6519
+Epoch 452/500
+ — val_f1_macro=0.9501 (melhor 0.9577 na época 442)
+613/613 - 9s - 15ms/step - accuracy: 0.9598 - loss: 0.1265 - val_accuracy: 0.9504 - val_loss: 0.1459 - val_f1_macro: 0.9501 - tempo_epoca_s: 8.8694 - ram_processo_mb: 2997.4219 - ram_pico_processo_mb: 2996.8984 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6519
+Epoch 453/500
+ — val_f1_macro=0.9414 (melhor 0.9577 na época 442)
+613/613 - 9s - 15ms/step - accuracy: 0.9551 - loss: 0.1222 - val_accuracy: 0.9418 - val_loss: 0.1759 - val_f1_macro: 0.9414 - tempo_epoca_s: 9.0803 - ram_processo_mb: 2997.4219 - ram_pico_processo_mb: 2996.8984 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6519
+Epoch 454/500
+ — val_f1_macro=0.9483 (melhor 0.9577 na época 442)
+613/613 - 9s - 15ms/step - accuracy: 0.9514 - loss: 0.1348 - val_accuracy: 0.9485 - val_loss: 0.1771 - val_f1_macro: 0.9483 - tempo_epoca_s: 8.9949 - ram_processo_mb: 2997.4492 - ram_pico_processo_mb: 2996.9766 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6519
+Epoch 455/500
+ — val_f1_macro=0.9460 (melhor 0.9577 na época 442)
+613/613 - 9s - 15ms/step - accuracy: 0.9557 - loss: 0.1346 - val_accuracy: 0.9466 - val_loss: 0.1730 - val_f1_macro: 0.9460 - tempo_epoca_s: 9.0742 - ram_processo_mb: 2997.5195 - ram_pico_processo_mb: 2996.9766 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6519
+Epoch 456/500
+ — val_f1_macro=0.9495 (melhor 0.9577 na época 442)
+613/613 - 9s - 15ms/step - accuracy: 0.9551 - loss: 0.1380 - val_accuracy: 0.9504 - val_loss: 0.1834 - val_f1_macro: 0.9495 - tempo_epoca_s: 8.9767 - ram_processo_mb: 2997.5898 - ram_pico_processo_mb: 2996.9766 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6519
+Epoch 457/500
+ — val_f1_macro=0.9487 (melhor 0.9577 na época 442)
+613/613 - 9s - 15ms/step - accuracy: 0.9480 - loss: 0.1411 - val_accuracy: 0.9495 - val_loss: 0.1667 - val_f1_macro: 0.9487 - tempo_epoca_s: 9.0363 - ram_processo_mb: 2997.6602 - ram_pico_processo_mb: 2996.9766 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6519
+Epoch 458/500
+ — val_f1_macro=0.9469 (melhor 0.9577 na época 442)
+613/613 - 9s - 14ms/step - accuracy: 0.9551 - loss: 0.1251 - val_accuracy: 0.9476 - val_loss: 0.1762 - val_f1_macro: 0.9469 - tempo_epoca_s: 8.8256 - ram_processo_mb: 2997.7266 - ram_pico_processo_mb: 2997.0508 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6519
+Epoch 459/500
+ — val_f1_macro=0.9500 (melhor 0.9577 na época 442)
+613/613 - 9s - 15ms/step - accuracy: 0.9561 - loss: 0.1286 - val_accuracy: 0.9504 - val_loss: 0.1681 - val_f1_macro: 0.9500 - tempo_epoca_s: 9.1042 - ram_processo_mb: 2997.8086 - ram_pico_processo_mb: 2997.2812 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6519
+Epoch 460/500
+ — val_f1_macro=0.9584 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9504 - loss: 0.1382 - val_accuracy: 0.9590 - val_loss: 0.1631 - val_f1_macro: 0.9584 - tempo_epoca_s: 9.0321 - ram_processo_mb: 2997.8867 - ram_pico_processo_mb: 2997.5156 - gpu_memoria_mb: 1.6589 - gpu_memoria_pico_mb: 93.6519
+Epoch 461/500
+ — val_f1_macro=0.9566 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9567 - loss: 0.1266 - val_accuracy: 0.9571 - val_loss: 0.1572 - val_f1_macro: 0.9566 - tempo_epoca_s: 8.9532 - ram_processo_mb: 2997.9062 - ram_pico_processo_mb: 2997.5156 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 462/500
+ — val_f1_macro=0.9577 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9502 - loss: 0.1407 - val_accuracy: 0.9581 - val_loss: 0.1496 - val_f1_macro: 0.9577 - tempo_epoca_s: 9.0652 - ram_processo_mb: 2999.2461 - ram_pico_processo_mb: 2998.4844 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 463/500
+ — val_f1_macro=0.9549 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9533 - loss: 0.1384 - val_accuracy: 0.9552 - val_loss: 0.1589 - val_f1_macro: 0.9549 - tempo_epoca_s: 8.9987 - ram_processo_mb: 2999.2500 - ram_pico_processo_mb: 2998.4844 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 464/500
+ — val_f1_macro=0.9529 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9535 - loss: 0.1292 - val_accuracy: 0.9533 - val_loss: 0.1651 - val_f1_macro: 0.9529 - tempo_epoca_s: 9.0149 - ram_processo_mb: 2999.2539 - ram_pico_processo_mb: 2998.6992 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 465/500
+ — val_f1_macro=0.9483 (melhor 0.9584 na época 460)
+613/613 - 9s - 14ms/step - accuracy: 0.9523 - loss: 0.1359 - val_accuracy: 0.9485 - val_loss: 0.1512 - val_f1_macro: 0.9483 - tempo_epoca_s: 8.8315 - ram_processo_mb: 2999.2539 - ram_pico_processo_mb: 2998.6992 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 466/500
+ — val_f1_macro=0.9498 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9574 - loss: 0.1256 - val_accuracy: 0.9504 - val_loss: 0.1765 - val_f1_macro: 0.9498 - tempo_epoca_s: 9.0723 - ram_processo_mb: 2999.2539 - ram_pico_processo_mb: 2998.6992 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 467/500
+ — val_f1_macro=0.9459 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9545 - loss: 0.1332 - val_accuracy: 0.9466 - val_loss: 0.1807 - val_f1_macro: 0.9459 - tempo_epoca_s: 8.9843 - ram_processo_mb: 2999.2539 - ram_pico_processo_mb: 2998.6992 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 468/500
+ — val_f1_macro=0.9439 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9580 - loss: 0.1260 - val_accuracy: 0.9447 - val_loss: 0.1714 - val_f1_macro: 0.9439 - tempo_epoca_s: 9.0429 - ram_processo_mb: 2999.2539 - ram_pico_processo_mb: 2998.7773 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 469/500
+ — val_f1_macro=0.9558 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9592 - loss: 0.1171 - val_accuracy: 0.9561 - val_loss: 0.1627 - val_f1_macro: 0.9558 - tempo_epoca_s: 8.9973 - ram_processo_mb: 2999.2539 - ram_pico_processo_mb: 2998.7773 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 470/500
+ — val_f1_macro=0.9458 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9547 - loss: 0.1316 - val_accuracy: 0.9466 - val_loss: 0.1827 - val_f1_macro: 0.9458 - tempo_epoca_s: 9.0081 - ram_processo_mb: 2999.2617 - ram_pico_processo_mb: 2998.7773 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 471/500
+ — val_f1_macro=0.9528 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9586 - loss: 0.1287 - val_accuracy: 0.9533 - val_loss: 0.1784 - val_f1_macro: 0.9528 - tempo_epoca_s: 9.0222 - ram_processo_mb: 2999.2617 - ram_pico_processo_mb: 2998.7773 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 472/500
+ — val_f1_macro=0.9461 (melhor 0.9584 na época 460)
+613/613 - 9s - 14ms/step - accuracy: 0.9639 - loss: 0.1154 - val_accuracy: 0.9466 - val_loss: 0.1718 - val_f1_macro: 0.9461 - tempo_epoca_s: 8.7801 - ram_processo_mb: 2999.2617 - ram_pico_processo_mb: 2998.7773 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 473/500
+ — val_f1_macro=0.9540 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9578 - loss: 0.1318 - val_accuracy: 0.9542 - val_loss: 0.1473 - val_f1_macro: 0.9540 - tempo_epoca_s: 9.0698 - ram_processo_mb: 2999.4492 - ram_pico_processo_mb: 2999.0508 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 474/500
+ — val_f1_macro=0.9511 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9537 - loss: 0.1337 - val_accuracy: 0.9514 - val_loss: 0.1600 - val_f1_macro: 0.9511 - tempo_epoca_s: 8.9637 - ram_processo_mb: 2999.4492 - ram_pico_processo_mb: 2999.0508 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 475/500
+ — val_f1_macro=0.9502 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9580 - loss: 0.1300 - val_accuracy: 0.9504 - val_loss: 0.1612 - val_f1_macro: 0.9502 - tempo_epoca_s: 9.0280 - ram_processo_mb: 2999.5781 - ram_pico_processo_mb: 2999.0508 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 476/500
+ — val_f1_macro=0.9518 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9516 - loss: 0.1346 - val_accuracy: 0.9523 - val_loss: 0.1702 - val_f1_macro: 0.9518 - tempo_epoca_s: 9.0426 - ram_processo_mb: 2999.5820 - ram_pico_processo_mb: 2999.0508 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 477/500
+ — val_f1_macro=0.9371 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9514 - loss: 0.1407 - val_accuracy: 0.9380 - val_loss: 0.1895 - val_f1_macro: 0.9371 - tempo_epoca_s: 8.9898 - ram_processo_mb: 2999.5820 - ram_pico_processo_mb: 2999.0508 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 478/500
+ — val_f1_macro=0.9525 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9567 - loss: 0.1217 - val_accuracy: 0.9533 - val_loss: 0.1628 - val_f1_macro: 0.9525 - tempo_epoca_s: 8.9335 - ram_processo_mb: 2999.5859 - ram_pico_processo_mb: 2999.0508 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 479/500
+ — val_f1_macro=0.9452 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9582 - loss: 0.1295 - val_accuracy: 0.9457 - val_loss: 0.1797 - val_f1_macro: 0.9452 - tempo_epoca_s: 8.9995 - ram_processo_mb: 2999.8984 - ram_pico_processo_mb: 2999.2266 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 480/500
+ — val_f1_macro=0.9522 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9516 - loss: 0.1398 - val_accuracy: 0.9533 - val_loss: 0.1696 - val_f1_macro: 0.9522 - tempo_epoca_s: 9.0628 - ram_processo_mb: 2999.8984 - ram_pico_processo_mb: 2999.3359 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 481/500
+ — val_f1_macro=0.9490 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9572 - loss: 0.1242 - val_accuracy: 0.9495 - val_loss: 0.1770 - val_f1_macro: 0.9490 - tempo_epoca_s: 9.0185 - ram_processo_mb: 2999.9023 - ram_pico_processo_mb: 2999.3359 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 482/500
+ — val_f1_macro=0.9556 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9586 - loss: 0.1291 - val_accuracy: 0.9561 - val_loss: 0.1541 - val_f1_macro: 0.9556 - tempo_epoca_s: 9.0497 - ram_processo_mb: 2999.9180 - ram_pico_processo_mb: 2999.3359 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 483/500
+ — val_f1_macro=0.9414 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9592 - loss: 0.1225 - val_accuracy: 0.9418 - val_loss: 0.1851 - val_f1_macro: 0.9414 - tempo_epoca_s: 9.0888 - ram_processo_mb: 2999.9219 - ram_pico_processo_mb: 2999.3359 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 484/500
+ — val_f1_macro=0.9279 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9527 - loss: 0.1323 - val_accuracy: 0.9285 - val_loss: 0.2100 - val_f1_macro: 0.9279 - tempo_epoca_s: 8.9679 - ram_processo_mb: 2999.9219 - ram_pico_processo_mb: 2999.3789 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 485/500
+ — val_f1_macro=0.9527 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9533 - loss: 0.1402 - val_accuracy: 0.9533 - val_loss: 0.1547 - val_f1_macro: 0.9527 - tempo_epoca_s: 8.9101 - ram_processo_mb: 3000.0078 - ram_pico_processo_mb: 2999.3789 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 486/500
+ — val_f1_macro=0.9527 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9598 - loss: 0.1152 - val_accuracy: 0.9533 - val_loss: 0.1697 - val_f1_macro: 0.9527 - tempo_epoca_s: 9.0383 - ram_processo_mb: 3000.0820 - ram_pico_processo_mb: 2999.5977 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 487/500
+ — val_f1_macro=0.9480 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9594 - loss: 0.1211 - val_accuracy: 0.9485 - val_loss: 0.1668 - val_f1_macro: 0.9480 - tempo_epoca_s: 9.0829 - ram_processo_mb: 3000.1562 - ram_pico_processo_mb: 2999.5977 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 488/500
+ — val_f1_macro=0.9509 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9602 - loss: 0.1152 - val_accuracy: 0.9514 - val_loss: 0.1592 - val_f1_macro: 0.9509 - tempo_epoca_s: 8.9892 - ram_processo_mb: 3000.2070 - ram_pico_processo_mb: 2999.5977 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 489/500
+ — val_f1_macro=0.9559 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9584 - loss: 0.1275 - val_accuracy: 0.9561 - val_loss: 0.1608 - val_f1_macro: 0.9559 - tempo_epoca_s: 9.1111 - ram_processo_mb: 3000.2266 - ram_pico_processo_mb: 2999.5977 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 490/500
+ — val_f1_macro=0.9509 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9553 - loss: 0.1300 - val_accuracy: 0.9514 - val_loss: 0.1508 - val_f1_macro: 0.9509 - tempo_epoca_s: 9.0020 - ram_processo_mb: 3000.3398 - ram_pico_processo_mb: 2999.5977 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 491/500
+ — val_f1_macro=0.9485 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9598 - loss: 0.1207 - val_accuracy: 0.9495 - val_loss: 0.1729 - val_f1_macro: 0.9485 - tempo_epoca_s: 8.9785 - ram_processo_mb: 3000.4805 - ram_pico_processo_mb: 2999.7930 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 492/500
+ — val_f1_macro=0.9538 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9563 - loss: 0.1272 - val_accuracy: 0.9542 - val_loss: 0.1635 - val_f1_macro: 0.9538 - tempo_epoca_s: 8.8953 - ram_processo_mb: 3000.5195 - ram_pico_processo_mb: 2999.7930 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 493/500
+ — val_f1_macro=0.9538 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9537 - loss: 0.1269 - val_accuracy: 0.9542 - val_loss: 0.1520 - val_f1_macro: 0.9538 - tempo_epoca_s: 9.0285 - ram_processo_mb: 3000.5938 - ram_pico_processo_mb: 2999.7930 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 494/500
+ — val_f1_macro=0.9417 (melhor 0.9584 na época 460)
+613/613 - 9s - 15ms/step - accuracy: 0.9572 - loss: 0.1271 - val_accuracy: 0.9418 - val_loss: 0.1838 - val_f1_macro: 0.9417 - tempo_epoca_s: 9.0734 - ram_processo_mb: 3000.6719 - ram_pico_processo_mb: 2999.7930 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 495/500
+ — val_f1_macro=0.9598 (melhor 0.9598 na época 495)
+613/613 - 9s - 15ms/step - accuracy: 0.9545 - loss: 0.1341 - val_accuracy: 0.9600 - val_loss: 0.1438 - val_f1_macro: 0.9598 - tempo_epoca_s: 8.9902 - ram_processo_mb: 3000.7852 - ram_pico_processo_mb: 2999.9844 - gpu_memoria_mb: 1.6042 - gpu_memoria_pico_mb: 93.5969
+Epoch 496/500
+ — val_f1_macro=0.9417 (melhor 0.9598 na época 495)
+613/613 - 9s - 15ms/step - accuracy: 0.9561 - loss: 0.1278 - val_accuracy: 0.9418 - val_loss: 0.1885 - val_f1_macro: 0.9417 - tempo_epoca_s: 9.0308 - ram_processo_mb: 3000.7891 - ram_pico_processo_mb: 2999.9844 - gpu_memoria_mb: 1.6592 - gpu_memoria_pico_mb: 93.6519
+Epoch 497/500
+ — val_f1_macro=0.9538 (melhor 0.9598 na época 495)
+613/613 - 9s - 15ms/step - accuracy: 0.9618 - loss: 0.1199 - val_accuracy: 0.9542 - val_loss: 0.1608 - val_f1_macro: 0.9538 - tempo_epoca_s: 9.0030 - ram_processo_mb: 3001.9141 - ram_pico_processo_mb: 3001.2109 - gpu_memoria_mb: 1.6592 - gpu_memoria_pico_mb: 93.6519
+Epoch 498/500
+ — val_f1_macro=0.9461 (melhor 0.9598 na época 495)
+613/613 - 9s - 15ms/step - accuracy: 0.9578 - loss: 0.1221 - val_accuracy: 0.9466 - val_loss: 0.1654 - val_f1_macro: 0.9461 - tempo_epoca_s: 9.0137 - ram_processo_mb: 3001.9141 - ram_pico_processo_mb: 3001.2109 - gpu_memoria_mb: 1.6592 - gpu_memoria_pico_mb: 93.6519
+Epoch 499/500
+ — val_f1_macro=0.9576 (melhor 0.9598 na época 495)
+613/613 - 9s - 15ms/step - accuracy: 0.9606 - loss: 0.1235 - val_accuracy: 0.9581 - val_loss: 0.1530 - val_f1_macro: 0.9576 - tempo_epoca_s: 8.9435 - ram_processo_mb: 3001.9141 - ram_pico_processo_mb: 3001.2109 - gpu_memoria_mb: 1.6592 - gpu_memoria_pico_mb: 93.6519
+Epoch 500/500
+ — val_f1_macro=0.9546 (melhor 0.9598 na época 495)
+613/613 - 9s - 15ms/step - accuracy: 0.9612 - loss: 0.1204 - val_accuracy: 0.9552 - val_loss: 0.1730 - val_f1_macro: 0.9546 - tempo_epoca_s: 8.9858 - ram_processo_mb: 3001.9141 - ram_pico_processo_mb: 3001.2109 - gpu_memoria_mb: 1.6592 - gpu_memoria_pico_mb: 93.6519
+{
+  "experimento": "CNN-A-128",
+  "estudo": "e500",
+  "familia": "CNN",
+  "variante": "A",
+  "resolucao": 128,
+  "status": "concluido",
+  "parametros": 95210,
+  "parametros_treinaveis": 94762,
+  "funcao_perda": "sparse_categorical_crossentropy",
+  "otimizador": "Adam",
+  "taxa_aprendizagem": 0.001,
+  "lote": 8,
+  "limite_epocas": 500,
+  "criterio_parada": "executa todas as épocas; checkpoint pelo maior F1 macro de validação",
+  "parada_antecipada_ativa": false,
+  "paciencia": 60,
+  "epocas_executadas": 500,
+  "checkpoint_epoca": 495,
+  "epoca_melhor_f1_validacao": 495,
+  "epoca_parada_antecipada": null,
+  "motivo_termino": "limite de épocas atingido",
+  "f1_macro_validacao_checkpoint": 0.9598000657525729,
+  "acuracia_validacao_checkpoint": 0.9599618684461392,
+  "perda_validacao_checkpoint": 0.14378660917282104,
+  "imagens_treino": 4901,
+  "imagens_validacao": 1049,
+  "preprocessamento": "RGB, redimensionamento bilinear com antialias a partir do original 256x256, pixels/255",
+  "aumento": "espelhamento horizontal/vertical e rotação de 90° aleatórios (só treino)",
+  "semente": 42,
+  "tempo_total_segundos": 4527.828146734999,
+  "tempo_medio_epoca_segundos": 9.023540865660042,
+  "tempo_soma_epocas_segundos": 4511.770432830021,
+  "metodo_tempo": "time.perf_counter em volta de model.fit (somado entre segmentos, se retomado); inclui leitura/cache das imagens na 1ª época de cada segmento e a predição de validação usada no F1; exclui download e preparação das partições",
+  "segmentos": [
+    {
+      "inicio": "2026-12-03T20:40:40+00:00",
+      "fim": "2026-12-03T21:56:08+00:00",
+      "epoca_inicial": 0,
+      "epocas_executadas": 500,
+      "tempo_s": 4527.828146734999
+    }
+  ],
+  "retomadas": 0,
+  "picos_memoria_mb": {
+    "ram_processo_mb": 3001.9140625,
+    "ram_pico_processo_mb": 3001.2109375,
+    "gpu_memoria_mb": 1.6591796875,
+    "gpu_memoria_pico_mb": 375.222412109375
+  },
+  "tamanho_modelo_bytes": 438678,
+  "estado_otimizador_salvo": "modelos/estudos/e500/estado/CNN-A-128_ultimo.keras",
+  "configuracao": {
+    "arquivo": "configs/estudo_500.env",
+    "BATCH_SIZE_128": "8",
+    "BATCH_SIZE_256": "8",
+    "MAX_EPOCHS": "500",
+    "PATIENCE": "60",
+    "AUGMENTATION": "1"
+  },
+  "hardware": {
+    "dispositivo": "GPU",
+    "gpus": [
+      "NVIDIA GeForce RTX 2050"
+    ],
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+    "nucleos_cpu": 12,
+    "sistema": "Linux-7.2.11-arch1-1-x86_64-with-glibc2.44"
+  },
+  "versoes": {
+    "python": "3.12.16",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "pillow": "12.3.0"
+  },
+  "data": "2026-12-03T21:56:09+00:00"
+}

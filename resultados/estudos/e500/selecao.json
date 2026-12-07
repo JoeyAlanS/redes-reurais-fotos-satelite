@@ -1,0 +1,5 @@
+{
+  "modelo_analise_erros": "CNN-B-256",
+  "criterio": "maior F1 macro de validação",
+  "estudo": "e500"
+}
